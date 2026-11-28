@@ -7,6 +7,7 @@ import { pageUrl, t, type Locale } from '../../lib/i18n';
 const input = defineProps<{ locale: Locale }>();
 const locale = usePageLanguage(input.locale);
 const expanded = ref(false);
+const pinned = ref(false);
 const trigger = ref<HTMLAnchorElement>();
 const menu = ref<HTMLElement>();
 // Each trace ends in a plated via or a small component pad.
@@ -22,17 +23,29 @@ const traces = [
   { d: 'M-11 22V45L-30 64H-67', x: -70, y: 64, kind: 'via' },
 ];
 const clocks = ref(traces.map((_, i) => ({ period: 4.5, delay: -i * 0.61 })));
+// Portrait has no hover, so the fan stays open once mounted.
+let portrait: MediaQueryList | undefined;
+function syncPinned() {
+  pinned.value = !!portrait?.matches;
+  if (pinned.value) expanded.value = true;
+}
 onMounted(() => {
+  portrait = matchMedia('(max-width: 840px) and (min-height: 600px)');
+  portrait.addEventListener('change', syncPinned);
+  syncPinned();
   clocks.value = traces.map(() => {
     const period = 3.6 + Math.random() * 2.3;
     return { period, delay: -Math.random() * period };
   });
 });
 let hoverTimer = 0;
-onBeforeUnmount(() => clearTimeout(hoverTimer));
+onBeforeUnmount(() => {
+  clearTimeout(hoverTimer);
+  portrait?.removeEventListener('change', syncPinned);
+});
 function close() {
   clearTimeout(hoverTimer);
-  expanded.value = false;
+  if (!pinned.value) expanded.value = false;
 }
 function escape() {
   trigger.value?.focus();

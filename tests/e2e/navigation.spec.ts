@@ -50,7 +50,10 @@ test.describe('touch navigation', () => {
         for (const name of ['Мова', 'Тема', 'Коптер'])
           await expect(rail.getByText(name, { exact: true })).toBeInViewport();
         const library = rail.locator('[data-library]');
-        await expect(library).toBeHidden();
+        // The dock carries the library from the start; the rail reveals it
+        // past the hero, where there is room to discover it.
+        if (dock) await expect(library).toBeVisible();
+        else await expect(library).toBeHidden();
         const picker = rail.locator('[data-model-menu]');
         await picker.tap();
         const frame = rail.locator('[data-aircraft-option="seven"]');
@@ -134,4 +137,51 @@ test('kinematics notation explains itself on hover and keyboard', async ({
   await expect(page.getByRole('tooltip')).toHaveCount(0);
   await terms.nth(2).focus();
   await expect(page.getByRole('tooltip')).toContainText('висота');
+});
+
+test.describe('portrait hero', () => {
+  test.use({ hasTouch: true });
+  for (const [width, height] of [
+    [393, 852],
+    [820, 1180],
+  ] as const) {
+    test(`rings the quad with its directions at ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto('uk/');
+      const story = page.locator('[data-story]');
+      await expect(story).toHaveAttribute('data-airborne', 'true', {
+        timeout: 20000,
+      });
+      // The title runs the same reveal as the desktop scene.
+      await expect(page.locator('.hero-type h1')).toContainText('irst');
+      const ports = page.locator('.core-port');
+      await expect(ports).toHaveCount(9);
+      await expect(ports.first()).toBeVisible();
+      const geometry = await page.evaluate(() => {
+        const box = (selector: string) =>
+          (
+            document.querySelector(selector) as HTMLElement
+          ).getBoundingClientRect();
+        const quad = box('.hero-machine');
+        const ring = box('.core-branches');
+        return {
+          offCentre: Math.abs(
+            quad.x + quad.width / 2 - (ring.x + ring.width / 2),
+          ),
+          offScreen: [...document.querySelectorAll('.core-port span')].filter(
+            (node) => {
+              const label = node.getBoundingClientRect();
+              return label.left < 0 || label.right > window.innerWidth;
+            },
+          ).length,
+          wide: document.documentElement.scrollWidth <= window.innerWidth,
+        };
+      });
+      expect(geometry.offCentre).toBeLessThan(4);
+      expect(geometry.offScreen).toBe(0);
+      expect(geometry.wide).toBe(true);
+      await page.locator('.core-port').first().tap();
+      await expect(page).toHaveURL(/\/uk\/knowledge\/\w+\/$/);
+    });
+  }
 });

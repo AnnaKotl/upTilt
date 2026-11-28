@@ -1418,6 +1418,7 @@ html:has(.flight-story [data-stop]:target) {
     inset: 9.05% 7.14% 9.05% 9.14%;
   }
 }
+
 @media (max-width: 840px), (max-height: 379px) {
   .hero-shot {
     display: block;
@@ -2375,6 +2376,129 @@ dialog.study-note-dialog .note-close button:focus-visible {
     }
     dialog.study-note-dialog[open]::backdrop {
       background-color: transparent;
+    }
+  }
+}
+
+/* Portrait hero: title on top, then one stage where the quad sits centred and
+   the nine directions ring it. Ports are placed in per cent, so the same radial
+   layout stretches into a tall ellipse here. */
+@media (max-width: 840px) and (min-height: 600px) {
+  .flight-hero {
+    min-height: 100svh;
+    align-items: stretch;
+  }
+  .hero-shot {
+    display: grid;
+    align-content: stretch;
+    width: 100%;
+    padding: clamp(3rem, 7svh, 5rem) 0.75rem
+      calc(var(--dock-height, 1.5rem) + 0.75rem);
+  }
+  .hero-type {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0 0 0 max(0.9rem, var(--nav-content-start, 0px));
+  }
+  .hero-type h1 {
+    font-size: clamp(3.2rem, 17vw, 5rem);
+  }
+  .hero-type .book-nav {
+    position: relative;
+    margin: 0;
+    width: 100%;
+    min-height: 0;
+    max-width: none;
+  }
+  .core-cluster {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    min-height: 0;
+  }
+  .core-branches {
+    position: absolute;
+    inset: 8% 19% 16%;
+    width: auto;
+    height: auto;
+    display: block;
+  }
+  .core-copper {
+    display: block;
+    opacity: 0.4;
+  }
+  .core-port {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: var(--tap);
+    height: var(--tap);
+    display: grid;
+    place-items: center;
+    gap: 0;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, var(--surface) 55%, transparent 72%);
+  }
+  .core-port svg {
+    width: 21px;
+  }
+  .core-port span {
+    position: absolute;
+    bottom: 94%;
+    left: 50%;
+    width: max-content;
+    max-width: 5.6rem;
+    transform: translateX(-50%);
+    opacity: 1;
+    text-align: center;
+    white-space: normal;
+    font: 500 0.6rem/1.15 var(--font-mono);
+    text-shadow:
+      0 1px 4px var(--surface),
+      0 0 7px var(--surface);
+  }
+  .core-port.label-below span {
+    bottom: auto;
+    top: 94%;
+  }
+  /* The chip anchors the ring from below instead of sitting under the quad. */
+  .core-cluster .book-trigger {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    justify-content: center;
+    transform: none;
+  }
+  /* Centred by inset, not transform: the entrance animation owns transform.
+     The ring is indented away from the rail, so the quad follows it. */
+  .hero-machine {
+    left: calc(22% + max(0.9rem, var(--nav-content-start, 0px)) / 2);
+    top: 42%;
+    width: 56%;
+    height: 26%;
+  }
+  .hero-shot .scatter {
+    display: none;
+  }
+}
+/* No scene here, so the quad keeps its own hover once the entrance settles. */
+@media (max-width: 840px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  [data-airborne='true'].lifting:not([data-live]) .hero-machine {
+    animation: portrait-hover 5.2s ease-in-out 0.3s infinite;
+  }
+  @keyframes portrait-hover {
+    0%,
+    100% {
+      translate: 0 0;
+      rotate: -0.6deg;
+    }
+    50% {
+      translate: 0 -2.4%;
+      rotate: 0.6deg;
     }
   }
 }

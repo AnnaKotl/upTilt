@@ -198,6 +198,8 @@ const models = [
   const library = document.querySelector<HTMLElement>('[data-library]');
   const author = document.querySelector<HTMLElement>('[data-author]');
   const top = document.querySelector<HTMLElement>('[data-top]');
+  const dock = matchMedia('(max-width: 760px)');
+  dock.addEventListener('change', () => update());
   const radioChapter = document.querySelector('#radio');
   let credited = false;
   function update() {
@@ -214,7 +216,8 @@ const models = [
     if (hero && library)
       setAway(
         library,
-        hero.getBoundingClientRect().bottom > innerHeight * 0.25,
+        !dock.matches &&
+          hero.getBoundingClientRect().bottom > innerHeight * 0.25,
       );
     if (author && radioChapter) {
       // Document coordinates: a rect read before layout settles latches early.
