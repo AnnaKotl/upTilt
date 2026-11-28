@@ -478,36 +478,37 @@ test('both settled layouts keep the names and the opened corner card inside the 
 test('the goggle picture recovers when scrolling back and retains the spent charge', async ({
   page,
 }) => {
-  await page.clock.install();
+  const loadedAt = Date.now();
+  await page.clock.install({ time: loadedAt });
   await page.goto('en/');
   const view = page.locator('.goggle-view');
   const scrollToFrame = async (progress: number) => {
-    await page.locator('#display').evaluate(
-      (el, p) =>
+    await page.locator('#display').evaluate((el, p) => {
+      const { top, height } = el.getBoundingClientRect();
+      return new Promise<void>((resolve) => {
+        window.addEventListener('scroll', () => resolve(), { once: true });
         scrollTo({
-          top:
-            scrollY +
-            el.getBoundingClientRect().top +
-            p * (el.getBoundingClientRect().height - innerHeight),
+          top: scrollY + top + p * (height - innerHeight),
           behavior: 'instant',
-        }),
-      progress,
-    );
+        });
+      });
+    }, progress);
+    // The native scroll event schedules the HUD update on a mocked frame.
+    await page.clock.runFor(32);
   };
   const meter = async (selector: string) =>
     Number((await view.locator(selector).textContent())?.match(/[\d.]+/)?.[0]);
   await expect(view.locator('.hud-speed')).toBeEnabled();
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  await expect(async () => {
-    await scrollToFrame(0.12);
-    await expect(view).toHaveAttribute('data-phase', /[1-5]/, { timeout: 800 });
-  }).toPass({ timeout: 8000 });
+  await page.clock.pauseAt(loadedAt + 60_000);
+  await scrollToFrame(0.12);
+  await expect(view).toHaveAttribute('data-phase', /^[1-5]$/);
   await expect(view).toHaveAttribute('data-lost', 'false');
   await page.clock.runFor(400);
   const initialVoltage = await meter('.hud-voltage');
   const cruising = await meter('.hud-speed');
   await scrollToFrame(0.55);
-  await expect.poll(() => meter('.hud-speed')).toBeGreaterThan(cruising + 3);
+  expect(await meter('.hud-speed')).toBeGreaterThan(cruising + 3);
   const accelerating = await meter('.hud-voltage');
   expect(initialVoltage - accelerating).toBeLessThan(0.15);
   await page.clock.fastForward(110_000);
@@ -542,6 +543,7 @@ test('the goggle picture recovers when scrolling back and retains the spent char
   await expect(view).toHaveAttribute('data-lost', 'false');
   expect(await meter('.hud-charge')).toBeLessThan(2);
   await page.clock.fastForward(32_000);
+  await page.clock.runFor(32);
   await expect(view).toHaveAttribute('data-lost', 'true');
   await page.evaluate(() =>
     scrollTo({

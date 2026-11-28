@@ -17,7 +17,9 @@ boundary, TypeScript strict. Node 24, npm.
 | `npm run test:e2e` | Chromium and WebKit flows                               |
 | `npm run posters`  | Re-render model stills after a material change          |
 
-All five run in CI. Deployment to GitHub Pages is a separate manual workflow.
+The Quality workflow runs formatting, type checks, unit tests, the static
+build and both browsers. Deployment to GitHub Pages is a separate manual
+workflow.
 
 ## Layout of the source
 
@@ -33,6 +35,25 @@ All five run in CI. Deployment to GitHub Pages is a separate manual workflow.
 | `src/lib`                  | Pure functions and small browser helpers; unit-tested     |
 | `src/data`                 | Bilingual content records and the poster manifest         |
 | `src/styles`               | `global.css` everywhere; section sheets imported per page |
+
+## Feature boundaries
+
+- Before implementing an interaction, identify its data, state and rendering
+  owners. Reuse the existing component or state transition for each input path
+  that serves the same action. Keep scene calculations that have no DOM or
+  renderer dependency in pure functions.
+- For knowledge pages, keep bilingual entries in the content data and
+  interface labels in the shared dictionary. A new lesson or direction using
+  an existing layout should be a data change. Add a renderer where a genuinely
+  different teaching interaction requires one.
+- Review every touched component for cohesion before finishing. Around 200
+  lines is a prompt to inspect responsibilities. Extract a named module when
+  it owns a distinct behavior with a clear input and output. If a known split
+  is deferred, record the file, reason and behavior that needs protection.
+- Keep structural moves separate from intentional visual changes. Capture
+  the affected frames before a move and compare the same widths and themes
+  afterward. For scroll scenes, include a direct chapter link, fast scrolling,
+  reversal and a pause at a transition.
 
 ## Stylesheet rules
 
@@ -124,7 +145,9 @@ Rules for new work:
   browser takes the face if preload got it in time and otherwise never swaps.
   Do not apply this to `Manrope`: body text in a fallback is a worse trade.
 - `tests/e2e/performance.spec.ts` holds the CLS budget per page and asserts
-  the preload set. The budget is a ratchet, not a target.
+  the preload set. The budget is a ratchet, not a target. The Playwright
+  WebKit build does not expose layout-shift entries, so the current CLS
+  readings come from Chromium.
 
 ## Verification
 
@@ -134,6 +157,12 @@ computed styles, and screenshots in both themes.
 
 Measure timing inside the page with `requestAnimationFrame`; Playwright round
 trips distort it by tens of milliseconds.
+
+Server-rendered controls are enabled when their client handlers are attached.
+Test lazy controls with delayed hydration, and verify a fallback after its
+trigger actually runs. For transient readings, pause Playwright's clock after
+the page is ready, wait for native input events and step the mocked frames
+explicitly before sampling. Preserve behavior assertions when fixing flakes.
 
 Local browser runs flake under parallel load on this machine. Re-run a failure
 in isolation before treating it as real.

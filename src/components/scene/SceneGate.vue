@@ -1,9 +1,17 @@
 <script setup lang="ts">
-import { shallowRef, ref, onErrorCaptured, type Component } from 'vue';
+import {
+  shallowRef,
+  ref,
+  onMounted,
+  onErrorCaptured,
+  type Component,
+} from 'vue';
 import DroneDiagram from './DroneDiagram.vue';
 defineProps<{ label: string; loadLabel: string; simpleLabel: string }>();
 const scene = shallowRef<Component>();
+const ready = ref(false);
 const busy = ref(false);
+onMounted(() => (ready.value = true));
 function reset() {
   scene.value = undefined;
   busy.value = false;
@@ -35,7 +43,7 @@ async function load() {
       <button
         v-if="!scene"
         type="button"
-        :disabled="busy"
+        :disabled="!ready || busy"
         class="border-line bg-surface text-accent hover:border-accent border px-4 py-3 font-mono text-xs disabled:opacity-50"
         @click="load"
       >

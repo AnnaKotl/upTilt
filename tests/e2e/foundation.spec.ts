@@ -86,14 +86,27 @@ test('desktop can open and release the lazy 3D scene', async ({
   );
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('en/design/');
+  const hydration = Promise.withResolvers<void>();
+  await page.route(/\/SceneGate\.[^/]+\.js$/, async (route) => {
+    await hydration.promise;
+    await route.continue();
+  });
+  const load = page.getByRole('button', {
+    name: 'Explore in 3D',
+    exact: true,
+  });
+  try {
+    await page.goto('en/design/');
+    await load.scrollIntoViewIfNeeded();
+    await expect(load).toBeDisabled();
+  } finally {
+    hydration.resolve();
+  }
   await expect(page.locator('canvas')).toHaveCount(0);
-  await page
-    .getByRole('button', { name: 'Explore in 3D', exact: true })
-    .click();
+  await load.click();
   await expect(page.locator('canvas')).toBeVisible();
   await page.screenshot({
-    path: 'output/playwright/desktop-3d.png',
+    path: test.info().outputPath('desktop-3d.png'),
     fullPage: true,
   });
   await page
@@ -111,7 +124,10 @@ test('unavailable WebGL retains the readable diagram', async ({ page }) => {
       kind: string,
       ...args: unknown[]
     ) {
-      if (kind === 'webgl2') return null;
+      if (kind === 'webgl2') {
+        document.documentElement.dataset.webglProbe = 'blocked';
+        return null;
+      }
       return original.call(this, kind as '2d', ...(args as [])) as never;
     } as typeof original;
   });
@@ -120,7 +136,12 @@ test('unavailable WebGL retains the readable diagram', async ({ page }) => {
     name: 'Explore in 3D',
     exact: true,
   });
+  await button.scrollIntoViewIfNeeded();
   await button.click();
+  await expect(page.locator('html')).toHaveAttribute(
+    'data-webgl-probe',
+    'blocked',
+  );
   await expect(button).toBeEnabled();
   await expect(
     page.getByRole('img', { name: 'Schematic view of a quadcopter' }),
