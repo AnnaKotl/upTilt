@@ -17,6 +17,12 @@ Open the printed local URL with `/upTilt/uk/` or `/upTilt/en/`.
 
 Before the first browser test run: `npx playwright install chromium webkit`.
 
+## Conventions
+
+`docs/engineering-conventions.md` describes the stack, the source layout, the
+stylesheet and scene constraints, and how to verify a change.
+`docs/seo-plan.md` holds the measured SEO surface and the staged plan.
+
 ## Structure
 
 - `src/pages`: statically generated localized routes.

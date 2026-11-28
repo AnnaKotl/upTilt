@@ -1,0 +1,107 @@
+# Engineering conventions
+
+How upTilt is built, and the constraints that are not visible in the code.
+`AGENTS.md` is the working agreement; this is the technical detail behind it.
+
+## Stack and commands
+
+Astro 7 static output, Vue 3 islands, Tailwind 4, Three.js behind the scene
+boundary, TypeScript strict. Node 24, npm.
+
+| Command            | Purpose                                                 |
+| ------------------ | ------------------------------------------------------- |
+| `npm run dev`      | Local server at `/upTilt/uk/`                           |
+| `npm run check`    | Astro, Vue and TypeScript                               |
+| `npm test`         | Unit: routing, localisation, stylesheet and scene maths |
+| `npm run build`    | Static pages into `dist/`                               |
+| `npm run test:e2e` | Chromium and WebKit flows                               |
+| `npm run posters`  | Re-render model stills after a material change          |
+
+All five run in CI. Deployment to GitHub Pages is a separate manual workflow.
+
+## Layout of the source
+
+| Path                       | Holds                                                     |
+| -------------------------- | --------------------------------------------------------- |
+| `src/pages`                | Localised static routes, one per locale                   |
+| `src/layouts`              | Document shell, metadata, preference bootstrap            |
+| `src/components/layout`    | The edge rail and its parts                               |
+| `src/components/scene`     | Homepage chapters; the only place Three may appear        |
+| `src/components/knowledge` | Knowledge base blocks                                     |
+| `src/components/ui`        | Shared primitives: icons, labels, arrows, term notes      |
+| `src/graphics`             | Three.js: the scene, model geometry, textures             |
+| `src/lib`                  | Pure functions and small browser helpers; unit-tested     |
+| `src/data`                 | Bilingual content records and the poster manifest         |
+| `src/styles`               | `global.css` everywhere; section sheets imported per page |
+
+## Stylesheet rules
+
+`global.css` carries tokens, the reset and the edge rail, and loads on every
+page. `knowledge.css` and `flight-story.css` are imported by their own pages.
+
+`flight-story.css` cannot be split or reordered. Its rules are grouped by
+chapter but each chapter's media queries sit beside it, so topics interleave
+sixty times over; moving any block changes the cascade on a page that is
+visually settled. Add new rules beside their chapter.
+
+`tests/unit/styles.test.ts` holds three ratchets: no repeated selector in the
+cleared sheets, a size budget per sheet, and no literal font stack or `44px`
+outside the tokens. Budgets may fall, never rise.
+
+## Scene constraints
+
+One canvas, pixel ratio capped at 1.5, `powerPreference: 'low-power'`, demand
+rendering gated by `IntersectionObserver` and `document.hidden`, explicit
+disposal of every geometry, material, texture and the renderer.
+
+The scene runs only above `(min-width: 841px) and (min-height: 380px)` and
+never when `prefers-reduced-motion: reduce` or `saveData` is set. A landscape
+phone clears that gate deliberately; a portrait one gets the poster scene.
+
+On the 3D path the parts board is positioned by world coordinates, so layout
+changes there desynchronise the model. Off that path it is ordinary CSS.
+
+Scene maths that can be asserted belongs in `src/lib` as a pure function:
+`radio-view.ts` and `flight-path.ts` are the pattern. Canvas textures live in
+`src/graphics/textures.ts`.
+
+## Model stills
+
+`src/data/posters.ts` is the only list. `npm run posters` renders exactly it,
+and the components render exactly its themes. `tests/unit/posters.test.ts`
+checks the manifest against disk in both directions, so a still cannot be
+requested without existing or rendered without being shown.
+
+Re-run `npm run posters` after any material or geometry change; commit only
+the stills that actually differ.
+
+## Localisation
+
+Two locales, equal weight, no runtime library. Three conventions exist today
+and should converge on two: `messages` in `src/lib/i18n.ts` for interface
+chrome, and bilingual fields in `src/data` for content. The fifty-four inline
+ternaries in components are the backlog.
+
+Every route exists in both locales and carries `hreflang`.
+
+## Motion
+
+Nothing appears or disappears abruptly. Controls that come and go during normal
+use are hidden with `setAway()` from `src/lib/reveal.ts`, which pairs an
+animated `data-away` with `inert`; never with `hidden` or `display: none`.
+
+A note that follows the cursor does not animate its position. A note that
+replaces another uses `mode="out-in"` and clears its trigger on the group, not
+per item, or two notes overlap.
+
+## Verification
+
+Verify in the browser, not by reading code. A selector that resolves is not a
+control that works: check real pointer hit-testing with `elementFromPoint`,
+computed styles, and screenshots in both themes.
+
+Measure timing inside the page with `requestAnimationFrame`; Playwright round
+trips distort it by tens of milliseconds.
+
+Local browser runs flake under parallel load on this machine. Re-run a failure
+in isolation before treating it as real.

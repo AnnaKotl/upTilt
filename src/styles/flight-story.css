@@ -1,3 +1,7 @@
+/* Homepage scene. Rules are grouped by chapter but their media queries sit
+   next to them, so topics interleave: this file cannot be split or reordered
+   without changing the cascade. Add new rules beside their chapter.
+   tests/unit/styles.test.ts holds the size and duplicate budgets. */
 /* Resolve a direct chapter link before the WebGL layout is measured. */
 html:has(.flight-story [data-stop]:target) {
   scroll-behavior: auto;

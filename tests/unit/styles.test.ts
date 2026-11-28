@@ -13,7 +13,23 @@ const clean = ['global.css', 'navigation.css', 'knowledge.css'];
 // whose order the cascade depends on. The count may fall, never rise.
 const homepageBudget = 41;
 
+// Ratchets, not targets: each may fall, never rise.
+const sizeBudget: Record<string, number> = {
+  'global.css': 215,
+  'navigation.css': 400,
+  'knowledge.css': 560,
+  'flight-story.css': 2520,
+  'fonts.css': 45,
+};
+
 describe('stylesheet hygiene', () => {
+  it.each(Object.entries(sizeBudget))(
+    '%s stays within %i lines',
+    (name, max) => {
+      expect(read(name).split('\n').length).toBeLessThanOrEqual(max);
+    },
+  );
+
   it.each(clean)('%s declares each selector once', (name) => {
     expect(repeatedSelectors(read(name))).toEqual([]);
   });

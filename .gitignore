@@ -12,4 +12,5 @@ output/
 AGENTS.md
 agent.md
 .local/
+.claude/
 private-materials/

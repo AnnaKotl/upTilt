@@ -3,6 +3,7 @@ import ActionLabel from '../ui/ActionLabel.vue';
 import Icon from '../ui/Icon.vue';
 import KnowledgeSearch from '../knowledge/KnowledgeSearch.astro';
 import ThemeToggle from '../preferences/ThemeToggle.astro';
+import AircraftPicker from './AircraftPicker.astro';
 import { pageUrl, t, type Locale } from '../../lib/i18n';
 interface Props {
   locale: Locale;
@@ -13,14 +14,6 @@ const alt = locale === 'uk' ? 'en' : 'uk';
 const languageLabel =
   alt === 'en' ? 'Switch to English' : 'Перейти на українську';
 const text = t(locale);
-const models = [
-  { id: 'whoop', icon: 'quad', name: 'Whoop' },
-  {
-    id: 'seven',
-    icon: 'openFrame',
-    name: locale === 'uk' ? 'Карбонова рама · 7″' : 'Open frame · 7″',
-  },
-] as const;
 ---
 
 <nav
@@ -46,44 +39,7 @@ const models = [
     />
   </a>
   <ThemeToggle locale={locale} />
-  {!path && (
-    <div class="aircraft-picker">
-      <button
-        class="edge-tab"
-        data-model-menu
-        aria-expanded="false"
-        aria-controls="aircraft-options"
-        aria-label={locale === 'uk' ? 'Вибрати коптер' : 'Choose aircraft'}
-      >
-        {models.map((item) => (
-          <span data-menu-icon={item.id} hidden={item.id !== 'whoop'}>
-            <Icon name={item.icon} />
-          </span>
-        ))}
-        <ActionLabel
-          text={models[0].name}
-          compact={locale === 'uk' ? 'Коптер' : 'Aircraft'}
-        />
-      </button>
-      <div id="aircraft-options" inert>
-        <div class="model-rows">
-          {models.map((item) => (
-            <button
-              class="edge-tab model-row"
-              type="button"
-              data-aircraft-option={item.id}
-              aria-label={item.name}
-              aria-pressed={item.id === 'whoop'}
-              aria-disabled={item.id === 'whoop'}
-            >
-              <Icon name={item.icon} />
-              <ActionLabel text={item.name} />
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  )}
+  {!path && <AircraftPicker locale={locale} />}
   {path && (
     <a
       class="edge-tab"
@@ -139,61 +95,7 @@ const models = [
   <span class="hint">{text.home}</span>
 </a>
 <script>
-  import { currentAircraft, selectAircraft } from '../../lib/aircraft';
   import { setAway } from '../../lib/reveal';
-  const options = document.querySelectorAll<HTMLButtonElement>(
-    '[data-aircraft-option]',
-  );
-  const picker = document.querySelector<HTMLElement>('#aircraft-options');
-  const menu = document.querySelector<HTMLButtonElement>('[data-model-menu]');
-  function reveal(open: boolean) {
-    menu?.setAttribute('aria-expanded', String(open));
-    if (picker) picker.inert = !open;
-  }
-  menu?.addEventListener('click', () =>
-    reveal(menu.getAttribute('aria-expanded') !== 'true'),
-  );
-  document.addEventListener('pointerdown', (e) => {
-    if (!(e.target as Element).closest('.aircraft-picker')) reveal(false);
-  });
-  menu?.parentElement?.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      reveal(false);
-      menu.focus();
-    }
-  });
-  menu?.parentElement?.addEventListener('focusout', (e) => {
-    if (!menu.parentElement?.contains(e.relatedTarget as Node)) reveal(false);
-  });
-  function updatePicker() {
-    const current = currentAircraft();
-    for (const option of options) {
-      const selected = String(option.dataset.aircraftOption === current);
-      option.setAttribute('aria-disabled', selected);
-      option.setAttribute('aria-pressed', selected);
-      if (selected === 'true' && menu) {
-        menu.querySelector('.action-label > span')!.textContent =
-          option.getAttribute('aria-label');
-      }
-    }
-    menu?.querySelectorAll<HTMLElement>('[data-menu-icon]').forEach((icon) => {
-      icon.hidden = icon.dataset.menuIcon !== current;
-    });
-  }
-  for (const option of options)
-    option.addEventListener('click', () => {
-      const id = option.dataset.aircraftOption;
-      if (option.getAttribute('aria-disabled') === 'true') return;
-      if (id === 'whoop' || id === 'seven') {
-        selectAircraft(id);
-        reveal(false);
-        menu?.focus({ preventScroll: true });
-      }
-    });
-  window.addEventListener('page-language', updatePicker);
-  window.addEventListener('pageshow', updatePicker);
-  updatePicker();
-  window.addEventListener('aircraft-change', updatePicker);
   const hero = document.querySelector('#hero');
   const library = document.querySelector<HTMLElement>('[data-library]');
   const author = document.querySelector<HTMLElement>('[data-author]');
