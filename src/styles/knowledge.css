@@ -395,13 +395,21 @@
   color: var(--accent);
 }
 
-@media (max-width: 760px), (max-height: 500px) and (pointer: coarse) {
+@media (max-width: 760px) {
   .reading-page {
     padding-inline: clamp(1rem, 5vw, 2.5rem);
+  }
+  /* Script moves the search control in here. The slot holds its box from the
+     first paint so the article does not jump when it lands. */
+  .reading-page::before {
+    content: '';
+    display: block;
+    height: calc(var(--tap) + 1rem);
   }
   .reading-page .library-search {
     --rail-size: var(--tap);
     width: 100%;
+    margin-top: calc(-1 * (var(--tap) + 1rem));
     margin-bottom: 1rem;
   }
   .reading-page [data-search-toggle] {

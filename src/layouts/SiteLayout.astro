@@ -4,8 +4,12 @@ import { seasonPreview } from '../lib/preferences';
 import ActionLabel from '../components/ui/ActionLabel.vue';
 import Icon from '../components/ui/Icon.vue';
 import Header from '../components/layout/Header.astro';
-import playCyrillic from '../assets/fonts/play-cyrl.woff2?url';
-import playLatin from '../assets/fonts/play-latin.woff2?url';
+import pixelCyrillic from '../assets/fonts/press-start-2p-cyrl.woff2?url';
+import pixelLatin from '../assets/fonts/press-start-2p-latin.woff2?url';
+import bodyCyrillic from '@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2?url';
+import bodyLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import metaCyrillic from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-cyrillic-wght-normal.woff2?url';
+import metaLatin from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 import { t, type Locale } from '../lib/i18n';
 import { pageTags } from '../lib/metadata';
 interface Props {
@@ -42,15 +46,22 @@ const tags = pageTags(
     {tags.meta.map((tag) => (
       <meta {...tag} />
     ))}
-    {knowledge && (
-      <link
-        rel="preload"
-        href={locale === 'uk' ? playCyrillic : playLatin}
-        as="font"
-        type="font/woff2"
-        crossorigin
-      />
-    )}
+    {/* Heading, body and caption faces of the reading pages. A late swap
+        rewraps the breadcrumbs and pushes the article down. */}
+    {knowledge &&
+      [
+        locale === 'uk' ? pixelCyrillic : pixelLatin,
+        locale === 'uk' ? bodyCyrillic : bodyLatin,
+        locale === 'uk' ? metaCyrillic : metaLatin,
+      ].map((href) => (
+        <link
+          rel="preload"
+          href={href}
+          as="font"
+          type="font/woff2"
+          crossorigin
+        />
+      ))}
     <link
       rel="icon"
       type="image/svg+xml"

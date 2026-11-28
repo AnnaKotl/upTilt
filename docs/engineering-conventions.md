@@ -94,6 +94,32 @@ A note that follows the cursor does not animate its position. A note that
 replaces another uses `mode="out-in"` and clears its trigger on the group, not
 per item, or two notes overlap.
 
+## Performance
+
+What already works, and must not be broken by accident:
+
+- The homepage ships 5 KB of JavaScript before the scene loads; a knowledge
+  page ships 1 KB and hydrates nothing. Three.js is 180 KB gzipped and is
+  imported only after the gate in `index.astro` passes.
+- Stylesheets are per section, so a lesson carries 14 KB and the homepage 26.
+- Every image below the fold is `loading="lazy"`; the hero poster is eager
+  with `fetchpriority="high"`.
+
+Rules for new work:
+
+- Measure before optimising. `forest-lake.webp` looks heavy at 295 KB, but
+  re-encoding saves 16 %: dense foliage is simply expensive. A gallery
+  screenshot opened at full size by the reader earns its bytes too.
+- A `public/media` file nobody references still ships. Three dead ones cost
+  258 KB before they were found.
+- Reserve the box of anything script moves into the page. The search control
+  moving into the reading area cost 0.13 CLS until a slot held its height.
+- Preload the faces a page actually uses, and only those. A lesson preloaded
+  `Play`, which it never renders, while the three faces it does render
+  arrived late and rewrapped the breadcrumbs.
+- `tests/e2e/performance.spec.ts` holds the CLS budget per page and asserts
+  the preload set. The budget is a ratchet, not a target.
+
 ## Verification
 
 Verify in the browser, not by reading code. A selector that resolves is not a
