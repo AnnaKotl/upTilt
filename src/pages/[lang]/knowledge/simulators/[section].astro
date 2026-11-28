@@ -25,7 +25,12 @@ const path = root + '/' + section.id;
 const title = section.title[i];
 ---
 
-<SiteLayout locale={locale} path={path} title={title}>
+<SiteLayout
+  locale={locale}
+  path={path}
+  title={title}
+  description={section.intro[locale === 'uk' ? 0 : 1]}
+>
   <article class="reading-page">
     <KnowledgeCrumbs
       locale={locale}

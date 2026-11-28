@@ -10,7 +10,12 @@ const locale = Astro.params.lang as Locale;
 const text = t(locale);
 ---
 
-<SiteLayout locale={locale} title={text.design} path="design">
+<SiteLayout
+  locale={locale}
+  title={text.design}
+  path="design"
+  description={text.designText}
+>
   <section class="mx-auto min-h-[75svh] max-w-5xl px-5 py-16">
     <h1 class="section-title text-2xl md:text-4xl">{text.design}</h1>
     <p class="mt-6 mb-12 leading-8 text-muted">{text.designText}</p>

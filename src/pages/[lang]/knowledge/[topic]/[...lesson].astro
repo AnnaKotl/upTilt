@@ -46,7 +46,12 @@ const crumbs = [
 ];
 ---
 
-<SiteLayout locale={locale} title={note.title[language]} path={path}>
+<SiteLayout
+  locale={locale}
+  title={note.title[language]}
+  path={path}
+  description={note.paragraphs[0][language]}
+>
   <article class="reading-page">
     <KnowledgeCrumbs locale={locale} trail={crumbs} />
     <h1>{note.title[language]}</h1>

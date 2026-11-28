@@ -12,7 +12,16 @@ const path = 'knowledge/search';
 const title = locale === 'uk' ? 'Пошук' : 'Search';
 ---
 
-<SiteLayout {locale} {title} {path}>
+<SiteLayout
+  {locale}
+  {title}
+  {path}
+  description={
+    locale === 'uk'
+      ? 'Пошук по базі знань: будова, фізика польоту, радіо, симулятори.'
+      : 'Search the knowledge base: anatomy, flight physics, radio, simulators.'
+  }
+>
   <section class="reading-page">
     <KnowledgeCrumbs {locale} trail={[{ title, path }]} />
     <h1>{title}</h1>

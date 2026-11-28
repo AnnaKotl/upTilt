@@ -26,7 +26,12 @@ const path = 'knowledge/' + topic.id;
 const uk = locale === 'uk';
 ---
 
-<SiteLayout locale={locale} title={topic.title[locale]} path={path}>
+<SiteLayout
+  locale={locale}
+  title={topic.title[locale]}
+  path={path}
+  description={topicIntroductions[topic.id][uk ? 0 : 1]}
+>
   <article class="reading-page">
     <KnowledgeCrumbs
       locale={locale}

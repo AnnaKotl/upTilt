@@ -1,0 +1,7 @@
+# Served at /upTilt/robots.txt. Crawlers read the domain root, which this
+# repository does not own, so this file only takes effect behind a custom
+# domain or another host. The sitemap can be submitted directly meanwhile.
+User-agent: *
+Allow: /
+
+Sitemap: https://annakotl.github.io/upTilt/sitemap-index.xml

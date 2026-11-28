@@ -48,7 +48,7 @@ const kit = [
 }[];
 ---
 
-<SiteLayout locale={locale} title="FPV">
+<SiteLayout locale={locale} title="FPV" description={t(locale).intro}>
   <script slot="head" is:inline>
     try {
       if (!sessionStorage.getItem('uptilt:boot') && !location.hash) {

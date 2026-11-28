@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import vue from '@astrojs/vue';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { templateCompilerOptions } from '@tresjs/core';
 export default defineConfig({
@@ -7,7 +8,18 @@ export default defineConfig({
   base: '/upTilt',
   trailingSlash: 'always',
   output: 'static',
-  integrations: [vue(templateCompilerOptions)],
+  integrations: [
+    vue(templateCompilerOptions),
+    sitemap({
+      i18n: { defaultLocale: 'uk', locales: { uk: 'uk', en: 'en' } },
+      // Tools and stubs, not content: the search form, the appearance sandbox
+      // and the root redirect, which is noindex and owns no locale.
+      filter: (page) =>
+        !page.includes('/knowledge/search/') &&
+        !page.includes('/design/') &&
+        page !== 'https://annakotl.github.io/upTilt/',
+    }),
+  ],
   vite: {
     plugins: [
       tailwindcss(),
