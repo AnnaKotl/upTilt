@@ -22,7 +22,20 @@ interface Props {
 }
 const { locale, title, path = '', description } = Astro.props;
 const text = t(locale);
+const design = path === 'design';
 const knowledge = path === 'knowledge' || path.startsWith('knowledge/');
+const readingFonts =
+  locale === 'uk'
+    ? [bodyCyrillic, metaCyrillic, headingCyrillic]
+    : [bodyLatin, headingLatin];
+const preloadedFonts = [
+  // FPV, the expanded hero title and the language switch use Latin in both locales.
+  pixelLatin,
+  ...(locale === 'uk' ? [pixelCyrillic] : []),
+  metaLatin,
+  ...(knowledge ? readingFonts : []),
+  ...(design ? [headingLatin] : []),
+];
 const tags = pageTags(
   { locale, path, title, description: description ?? text.intro },
   Astro.site ?? 'https://annakotl.github.io',
@@ -31,7 +44,7 @@ const tags = pageTags(
 
 <!doctype html>
 <html
-  data-study={path === 'design' || undefined}
+  data-study={design || undefined}
   data-knowledge={knowledge || undefined}
   lang={locale}
   data-theme="dark"
@@ -48,23 +61,9 @@ const tags = pageTags(
     {tags.meta.map((tag) => (
       <meta {...tag} />
     ))}
-    {/* Every face the reading pages render. Listing them per page would be a
-        second list to keep in step; a late swap rewraps text and moves it. */}
-    {knowledge &&
-      [
-        locale === 'uk' ? pixelCyrillic : pixelLatin,
-        locale === 'uk' ? bodyCyrillic : bodyLatin,
-        locale === 'uk' ? metaCyrillic : metaLatin,
-        locale === 'uk' ? headingCyrillic : headingLatin,
-      ].map((href) => (
-        <link
-          rel="preload"
-          href={href}
-          as="font"
-          type="font/woff2"
-          crossorigin
-        />
-      ))}
+    {preloadedFonts.map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
     <link
       rel="icon"
       type="image/svg+xml"

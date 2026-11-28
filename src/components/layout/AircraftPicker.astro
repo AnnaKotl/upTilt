@@ -19,6 +19,7 @@ const models = [
 <div class="aircraft-picker">
   <button
     class="edge-tab"
+    type="button"
     data-model-menu
     aria-expanded="false"
     aria-controls="aircraft-options"
@@ -60,6 +61,7 @@ const models = [
   );
   const picker = document.querySelector<HTMLElement>('#aircraft-options');
   const menu = document.querySelector<HTMLButtonElement>('[data-model-menu]');
+  const group = menu?.parentElement;
   function reveal(open: boolean) {
     menu?.setAttribute('aria-expanded', String(open));
     if (picker) picker.inert = !open;
@@ -68,16 +70,18 @@ const models = [
     reveal(menu.getAttribute('aria-expanded') !== 'true'),
   );
   document.addEventListener('pointerdown', (e) => {
-    if (!(e.target as Element).closest('.aircraft-picker')) reveal(false);
+    if (!group?.contains(e.target as Node)) reveal(false);
   });
-  menu?.parentElement?.addEventListener('keydown', (e) => {
+  group?.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       reveal(false);
-      menu.focus();
+      menu?.focus();
     }
   });
-  menu?.parentElement?.addEventListener('focusout', (e) => {
-    if (!menu.parentElement?.contains(e.relatedTarget as Node)) reveal(false);
+  group?.addEventListener('focusout', (e) => {
+    // WebKit can clear keyboard focus on pointerdown inside the picker.
+    if (e.relatedTarget instanceof Node && !group.contains(e.relatedTarget))
+      reveal(false);
   });
   function updatePicker() {
     const current = currentAircraft();

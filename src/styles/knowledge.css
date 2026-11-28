@@ -12,9 +12,7 @@
 }
 .reading-page h1 {
   margin: 1.6rem 0;
-  font:
-    400 clamp(1.05rem, 2.5vw, 2.35rem)/1.55 var(--font-pixel),
-    monospace;
+  font: 400 clamp(1.05rem, 2.5vw, 2.35rem)/1.55 var(--font-pixel);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }

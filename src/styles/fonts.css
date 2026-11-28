@@ -1,10 +1,7 @@
-/* Both faces are preloaded. `optional` because neither has a fallback with
-   matching metrics, so any swap reflows the heading: the browser takes the
-   face only if it is ready at once, and otherwise never swaps. */
 @font-face {
   font-family: 'Press Start 2P';
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 400;
   src: url(../assets/fonts/press-start-2p-cyrl.woff2) format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
@@ -12,7 +9,7 @@
 @font-face {
   font-family: 'Press Start 2P';
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 400;
   src: url(../assets/fonts/press-start-2p-latin.woff2) format('woff2');
   unicode-range:
@@ -23,7 +20,7 @@
 @font-face {
   font-family: 'Play';
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 700;
   src: url(../assets/fonts/play-cyrl.woff2) format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
@@ -31,7 +28,7 @@
 @font-face {
   font-family: 'Play';
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   font-weight: 700;
   src: url(../assets/fonts/play-latin.woff2) format('woff2');
   unicode-range:

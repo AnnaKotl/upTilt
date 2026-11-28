@@ -115,6 +115,21 @@ A note that follows the cursor does not animate its position. A note that
 replaces another uses `mode="out-in"` and clears its trigger on the group, not
 per item, or two notes overlap.
 
+## Typography
+
+- Press Start 2P is the pixel face for the hero, section and knowledge page
+  headings, and the OSD readings. Play Bold serves secondary titles and
+  highlighted terms. Manrope carries reading text. JetBrains Mono carries
+  captions, notation and metadata.
+- `fonts.css` declares the display faces and script ranges. `global.css` maps
+  the families to role tokens. `SiteLayout.astro` preloads Latin for the hero
+  and language codes in both locales and adds Cyrillic display type on
+  Ukrainian routes. Reading pages also preload their body, metadata and
+  secondary title faces.
+- Both display faces use `swap` so the agreed type appears even when its
+  request misses the first paint. Verify rendered glyphs with a delayed
+  response as well as the layout shift budget with a cold cache.
+
 ## Performance
 
 What already works, and must not be broken by accident:
@@ -135,15 +150,6 @@ Rules for new work:
   258 KB before they were found.
 - Reserve the box of anything script moves into the page. The search control
   moving into the reading area cost 0.13 CLS until a slot held its height.
-- Preload every face the reading pages render, as one list with no
-  exceptions. A per-page list drifts: a lesson once preloaded `Play`, which it
-  never renders, while the faces it does render arrived late and rewrapped the
-  breadcrumbs.
-- The two display faces are `font-display: optional`, not `swap` or `block`.
-  Neither has a fallback with matching metrics, so any swap reflows the
-  heading; `block` only makes the same reflow invisible. With `optional` the
-  browser takes the face if preload got it in time and otherwise never swaps.
-  Do not apply this to `Manrope`: body text in a fallback is a worse trade.
 - `tests/e2e/performance.spec.ts` holds the CLS budget per page and asserts
   the preload set. The budget is a ratchet, not a target. The Playwright
   WebKit build does not expose layout-shift entries, so the current CLS

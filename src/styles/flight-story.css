@@ -454,7 +454,6 @@ html:has(.flight-story [data-stop]:target) {
   position: absolute;
   display: grid;
   justify-items: start;
-  font: 500 clamp(1.3rem, 2.2vw, 2.5rem) var(--font-mono);
   text-shadow: 0 1px 4px #030812;
   pointer-events: auto;
   padding: 0.25rem 0.8rem;

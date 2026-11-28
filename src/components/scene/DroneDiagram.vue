@@ -65,7 +65,7 @@ defineProps<{ label: string }>();
         <circle :cx="point[0]" :cy="point[1]" r="9" />
       </g>
     </g>
-    <g fill="currentColor" font-family="monospace" font-size="11" opacity=".65">
+    <g class="font-mono" fill="currentColor" font-size="11" opacity=".65">
       <text x="40" y="40">QUAD / STUDY 01</text>
       <text x="635" y="440">TOP VIEW</text>
     </g>

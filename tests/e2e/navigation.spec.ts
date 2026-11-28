@@ -30,6 +30,38 @@ test('desktop bookmarks expand around the label on hover and keyboard focus', as
   );
 });
 
+test('desktop aircraft choices expose the entire expanded label', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('uk/');
+  const picker = page.getByRole('button', { name: 'Вибрати коптер' });
+  await picker.click();
+  const choice = page.getByRole('button', { name: 'Карбонова рама · 7″' });
+  await expect(choice).toBeInViewport({ ratio: 1 });
+  await choice.hover();
+  await expect(choice.locator('.action-label')).toHaveCSS('opacity', '1');
+  await expect
+    .poll(() =>
+      choice.locator('.action-label > span').evaluate((label) => {
+        const { right, top, height } = label.getBoundingClientRect();
+        const edge = document.elementFromPoint(right - 2, top + height / 2);
+        return label.contains(edge) && label.scrollWidth <= label.clientWidth;
+      }),
+    )
+    .toBe(true);
+  await page.mouse.move(550, 15);
+  await picker.focus();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(choice).toBeFocused();
+  await choice.click();
+  await expect(picker).toHaveAttribute('aria-expanded', 'false');
+  await expect(picker.locator('.action-label')).toContainText(
+    'Карбонова рама · 7″',
+  );
+});
+
 test.describe('touch navigation', () => {
   test.use({ hasTouch: true, reducedMotion: 'reduce' });
   for (const [width, height, dock] of [
