@@ -1,7 +1,7 @@
 // The only list of model stills: `npm run posters` and the components read it.
 // 'themed' means a second light render exists. Checked against disk in tests.
 
-export const posterThemes = ['dark', 'themed'] as const;
+const posterThemes = ['dark', 'themed'] as const;
 export type PosterTheme = (typeof posterThemes)[number];
 
 export const posters = {

@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
-// Core Web Vitals calls 0.1 the edge of good. These pages measured far below
-// it once the search slot was reserved and the reading faces preloaded; the
-// budget guards that, it is not a target.
-const budget = 0.06;
+// Core Web Vitals calls 0.1 the edge of good. These pages measure an order of
+// magnitude below it once the search slot is reserved, the reading faces are
+// preloaded and the display faces never swap. A ratchet, not a target.
+const budget = 0.035;
 
 const pages = [
   ['uk/', 1440, 900],
@@ -12,6 +12,7 @@ const pages = [
   ['uk/knowledge/radio/', 393, 852],
   ['uk/knowledge/radio/waves/', 393, 852],
   ['uk/knowledge/firmware/', 393, 852],
+  ['uk/knowledge/search/', 393, 852],
 ] as const;
 
 for (const [path, width, height] of pages) {
@@ -48,9 +49,9 @@ test('a knowledge page preloads the faces it actually uses', async ({
     .evaluateAll((links) =>
       links.map((link) => (link as HTMLLinkElement).href.split('/').pop()!),
     );
-  expect(preloaded).toHaveLength(3);
-  for (const face of ['press-start-2p', 'manrope', 'jetbrains-mono'])
+  // Every face the reading pages render, in this locale's subset only.
+  expect(preloaded).toHaveLength(4);
+  for (const face of ['press-start-2p', 'manrope', 'jetbrains-mono', 'play'])
     expect(preloaded.some((file) => file.startsWith(face))).toBe(true);
-  // Play is not used on a lesson; preloading it would cost a request.
-  expect(preloaded.some((file) => file.startsWith('play'))).toBe(false);
+  expect(preloaded.every((file) => !file.includes('latin'))).toBe(true);
 });

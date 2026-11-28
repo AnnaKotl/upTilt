@@ -10,6 +10,8 @@ import bodyCyrillic from '@fontsource-variable/manrope/files/manrope-cyrillic-wg
 import bodyLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import metaCyrillic from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-cyrillic-wght-normal.woff2?url';
 import metaLatin from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
+import headingCyrillic from '../assets/fonts/play-cyrl.woff2?url';
+import headingLatin from '../assets/fonts/play-latin.woff2?url';
 import { t, type Locale } from '../lib/i18n';
 import { pageTags } from '../lib/metadata';
 interface Props {
@@ -46,13 +48,14 @@ const tags = pageTags(
     {tags.meta.map((tag) => (
       <meta {...tag} />
     ))}
-    {/* Heading, body and caption faces of the reading pages. A late swap
-        rewraps the breadcrumbs and pushes the article down. */}
+    {/* Every face the reading pages render. Listing them per page would be a
+        second list to keep in step; a late swap rewraps text and moves it. */}
     {knowledge &&
       [
         locale === 'uk' ? pixelCyrillic : pixelLatin,
         locale === 'uk' ? bodyCyrillic : bodyLatin,
         locale === 'uk' ? metaCyrillic : metaLatin,
+        locale === 'uk' ? headingCyrillic : headingLatin,
       ].map((href) => (
         <link
           rel="preload"

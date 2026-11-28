@@ -3,7 +3,7 @@ import { locales, pageUrl, type Locale } from './i18n';
 // The site lives under a base path, so every absolute address has to go
 // through pageUrl(); a hand-written one resolves nowhere.
 
-export const siteName = 'upTilt';
+const siteName = 'upTilt';
 /** 1200x630, one per locale. JPEG: messengers do not all read webp. */
 export const socialImage = (locale: Locale) => `media/social/${locale}.jpg`;
 

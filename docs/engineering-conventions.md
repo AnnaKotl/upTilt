@@ -114,9 +114,15 @@ Rules for new work:
   258 KB before they were found.
 - Reserve the box of anything script moves into the page. The search control
   moving into the reading area cost 0.13 CLS until a slot held its height.
-- Preload the faces a page actually uses, and only those. A lesson preloaded
-  `Play`, which it never renders, while the three faces it does render
-  arrived late and rewrapped the breadcrumbs.
+- Preload every face the reading pages render, as one list with no
+  exceptions. A per-page list drifts: a lesson once preloaded `Play`, which it
+  never renders, while the faces it does render arrived late and rewrapped the
+  breadcrumbs.
+- The two display faces are `font-display: optional`, not `swap` or `block`.
+  Neither has a fallback with matching metrics, so any swap reflows the
+  heading; `block` only makes the same reflow invisible. With `optional` the
+  browser takes the face if preload got it in time and otherwise never swaps.
+  Do not apply this to `Manrope`: body text in a fallback is a worse trade.
 - `tests/e2e/performance.spec.ts` holds the CLS budget per page and asserts
   the preload set. The budget is a ratchet, not a target.
 

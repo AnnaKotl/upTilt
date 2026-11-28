@@ -400,11 +400,14 @@
     padding-inline: clamp(1rem, 5vw, 2.5rem);
   }
   /* Script moves the search control in here. The slot holds its box from the
-     first paint so the article does not jump when it lands. */
-  .reading-page::before {
-    content: '';
-    display: block;
-    height: calc(var(--tap) + 1rem);
+     first paint so the article does not jump when it lands, and is not
+     reserved at all where no script will fill it. */
+  @media (scripting: enabled) {
+    .reading-page::before {
+      content: '';
+      display: block;
+      height: calc(var(--tap) + 1rem);
+    }
   }
   .reading-page .library-search {
     --rail-size: var(--tap);

@@ -1,13 +1,13 @@
 // Stylesheet walker for the style-hygiene test. Context separates a repeat
 // inside a media query from an accidental one.
-export interface StyleRule {
+interface StyleRule {
   context: string;
   selector: string;
   properties: string[];
   line: number;
 }
 
-export function styleRules(source: string): StyleRule[] {
+function styleRules(source: string): StyleRule[] {
   const rules: StyleRule[] = [];
   const context: string[] = [];
   let prelude = '';
