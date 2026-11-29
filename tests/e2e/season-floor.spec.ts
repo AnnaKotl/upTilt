@@ -1,5 +1,47 @@
 import { test, expect } from '@playwright/test';
 
+test('the rotor wake starts after takeoff and pauses outside the hero', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto('en/?season=autumn');
+  const story = page.locator('[data-story]');
+  const wake = page.locator('.rotor-wake');
+  const pieces = wake.locator('.wake-piece:visible');
+  const states = () =>
+    wake.evaluate((el) =>
+      el
+        .getAnimations({ subtree: true })
+        .map((animation) => animation.playState),
+    );
+  await expect(pieces).toHaveCount(4);
+  expect(await states()).toEqual([]);
+
+  await expect(story).toHaveAttribute('data-airborne', 'true', {
+    timeout: 10_000,
+  });
+  await expect.poll(states).toEqual(Array(4).fill('running'));
+  await expect
+    .poll(() =>
+      pieces.first().evaluate((el) => Number(getComputedStyle(el).opacity)),
+    )
+    .toBeGreaterThan(0.3);
+
+  await page.evaluate(() =>
+    scrollTo({ top: innerHeight, behavior: 'instant' }),
+  );
+  await expect.poll(states).toEqual(Array(4).fill('paused'));
+  const time = () =>
+    pieces.first().evaluate((el) => el.getAnimations()[0].currentTime);
+  const pausedAt = await time();
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await expect.poll(states).toEqual(Array(4).fill('running'));
+  expect(Number(await time())).toBeGreaterThanOrEqual(Number(pausedAt));
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(states).toEqual([]);
+});
+
 test('the portrait floor keeps its clock through controls and scroll reversal', async ({
   page,
 }) => {

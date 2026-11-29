@@ -94,6 +94,8 @@ rotor and lift cues, `season-particles.ts` computes the particle paths, and
 explicit tour replay starts on settled ground. Theme, language, model and
 scroll changes preserve the current takeoff time. Keep the seasonal layer
 behind the aircraft and suspend its animations outside the hero.
+The rotor wake uses the same sprites and starts at the airborne cue. Keep
+its animation phase when the reader leaves the hero and returns.
 
 ## Model stills
 

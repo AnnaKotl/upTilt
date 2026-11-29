@@ -1,0 +1,173 @@
+---
+// The compact view keeps the first four paths. Upper paths rise farther than the rim.
+const pieces = [
+  [
+    [34, 39],
+    [0, 17],
+    [-1.02, 0.94, -140],
+    [5.2, 0],
+  ],
+  [
+    [53, 32],
+    [5, 15],
+    [0.89, 1.12, 172],
+    [6.7, 0.48],
+  ],
+  [
+    [76, 44],
+    [4, 19],
+    [1.08, 0.78, 126],
+    [5.9, 1.06],
+  ],
+  [
+    [21, 65],
+    [3, 14],
+    [-0.78, 0.44, -187],
+    [7.1, 1.63],
+  ],
+  [
+    [36, 24],
+    [2, 15],
+    [-1.18, 0.79, 108],
+    [6.3, 0.81],
+  ],
+  [
+    [65, 36],
+    [7, 18],
+    [0.68, 0.96, -151],
+    [7.6, 1.47],
+  ],
+  [
+    [87, 66],
+    [1, 17],
+    [1.16, 0.52, 183],
+    [6.5, 2.12],
+  ],
+  [
+    [29, 79],
+    [6, 13],
+    [-0.63, 0.33, 152],
+    [8.1, 2.69],
+  ],
+] as const;
+---
+
+<div class="rotor-wake">
+  {pieces.map(
+    ([[x, y], [tile, size], [drift, lift, turn], [period, delay]], index) => (
+      <i
+        class="wake-piece"
+        data-extra={index >= 4 || undefined}
+        style={{
+          left: `${x}%`,
+          top: `${y}%`,
+          '--size': `${size}px`,
+          '--tile': `${(tile / 7) * 100}%`,
+          '--drift': drift,
+          '--lift': lift,
+          '--turn': `${turn}deg`,
+          '--period': `${period}s`,
+          '--delay': `${delay}s`,
+        }}
+      ></i>
+    ),
+  )}
+</div>
+
+<style>
+  .rotor-wake {
+    position: absolute;
+    left: 70%;
+    top: 51%;
+    width: min(39vw, 86svh);
+    height: min(37svh, 48vw);
+    translate: -50% -50%;
+    transition:
+      left 360ms ease,
+      top 360ms ease;
+    --travel: clamp(25px, 5.8vw, 88px);
+    --rise: clamp(22px, 7.2svh, 75px);
+    --pace: 1;
+  }
+  :global(.season-air[data-live-floor]) .rotor-wake {
+    left: 72%;
+    top: 48%;
+  }
+  :global([data-season='winter']) .rotor-wake {
+    --pace: 0.92;
+  }
+  :global([data-season='spring']) .rotor-wake {
+    --pace: 1.08;
+  }
+  .wake-piece {
+    position: absolute;
+    width: var(--size);
+    aspect-ratio: 1;
+    background: var(--art) var(--tile) center / 800% 100% no-repeat;
+    opacity: 0;
+    --x: calc(var(--travel) * var(--drift));
+    --y: calc(var(--rise) * var(--lift));
+  }
+  @media (max-width: 840px), (max-height: 379px) {
+    .rotor-wake {
+      left: 62%;
+      top: 39%;
+      width: 65%;
+      height: 27svh;
+      --travel: clamp(19px, 6vw, 49px);
+      --rise: clamp(15px, 5svh, 44px);
+    }
+    .wake-piece {
+      width: calc(var(--size) * 0.78);
+    }
+  }
+  @media (max-width: 840px) and (min-height: 600px) {
+    .rotor-wake {
+      left: calc(50% + max(0.9rem, var(--nav-content-start, 0px)) / 2);
+      top: 52%;
+    }
+  }
+  @media (max-width: 840px), (max-height: 480px) {
+    .wake-piece[data-extra] {
+      display: none;
+    }
+  }
+  :global(.season-air[data-compact]) .wake-piece[data-extra] {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-airborne='true']) .wake-piece {
+      animation: rotor-wake calc(var(--period) * var(--pace)) linear
+        var(--delay) infinite paused;
+    }
+    :global([data-hero-awake]) .wake-piece {
+      animation-play-state: running;
+    }
+  }
+  @keyframes rotor-wake {
+    0% {
+      transform: translate(0, calc(0.62 * var(--y))) rotate(0) scale(0.68);
+      opacity: 0;
+    }
+    21% {
+      transform: translate(calc(0.18 * var(--x)), calc(-0.24 * var(--y)))
+        rotate(calc(0.31 * var(--turn))) scale(0.93, 0.68);
+      opacity: 0.73;
+    }
+    46% {
+      transform: translate(calc(0.63 * var(--x)), calc(-1 * var(--y)))
+        rotate(calc(0.59 * var(--turn))) scale(1.03, 0.86);
+      opacity: 0.87;
+    }
+    69% {
+      transform: translate(calc(1.06 * var(--x)), calc(-0.61 * var(--y)))
+        rotate(calc(0.8 * var(--turn))) scale(0.82, 0.53);
+      opacity: 0.55;
+    }
+    100% {
+      transform: translate(calc(0.76 * var(--x)), calc(0.26 * var(--y)))
+        rotate(var(--turn)) scale(0.7, 0.46);
+      opacity: 0;
+    }
+  }
+</style>
