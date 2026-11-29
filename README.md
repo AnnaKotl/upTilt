@@ -41,4 +41,4 @@ Press Start 2P sets the short FPV heading, Play sets the section headings and Ma
 
 ## Publishing
 
-CI verifies changes. Deployment is a separate manual GitHub Actions workflow. In repository Settings → Pages, choose GitHub Actions before the first deployment. This setup does not publish anything on its own.
+Pushes and pull requests run `npm run verify:quick`. The manual GitHub Actions workflow repeats those checks and runs Chromium and WebKit against the build before publishing to Pages. In repository Settings → Pages, choose GitHub Actions before the first deployment.

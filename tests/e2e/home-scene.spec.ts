@@ -1,11 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-test('one desktop scene follows the gate, parts board and radio in both themes', async ({
+test('one desktop scene follows the gate and parts board in both themes', async ({
   page,
   browserName,
 }) => {
   test.skip(browserName !== 'chromium', 'The GPU path is covered in Chromium.');
-  test.setTimeout(90000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -22,14 +21,6 @@ test('one desktop scene follows the gate, parts board and radio in both themes',
   await page.mouse.move(3, 890);
   await page.waitForTimeout(800);
   await page.screenshot({ path: test.info().outputPath('white.png') });
-  const sequence = await scene.evaluateHandle((story) => {
-    const terms: string[] = [];
-    story.addEventListener('radio-pose', () => {
-      const term = story.getAttribute('data-radio-term');
-      if (term && term !== terms.at(-1)) terms.push(term);
-    });
-    return terms;
-  });
   for (const id of ['motion', 'anatomy']) {
     await page.locator('#' + id).evaluate((e) =>
       window.scrollTo({
@@ -40,6 +31,31 @@ test('one desktop scene follows the gate, parts board and radio in both themes',
     await page.waitForTimeout(600);
     await page.screenshot({ path: test.info().outputPath(id + '.png') });
   }
+  expect(errors).toEqual([]);
+});
+
+test('the desktop radio completes its demonstration and can replay it', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'The GPU path is covered in Chromium.');
+  test.setTimeout(90_000);
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('uk/');
+  const scene = page.locator('[data-story]');
+  await expect(scene).toHaveAttribute('data-live', 'true');
+  await page.getByRole('switch').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  const sequence = await scene.evaluateHandle((story) => {
+    const terms: string[] = [];
+    story.addEventListener('radio-pose', () => {
+      const term = story.getAttribute('data-radio-term');
+      if (term && term !== terms.at(-1)) terms.push(term);
+    });
+    return terms;
+  });
   await page.locator('#radio').evaluate((e) =>
     window.scrollTo({
       top: e.getBoundingClientRect().top + scrollY + innerHeight * 0.16,
@@ -136,15 +152,25 @@ test('one desktop scene follows the gate, parts board and radio in both themes',
   await expect(replay).toHaveCount(0);
   await expect(radio).toHaveAttribute('data-complete', 'false');
   await expect(scene).toHaveAttribute('data-radio-term', 'ARMED');
+  expect(errors).toEqual([]);
+});
+
+test('the aircraft choice and scattered leaves survive reload', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'The GPU path is covered in Chromium.');
+  await page.goto('uk/?season=autumn');
+  await expect(page.locator('.scatter')).toHaveClass(/blown/);
   await page.getByRole('button', { name: 'Вибрати коптер' }).click();
   await page.getByRole('button', { name: 'Карбонова рама · 7″' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-aircraft', 'seven');
   await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-aircraft', 'seven');
   await expect(page.locator('.scatter')).toBeHidden();
   await expect(
     page.getByRole('button', { name: 'Верхня пластина', exact: true }),
   ).toHaveCount(1);
-  expect(errors).toEqual([]);
 });
 test('season previews and the no-motion scene work from a direct link', async ({
   page,
@@ -575,7 +601,7 @@ test('a previous pass can be inspected without motion', async ({ page }) => {
   await expect(page.locator('canvas')).toHaveCount(0);
 });
 
-test('parking at the gate plays the replays before the drawing, and re-arms on return', async ({
+test('the start route heading and equation follow the gate approach', async ({
   page,
   browserName,
 }) => {
@@ -583,33 +609,25 @@ test('parking at the gate plays the replays before the drawing, and re-arms on r
   await page.goto('en/');
   const story = page.locator('[data-story]');
   await expect(story).toHaveAttribute('data-live', 'true');
-  const jump = (id: string) =>
-    page.locator(id).evaluate((el) =>
-      scrollTo({
-        top: scrollY + el.getBoundingClientRect().top,
-        behavior: 'instant',
-      }),
-    );
-  const chapter = (fraction: number) =>
+  const startRoutes = page.locator('#start');
+  const parkAtStart = () =>
+    startRoutes.evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+  const approach = (fraction: number) =>
     page.locator('#motion').evaluate((gate, p) => {
-      const start = scrollY + gate.getBoundingClientRect().top;
-      const routes =
-        scrollY + document.getElementById('start')!.getBoundingClientRect().top;
+      const start = document.getElementById('start')!.getBoundingClientRect();
+      const end = gate.getBoundingClientRect();
       scrollTo({
-        top:
-          p < 1
-            ? routes + (start - routes) * p
-            : start + gate.getBoundingClientRect().height * (p - 1),
+        top: scrollY + start.top + (end.top - start.top) * p,
         behavior: 'instant',
       });
     }, fraction);
   const equation = page.locator('.equation strong');
   const heading = page.locator('#start h2');
-  await jump('#start');
+  await parkAtStart();
   const headingTop = () =>
     heading.evaluate((el) => el.getBoundingClientRect().top);
   const initialHeading = await headingTop();
-  await chapter(0.25);
+  await approach(0.25);
   expect(Math.abs((await headingTop()) - initialHeading)).toBeLessThan(1);
   await expect(heading).toBeInViewport();
 
@@ -619,29 +637,49 @@ test('parking at the gate plays the replays before the drawing, and re-arms on r
       .evaluateAll((items) =>
         items.map((item) => Math.round(item.getBoundingClientRect().left)),
       );
-  await chapter(0.48);
+  await approach(0.48);
   await expect
     .poll(async () => {
       const x = await columns();
       return Math.max(...x) - Math.min(...x);
     })
     .toBeLessThanOrEqual(1);
-  await jump('#start');
+  await parkAtStart();
   await expect
     .poll(async () => (await columns())[2] - (await columns())[0])
     .toBeGreaterThan(600);
-  await chapter(0.6);
+  await approach(0.6);
   await expect(equation).toBeHidden();
-  await chapter(0.86);
+  await approach(0.86);
   await expect(equation).toBeVisible();
   await expect(page.locator('#start li').last()).not.toBeInViewport();
   const approaching = await equation.textContent();
-  await chapter(0.94);
+  await approach(0.94);
   await expect(equation).not.toHaveText(approaching!);
   await expect(page.locator('.scene-stage .gate-sheet')).not.toHaveClass(
     /is-ready/,
   );
-  await jump('#motion');
+});
+
+test('parking at the gate plays the replays before the drawing, and re-arms on return', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'The GPU path is covered in Chromium.');
+  test.setTimeout(60_000);
+  await page.goto('en/');
+  const story = page.locator('[data-story]');
+  await expect(story).toHaveAttribute('data-live', 'true');
+  const gate = page.locator('#motion');
+  const parkAtGate = () =>
+    gate.evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+  const seekGate = (progress: number) =>
+    gate.evaluate((el, p) => {
+      const { top, height } = el.getBoundingClientRect();
+      scrollTo({ top: scrollY + top + height * p, behavior: 'instant' });
+    }, progress);
+  const equation = page.locator('.equation strong');
+  await parkAtGate();
   await expect(story).toHaveAttribute('data-gate-phase', 'replays');
   const lapPanel = page.locator('.lap-controls');
   const colorRow = lapPanel.locator('.lap-swatches');
@@ -676,7 +714,7 @@ test('parking at the gate plays the replays before the drawing, and re-arms on r
   await page.mouse.move(station.x, station.y);
   await expect(slider).not.toHaveAttribute('aria-valuetext', time!);
   await page.screenshot({ path: test.info().outputPath('gate-study.png') });
-  await chapter(1.5);
+  await seekGate(0.5);
   await expect(page.locator('.scene-stage .gate-sheet')).not.toHaveClass(
     /is-ready/,
   );
@@ -686,14 +724,16 @@ test('parking at the gate plays the replays before the drawing, and re-arms on r
       Number(el.style.getPropertyValue('--diagram-opacity')),
     );
   await expect.poll(drawingOpacity).toBe(0);
-  await chapter(1.63);
+  await seekGate(0.63);
   await expect.poll(drawingOpacity).toBeGreaterThan(0);
   await expect(page.locator('.scene-stage .gate-sheet')).toBeHidden();
-  await jump('#anatomy');
+  await page
+    .locator('#anatomy')
+    .evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
   await expect(story).toHaveAttribute('data-gate-phase', 'pass');
   await expect(
     page.getByRole('slider', { name: 'Time since launch' }),
   ).toHaveCount(0);
-  await jump('#motion');
+  await parkAtGate();
   await expect(story).toHaveAttribute('data-gate-phase', 'replays');
 });

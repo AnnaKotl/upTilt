@@ -149,7 +149,7 @@ test('unavailable WebGL retains the readable diagram', async ({ page }) => {
   await expect(page.locator('canvas')).toHaveCount(0);
 });
 
-test('book, section bookmarks and search serve different routes', async ({
+test('the hero book, part cards and library bookmark serve different routes', async ({
   page,
 }) => {
   await page.goto('en/');
@@ -177,6 +177,13 @@ test('book, section bookmarks and search serve different routes', async ({
   await expect(page.getByRole('dialog')).toContainText('onboard view');
   await page.keyboard.press('Escape');
   await page.locator('[data-library]').click();
+  await expect(page).toHaveURL(/knowledge\/$/);
+});
+
+test('knowledge search keeps the query when returning from a lesson', async ({
+  page,
+}) => {
+  await page.goto('en/knowledge/');
   const search = page.getByRole('button', { name: 'Search' });
   await search.click();
   const query = page.getByRole('searchbox');

@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
+    "verify:quick": "npm run format:check && npm run check && npm test && npm run build",
     "posters": "node scripts/render-posters.mjs",
     "test:watch": "vitest",
     "test:e2e": "playwright test",

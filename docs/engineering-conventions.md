@@ -17,9 +17,11 @@ boundary, TypeScript strict. Node 24, npm.
 | `npm run test:e2e` | Chromium and WebKit flows                               |
 | `npm run posters`  | Re-render model stills after a material change          |
 
-The Quality workflow runs formatting, type checks, unit tests, the static
-build and both browsers. Deployment to GitHub Pages is a separate manual
-workflow.
+The Quality workflow runs `npm run verify:quick` on pushes and pull requests.
+It runs formatting, type checks, unit tests and the static build. The manual
+Pages workflow repeats those checks and runs the full Chromium and WebKit
+suite with one worker so the WebGL tests have the runner to themselves.
+The deployment job publishes the verified build after the suite passes.
 
 ## Layout of the source
 
