@@ -275,10 +275,7 @@ function trace(i: number) {
   visibility: hidden;
 }
 :global(
-  [data-airborne]:not([data-left-floor])
-    .hero-shot:has(.season-air[data-awake])
-    [data-open='false']
-    .pcb-current
+  [data-airborne][data-hero-awake] .hero-shot [data-open='false'] .pcb-current
 ) {
   visibility: visible;
   animation-play-state: running;

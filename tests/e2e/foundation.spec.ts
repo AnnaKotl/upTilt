@@ -283,7 +283,8 @@ test('reduced motion keeps the introduction static and navigation available', as
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('en/');
-  await expect(page.locator('.scatter')).toBeHidden();
+  await expect(page.locator('.season-bed')).toHaveCount(1);
+  await expect(page.locator('.season-bed')).toBeHidden();
   const book = page
     .locator('.book-nav')
     .getByRole('link', { name: 'Knowledge base' });

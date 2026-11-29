@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="32" viewBox="0 0 256 32">
+  <defs>
+    <linearGradient id="blush">
+      <stop stop-color="#b4537b" stop-opacity=".49"/>
+      <stop offset="1" stop-color="#fff5f4" stop-opacity=".75"/>
+    </linearGradient>
+    <g id="cup">
+      <path d="M7 26C4 21.4 4.6 12.5 9.1 7.7 12.3 4.3 16.8 4.2 19.3 8.4L22 5.4C27.5 6.8 29 13.6 24.6 18.2 19.9 23.1 12.4 24.5 7 26Z" fill="currentColor" stroke="#a66d88" stroke-opacity=".5" stroke-width=".8"/>
+      <path d="M7 26Q18 17.8 19.4 8.4 22.6 17.7 7 26Z" fill="url(#blush)"/>
+    </g>
+    <g id="curl">
+      <path d="M5.4 24.8C5.9 14.6 13.6 6.9 23 5.6L22.8 8.4 26.5 7.1C28.5 17.3 18.3 25.1 5.4 24.8Z" fill="currentColor" stroke="#a66d88" stroke-opacity=".5" stroke-width=".8"/>
+      <path d="M5.4 24.8Q20.8 17.9 26.3 7.4 25.8 20.7 5.4 24.8Z" fill="url(#blush)"/>
+    </g>
+    <path id="lobe" d="M16 16C11 13.2 9.9 8.7 12.3 6.7Q14 5.5 15.7 7.7L17 5.8C22.3 6.7 20.1 13.3 16 16Z"/>
+    <g id="flower" fill="currentColor" stroke="#9f647c" stroke-opacity=".35" stroke-width=".7">
+      <use href="#lobe" transform="rotate(0 16 16)"/>
+      <use href="#lobe" transform="rotate(72 16 16)"/>
+      <use href="#lobe" transform="rotate(144 16 16)"/>
+      <use href="#lobe" transform="rotate(216 16 16)"/>
+      <use href="#lobe" transform="rotate(288 16 16)"/>
+      <circle cx="16" cy="16" r="2" fill="#e2ad53"/>
+    </g>
+  </defs>
+  <use href="#cup" x="0" color="#ecc2d0"/>
+  <use href="#curl" x="32" color="#eb9fba"/>
+  <use href="#cup" x="64" color="#fff1ed"/>
+  <use href="#curl" x="96" color="#f6cfda"/>
+  <use href="#cup" x="128" color="#eaa8bc"/>
+  <use href="#curl" x="160" color="#f7e5e8"/>
+  <use href="#flower" x="192" color="#e5b94c"/>
+  <use href="#flower" x="224" color="#d876a1"/>
+</svg>

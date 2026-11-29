@@ -1,0 +1,51 @@
+---
+import { paths } from '../ui/paths';
+---
+
+<div class="boot-screen" aria-hidden="true">
+  <svg
+    class="boot-circuit"
+    viewBox="-500 -300 1000 600"
+    preserveAspectRatio="none"
+    fill="none"
+    stroke="url(#boot-silver)"
+  >
+    <defs>
+      <linearGradient
+        id="boot-silver"
+        gradientUnits="userSpaceOnUse"
+        x1="0"
+        x2="490"
+        y1="0"
+        y2="0"
+      >
+        <stop offset="0" stop-color="currentColor" />
+        <stop class="boot-glint" offset="0.36" stop-color="currentColor" />
+        <stop class="boot-glint" offset="0.71" stop-color="currentColor" />
+        <stop offset="1" stop-color="currentColor" />
+      </linearGradient>
+    </defs>
+    {[1, -1].map((side) => (
+      <g transform={`scale(${side} 1)`}>
+        {[
+          'M24 -6 H96 L154 -64 H316 L370 -118 H484',
+          'M24 0 H99 L155 -56 H297 L360 7 H462',
+          'M24 7 H85 L142 64 H232 L294 126 H477',
+          'M15 -19 L69 -73 V-143 L144 -218 H270 L332 -280',
+          'M9 19 V74 L82 147 H202 L282 227 H407',
+          'M4 -18 V-119 L58 -173 V-286',
+        ].map((d) => (
+          <path
+            class="boot-trace"
+            d={d}
+            pathLength="1"
+            vector-effect="non-scaling-stroke"
+          />
+        ))}
+      </g>
+    ))}
+  </svg>
+  <svg class="boot-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d={paths.quad} stroke-width="1.3" />
+  </svg>
+</div>

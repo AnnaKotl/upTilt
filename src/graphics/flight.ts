@@ -9,6 +9,7 @@ import {
   routesArrival,
   routesDeparture,
 } from '../data/flight-path';
+import { heroTiming } from '../data/hero-timing';
 import { radioControls } from '../data/radio-controls';
 import { currentAircraft } from '../lib/aircraft';
 import { demonstrationHold, radioViewAngles } from '../lib/radio-view';
@@ -537,7 +538,7 @@ export function mountFlight(host: HTMLElement, story: HTMLElement) {
     if (Math.abs(day - dayGoal) < 0.002) day = dayGoal;
     hoverX = mix(hoverX, tx, follow * 0.88);
     hoverY = mix(hoverY, ty, follow * 0.88);
-    const take = ease(1.82, 3.56, elapsed),
+    const take = ease(heroTiming.liftStart, heroTiming.liftEnd, elapsed),
       hero = 1 - ease(0.03, 0.2, p);
 
     const floorVisibility = 1 - ease(0.018, 0.055, p);
@@ -725,7 +726,11 @@ export function mountFlight(host: HTMLElement, story: HTMLElement) {
     if (contact.visible) updateContact();
     else partLight.intensity = 0;
     const departure =
-      Math.max(1 - hero, ease(1.38, 2.05, elapsed)) * (1 - ease(1.46, 1.69, p));
+      Math.max(
+        1 - hero,
+        ease(heroTiming.rotorStart, heroTiming.rotorFull, elapsed),
+      ) *
+      (1 - ease(1.46, 1.69, p));
     const arrival =
       ease(2.745, 2.85, p) *
       (1 -
@@ -1121,6 +1126,7 @@ export function mountFlight(host: HTMLElement, story: HTMLElement) {
     (e) => {
       e.preventDefault();
       dispose();
+      story.dispatchEvent(new Event('scene-lost'));
     },
     { signal },
   );

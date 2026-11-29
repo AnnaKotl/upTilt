@@ -13,9 +13,21 @@ test('one desktop scene follows the gate and parts board in both themes', async 
   await expect(scene).toHaveAttribute('data-live', 'true');
   await expect(scene.locator('canvas')).toHaveCount(1);
   await expect(scene.locator(':scope > header, [data-replay]')).toHaveCount(0);
-  await expect(page.locator('.scatter')).toHaveClass(/blown/);
+  await expect(page.locator('.season-air')).toHaveAttribute('data-ground', '');
   await expect(scene).toHaveAttribute('data-airborne', 'true');
-  await expect(page.locator('.scatter')).toBeHidden();
+  await expect
+    .poll(
+      () =>
+        page
+          .locator('.season-piece')
+          .evaluateAll(
+            (pieces) =>
+              pieces.filter((p) => Number(getComputedStyle(p).opacity) > 0.15)
+                .length,
+          ),
+      { timeout: 8000 },
+    )
+    .toBe(2);
   await page.screenshot({ path: test.info().outputPath('graphite.png') });
   await page.getByRole('switch').click();
   await page.mouse.move(3, 890);
@@ -155,19 +167,33 @@ test('the desktop radio completes its demonstration and can replay it', async ({
   expect(errors).toEqual([]);
 });
 
-test('the aircraft choice and scattered leaves survive reload', async ({
+test('changing aircraft keeps the gust and reload begins on still ground', async ({
   page,
   browserName,
 }) => {
   test.skip(browserName !== 'chromium', 'The GPU path is covered in Chromium.');
   await page.goto('uk/?season=autumn');
-  await expect(page.locator('.scatter')).toHaveClass(/blown/);
+  const field = page.locator('.season-air');
+  const story = page.locator('[data-story]');
+  await expect(field).toHaveAttribute('data-ground', '');
+  const clock = await story.getAttribute('data-takeoff');
   await page.getByRole('button', { name: 'Вибрати коптер' }).click();
   await page.getByRole('button', { name: 'Карбонова рама · 7″' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-aircraft', 'seven');
+  await expect(story).toHaveAttribute('data-takeoff', clock!);
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-aircraft', 'seven');
-  await expect(page.locator('.scatter')).toBeHidden();
+  await expect(field).toHaveAttribute('data-ground', '');
+  const displacement = await page
+    .locator('.season-piece')
+    .first()
+    .evaluate(async (piece) => {
+      const first = piece.getBoundingClientRect();
+      await new Promise((resolve) => setTimeout(resolve, 240));
+      const next = piece.getBoundingClientRect();
+      return Math.hypot(next.x - first.x, next.y - first.y);
+    });
+  expect(displacement).toBeLessThan(0.5);
   await expect(
     page.getByRole('button', { name: 'Верхня пластина', exact: true }),
   ).toHaveCount(1);

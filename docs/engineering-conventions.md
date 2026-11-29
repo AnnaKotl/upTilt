@@ -88,6 +88,13 @@ Scene maths that can be asserted belongs in `src/lib` as a pure function:
 `radio-view.ts` and `flight-path.ts` are the pattern. Canvas textures live in
 `src/graphics/textures.ts`.
 
+The hero starts from a single takeoff clock. `hero-timing.ts` defines the
+rotor and lift cues, `season-particles.ts` computes the particle paths, and
+`season-floor.ts` renders them independently of WebGL. A reload or an
+explicit tour replay starts on settled ground. Theme, language, model and
+scroll changes preserve the current takeoff time. Keep the seasonal layer
+behind the aircraft and suspend its animations outside the hero.
+
 ## Model stills
 
 `src/data/posters.ts` is the only list. `npm run posters` renders exactly it,

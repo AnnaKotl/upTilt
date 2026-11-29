@@ -1,0 +1,70 @@
+---
+// Each outline and its bead share the exact tip position.
+const tips = [
+  [2, 4, 26],
+  [10, 6, 64],
+  [23, 3, 19],
+  [28, 5, 40],
+  [43, 3, 24],
+  [51, 7, 79],
+  [64, 3, 16],
+  [78, 6, 49],
+  [88, 3, 24],
+  [95, 5, 37],
+];
+---
+
+<svg
+  class="roof-ice"
+  viewBox="0 0 104 86"
+  preserveAspectRatio="none"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id="ice-glass">
+      <stop stop-color="#6294ad" stop-opacity=".68" />
+      <stop offset=".36" stop-color="#f2fbff" stop-opacity=".83" />
+      <stop offset=".54" stop-color="#a1cddd" stop-opacity=".4" />
+      <stop offset="1" stop-color="#59879f" stop-opacity=".79" />
+    </linearGradient>
+  </defs>
+  {tips.map(([x, w, h]) => (
+    <g transform={`translate(${x},0)`}>
+      <path
+        fill="url(#ice-glass)"
+        d={`M0 -1 H${w} Q${w * 0.84} ${h * 0.14} ${w * 0.8} ${h * 0.31} L${w * 0.65} ${h * 0.5} Q${w * 0.59} ${h * 0.85} ${w * 0.44} ${h} Q${w * 0.36} ${h * 0.78} ${w * 0.32} ${h * 0.57} L${w * 0.19} ${h * 0.38} Z`}
+      />
+      <path
+        fill="#f1faff"
+        opacity=".61"
+        d={`M${w * 0.27} 0L${w * 0.4} ${h * 0.24} ${w * 0.44} ${h * 0.76} ${w * 0.51} ${h * 0.24}Z`}
+      />
+      {h >= 24 && (
+        <ellipse class="ice-drop" cx={w * 0.44} cy={h} rx=".66" ry="1.5" />
+      )}
+    </g>
+  ))}
+</svg>
+<style>
+  .roof-ice {
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 2%;
+    width: clamp(100px, 19vw, 300px);
+    height: clamp(36px, 10svh, 99px);
+    overflow: visible;
+    opacity: 0.78;
+  }
+  :global([data-season='winter']) .roof-ice {
+    display: block;
+  }
+  .ice-drop {
+    fill: #a6d7e9;
+    stroke: #edfaff;
+    stroke-width: 0.26;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+  }
+</style>

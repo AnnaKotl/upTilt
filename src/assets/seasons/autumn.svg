@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="32" viewBox="0 0 256 32">
+  <defs>
+    <linearGradient id="fold" x1="0" x2="1" y1=".35" y2=".67">
+      <stop stop-color="#fff1bd" stop-opacity=".4"/>
+      <stop offset=".51" stop-color="#fff3d4" stop-opacity=".03"/>
+      <stop offset=".52" stop-color="#42242b" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#311d26" stop-opacity=".08"/>
+    </linearGradient>
+    <path id="maple-blade" d="M14.8 26 10 24.7 10.6 22 3.4 20.1 4.8 17.5 1.2 12.9 7.1 13.6 6.1 9.5 11.1 13.2 10 4.5 13 6.2 16.4 1 18.5 7.1 21.4 5.5 20.1 13.6 24.5 10.9 24.4 14 30.3 11.4 28.1 17.2 30.5 18 22 22.6 22.9 25.2 16.2 24.2Z"/>
+    <g id="maple">
+      <path d="M15.5 23Q15.1 28.4 12.8 30.8" stroke="currentColor" fill="none" stroke-width="1.1" stroke-linecap="round"/>
+      <use href="#maple-blade" fill="currentColor"/>
+      <use href="#maple-blade" fill="url(#fold)" stroke="#4f3c27" stroke-opacity=".32" stroke-width=".48"/>
+      <path d="M15.3 25 16.4 5 M15.5 21 6.3 15 M15.7 20.7 25.9 15.7 M15.9 16.7 12.3 10.1" fill="none" stroke="#fff1c5" stroke-opacity=".48" stroke-width=".65" stroke-linecap="round"/>
+    </g>
+    <path id="oak-blade" d="M14.1 26.5C10.6 26 8.5 23.1 10.6 21.1 4.6 20.4 4 16.5 7.7 16.4L10 16.8C7.8 14.8 3.8 12 6.1 10.4 7.8 9.1 10.1 11.8 11.5 12.6 9.1 7.1 10.3 4.1 13.1 6.6 13.2 1.2 17.2 1 18.1 4.6 19.5 8 18.3 10.1 19 10.8 22 4.6 26 5.5 24.3 10.2 23.5 12.5 21.7 13.5 20.4 15.1 27.1 10.2 29.1 14.5 25.3 17.7 23.3 19.5 20.6 19.7 18.7 20.1 24 19 25.1 22.3 21.6 24.4 19.8 25.6 17.5 25.5 15.5 26.8Z"/>
+    <g id="oak">
+      <path d="M15.2 24Q14.8 28 13.2 31" stroke="currentColor" fill="none" stroke-width="1.1" stroke-linecap="round"/>
+      <use href="#oak-blade" fill="currentColor"/>
+      <use href="#oak-blade" fill="url(#fold)" stroke="#4f3c27" stroke-opacity=".32" stroke-width=".48"/>
+      <path d="M15 26.4Q17.2 16 15.9 5 M16.2 18.4 8.1 12.3 M16 22.1 23.7 17.2 M16.4 14.9 21.6 10.2" fill="none" stroke="#fff1c5" stroke-opacity=".48" stroke-width=".65" stroke-linecap="round"/>
+    </g>
+    <path id="birch-blade" d="M7 25.2Q4.6 22.7 6.4 18.2L6.1 16.8 8.4 14.9 7.9 13.6 10.4 12.1 10.4 10.7 13 9.9 13.4 8.5 16 7.9 16.9 6.5 19.6 6.3Q24.6 4.4 28.7 2.4 27 7.1 26.3 10.4L26.6 12.1 24.6 14.1 24.8 15.8 22.5 17.6 22.4 19.2 19.7 20.3 19.3 22 16.4 22.5 15.4 24Q10.2 27.2 7 25.2Z"/>
+    <g id="birch">
+      <path d="M7.9 24.2Q5.4 27.3 2.7 28.6" stroke="currentColor" fill="none" stroke-width="1.1" stroke-linecap="round"/>
+      <use href="#birch-blade" fill="currentColor"/>
+      <use href="#birch-blade" fill="url(#fold)" stroke="#4f3c27" stroke-opacity=".32" stroke-width=".48"/>
+      <path d="M7 25Q16.4 17.5 26 6 M12.3 20.4 11.9 14.6 M15.6 17.1 21 16.4 M19.3 13.1 19.6 8.8" fill="none" stroke="#fff1c5" stroke-opacity=".48" stroke-width=".65" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <use href="#maple" x="0" color="#e8ad42"/>
+  <use href="#oak" x="32" color="#bc6832"/>
+  <use href="#birch" x="64" color="#e38c32"/>
+  <use href="#maple" x="96" color="#b94c38"/>
+  <use href="#birch" x="128" color="#d9b953"/>
+  <use href="#oak" x="160" color="#94603d"/>
+  <use href="#maple" x="192" color="#d77331"/>
+  <use href="#birch" x="224" color="#a54432"/>
+</svg>

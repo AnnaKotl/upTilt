@@ -49,7 +49,7 @@
   --ink: #202328;
   --muted: #526669;
   --line: #becfcb;
-  --accent: #94431a;
+  --accent: #a45124;
 }
 :root[data-palette='copper'] {
   --accent: #f4ab76;
@@ -127,22 +127,22 @@ body {
   }
 }
 :root[data-season='winter'] {
-  --accent: #b6e4ff;
+  --accent: #8ed8ff;
 }
 :root[data-season='spring'] {
-  --accent: #ffbed5;
+  --accent: #ffa6c6;
 }
 :root[data-season='summer'] {
-  --accent: #cbec93;
+  --accent: #b5e67f;
 }
 :root[data-theme='light'][data-season='winter'] {
-  --accent: #174f76;
+  --accent: #096895;
 }
 :root[data-theme='light'][data-season='spring'] {
-  --accent: #812847;
+  --accent: #a03766;
 }
 :root[data-theme='light'][data-season='summer'] {
-  --accent: #354f16;
+  --accent: #457024;
 }
 [hidden] {
   display: none !important;
