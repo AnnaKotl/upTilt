@@ -1,5 +1,6 @@
 ---
 import { parkedPose } from '../../data/flight-path';
+import { matBounds } from '../../data/airframe';
 import { heroTiming } from '../../data/hero-timing';
 import LinkArrow from '../../components/ui/LinkArrow.vue';
 import BootScreen from '../../components/scene/BootScreen.astro';
@@ -54,24 +55,41 @@ const kit = [
     try {
       if (!sessionStorage.getItem('uptilt:boot') && !location.hash) {
         const root = document.documentElement;
-        root.dataset.bootStart = String(performance.now());
         root.dataset.boot = 'pending';
         sessionStorage.setItem('uptilt:boot', '1');
-        setTimeout(() => {
+        // Let the first keyboard navigation reach the skip link immediately.
+        const endBoot = () => {
           delete root.dataset.boot;
+          document.removeEventListener('keydown', onKey);
+          document.removeEventListener('animationend', onFade);
+          document.removeEventListener('animationcancel', onFade);
+        };
+        const onKey = (event) => {
+          if (event.key === 'Tab') endBoot();
+        };
+        const onFade = (event) => {
+          if (event.animationName === 'boot-out') endBoot();
+        };
+        document.addEventListener('animationend', onFade);
+        document.addEventListener('animationcancel', onFade);
+        document.addEventListener('keydown', onKey);
+        setTimeout(() => {
+          if (root.dataset.boot === 'pending') endBoot();
         }, 2000);
       }
     } catch {}
   </script>
+  <BootScreen slot="boot" />
   <div
     class="flight-story"
     data-story
     style={{
+      '--mat-left': `${100 * matBounds.left}%`,
+      '--mat-right': `${100 * (1 - matBounds.right)}%`,
       '--hero-lift-start': `${heroTiming.liftStart}s`,
       '--hero-lift-end': `${heroTiming.liftEnd}s`,
     }}
   >
-    <BootScreen />
     <div class="scene-stage" aria-hidden="true">
       <div class="stage-light"></div>
       <div class="bench-mat"></div>

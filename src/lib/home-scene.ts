@@ -59,13 +59,6 @@ export function initHomeScene(story: HTMLElement) {
     clearTimeout(deadline);
     clearTimeout(timer);
     waiting = false;
-    const root = document.documentElement;
-    if (root.dataset.boot === 'pending') {
-      root.dataset.boot = 'ready';
-      setTimeout(() => {
-        delete root.dataset.boot;
-      }, 180);
-    }
     started = performance.now();
     story.dataset.takeoff = String(started);
     delete story.dataset.awaiting;
@@ -83,12 +76,14 @@ export function initHomeScene(story: HTMLElement) {
   function ready() {
     if (!waiting || sleeping || document.hidden) return;
     const root = document.documentElement;
-    const remaining =
-      Number(root.dataset.bootStart ?? 0) + 420 - performance.now();
-    if (root.dataset.boot === 'pending' && remaining > 0) {
-      clearTimeout(timer);
-      timer = window.setTimeout(ready, remaining);
-    } else start();
+    if (root.dataset.boot === 'pending') {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        delete root.dataset.boot;
+      } else {
+        root.dataset.boot = 'ready';
+      }
+    }
+    start();
   }
 
   async function sync() {

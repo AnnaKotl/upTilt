@@ -1,5 +1,5 @@
 ---
-import LinkArrow from '../ui/LinkArrow.vue';
+import ChapterLink from './ChapterLink.vue';
 import { pageUrl, type Locale } from '../../lib/i18n';
 import Icon from '../ui/Icon.vue';
 import StudyPoster from './StudyPoster.astro';
@@ -89,27 +89,24 @@ const routes = [
     <ul>
       {routes.map((route, index) => (
         <li style={`--step:${index}`}>
-          <a href={pageUrl(locale, 'knowledge/' + route.path)}>
-            <div class="route-title">
-              <Icon name={route.icon} />
-              <strong>{route.name[i]}</strong>
-            </div>
-            <p>{route.detail[i]}</p>
-            <small>
-              <span>{route.target[i]}</span>
-              <LinkArrow />
-              <span class="route-corner" aria-hidden="true">
-                <svg viewBox="0 0 100 36" preserveAspectRatio="none">
-                  <path d="M0 35H94L99 30V1" />
-                  <path
-                    class="pcb-current"
-                    pathLength="100"
-                    d="M0 35H94L99 30V1"
-                  />
-                </svg>
-              </span>
-            </small>
-          </a>
+          <ChapterLink
+            href={pageUrl(locale, 'knowledge/' + route.path)}
+            icon={route.icon}
+            titleText={route.name[i]}
+            detail={route.detail[i]}
+            caption={route.target[i]}
+          >
+            <span class="route-corner" aria-hidden="true">
+              <svg viewBox="0 0 100 36" preserveAspectRatio="none">
+                <path d="M0 35H94L99 30V1" />
+                <path
+                  class="pcb-current"
+                  pathLength="100"
+                  d="M0 35H94L99 30V1"
+                />
+              </svg>
+            </span>
+          </ChapterLink>
         </li>
       ))}
     </ul>
@@ -200,46 +197,9 @@ const routes = [
   li {
     margin-top: calc(var(--step) * clamp(2.8rem, 11svh, 8rem));
   }
-  li a {
-    position: relative;
-    display: grid;
-    width: 100%;
-    max-width: 100%;
-    gap: clamp(0.85rem, 2.4svh, 1.6rem);
-    padding-block: 0.32rem;
-  }
-  .route-title {
-    display: flex;
-    gap: 0.65rem;
-    align-items: baseline;
-  }
-  .route-title :global(svg) {
-    flex: none;
-    align-self: flex-start;
-    width: clamp(1.75rem, 2.25vw, 2.25rem);
-    height: auto;
-    margin-top: 0.02em;
-    color: var(--muted);
-  }
-  strong {
-    font:
-      700 clamp(1.22rem, 2vw, 1.68rem)/1.2 Play,
-      sans-serif;
-  }
-  p {
-    color: var(--muted);
-    font-size: 1rem;
-    line-height: 1.55;
-  }
-  small,
   .search-toggle {
     color: var(--accent);
     font: 0.85rem/1.5 var(--font-mono);
-  }
-  small {
-    display: flex;
-    gap: 0.45rem;
-    align-items: center;
   }
   .route-corner {
     position: relative;
@@ -328,17 +288,12 @@ const routes = [
     outline: none;
   }
   .search-toggle,
-  li a :is(strong, small),
   form button {
     transition: color 0.2s ease;
   }
   .search-toggle:is(:hover, :focus-visible),
-  li a:is(:hover, :focus-visible) small,
   form button:is(:hover, :focus-visible) {
     color: color-mix(in srgb, var(--accent) 65%, var(--ink));
-  }
-  li a:is(:hover, :focus-visible) strong {
-    color: var(--accent);
   }
   input {
     min-width: 0;

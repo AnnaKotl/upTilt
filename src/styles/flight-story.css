@@ -401,28 +401,6 @@ html:has(.flight-story [data-stop]:target) {
   color: #faf7ed;
   background: #39495a;
 }
-.view-land,
-.view-shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-.view-land {
-  inset: -48px 0;
-  transform: translate(var(--look, 0px), var(--drift, 0px));
-}
-.view-land img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 0.7s;
-}
-.view-shade {
-  background:
-    linear-gradient(#1218208a, transparent 35% 66%, #101720aa),
-    repeating-linear-gradient(0deg, transparent 0 3px, #19232c0d 3px 4px);
-}
 .osd-hud {
   position: absolute;
   inset: 23% 9% 20%;
@@ -713,11 +691,6 @@ html:has(.flight-story [data-stop]:target) {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .view-land {
-    transform: none;
-  }
-}
 @media (prefers-reduced-motion: no-preference) {
   .lifting .hero-machine {
     animation: poster-lift calc(var(--hero-lift-end) - var(--hero-lift-start))
@@ -909,39 +882,6 @@ html:has(.flight-story [data-stop]:target) {
 .osd-note p {
   margin-top: 0.25rem;
 }
-.goggle-view {
-  --land-filter: saturate(0.85);
-  --exposure: brightness(1);
-}
-[data-season='winter'] .goggle-view {
-  --land-filter: saturate(0.25) contrast(0.86) brightness(1.22);
-}
-[data-season='autumn'] .goggle-view {
-  --land-filter: sepia(0.3) saturate(0.91) contrast(0.94);
-}
-[data-season='spring'] .goggle-view {
-  --land-filter: saturate(0.94) brightness(1.06);
-}
-[data-season='summer'] .goggle-view {
-  --land-filter: saturate(1.15) sepia(0.08) brightness(1.08);
-}
-[data-theme='dark'] .goggle-view {
-  /* Dusk, not night. */
-  --exposure: saturate(0.78) brightness(0.72) contrast(0.96);
-}
-.view-land {
-  inset: -14%;
-  transform: perspective(1000px) scale(var(--zoom, 1))
-    translate(var(--look, 0px), calc(var(--drift, 0px) + var(--look-y, 0px)))
-    rotateX(var(--tilt, 0deg));
-  transition: transform 0.18s ease-out;
-}
-.view-land img {
-  /* Puts the shoreline mid-frame: trees one side, open water the other. */
-  transform: scale(1.12) translateX(-16.6%);
-  filter: var(--land-filter) var(--exposure);
-  transition: filter 0.75s;
-}
 .osd-hud {
   inset: clamp(4%, 5svh, 9%) 4.5%;
   border: 0;
@@ -1006,11 +946,6 @@ html:has(.flight-story [data-stop]:target) {
   }
   .osd-hud {
     inset: 13% 5% 13% 14%;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .view-land {
-    transform: none;
   }
 }
 
@@ -1122,7 +1057,7 @@ html:has(.flight-story [data-stop]:target) {
 .bench-mat,
 .flight-story:not([data-live]) .parts-board:before {
   position: absolute;
-  inset: 9.05% 7.14% 9.05% 9.14%;
+  inset: 9.05% var(--mat-right) 9.05% var(--mat-left);
   --mat-surface: #214945;
   --mat-rim: #2c5955;
   --mat-tick: #e1f5e651;
@@ -1134,6 +1069,8 @@ html:has(.flight-story [data-stop]:target) {
     repeating-linear-gradient(90deg, var(--mat-tick) 0 1px, transparent 1px 8px)
       left 12px top 6px / calc(100% - 24px) 4px no-repeat,
     repeating-linear-gradient(var(--mat-tick) 0 1px, transparent 1px 8px) left
+      6px top 12px / 4px calc(100% - 24px) no-repeat,
+    repeating-linear-gradient(var(--mat-tick) 0 1px, transparent 1px 8px) right
       6px top 12px / 4px calc(100% - 24px) no-repeat,
     linear-gradient(
         135deg,
@@ -1147,7 +1084,7 @@ html:has(.flight-story [data-stop]:target) {
         transparent calc(76% + 1px)
       )
       content-box,
-    url('../assets/bench-grid.svg') left top / 80px 80px repeat content-box,
+    url('../assets/bench-grid.svg') left top / 80px 80px round content-box,
     linear-gradient(120deg, var(--mat-rim), var(--mat-surface) 40%) border-box;
   box-shadow:
     inset 0 0 0 2px #ffffff0c,
@@ -1359,7 +1296,7 @@ html:has(.flight-story [data-stop]:target) {
     top: 100%;
   }
   .flight-story:not([data-live]) .parts-board:before {
-    inset: 9.05% 7.14% 9.05% 9.14%;
+    inset: 9.05% var(--mat-right) 9.05% var(--mat-left);
   }
 }
 
@@ -1486,47 +1423,6 @@ html:has(.flight-story [data-stop]:target) {
   }
 }
 
-.season-weather {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-[data-season='winter'] .season-weather {
-  opacity: 0.35;
-  background-image:
-    radial-gradient(1.3px 1.3px at 18% 30%, white 85%, transparent),
-    radial-gradient(1.8px 1.8px at 73% 65%, white 85%, transparent);
-  background-size:
-    157px 181px,
-    221px 249px;
-}
-[data-season='autumn'] .season-weather {
-  opacity: 0.16;
-  background-image: repeating-linear-gradient(
-    107deg,
-    transparent 0 30px,
-    #ccdbef 31px,
-    transparent 32px
-  );
-  mask-image: repeating-linear-gradient(
-    0deg,
-    transparent 0 105px,
-    black 107px,
-    transparent 121px
-  );
-}
-@media (prefers-reduced-motion: no-preference) {
-  .goggle-view[data-phase]:not([data-phase='0']) .season-weather {
-    animation: weather-shift 7s linear infinite;
-  }
-}
-@keyframes weather-shift {
-  to {
-    background-position: -24px 181px;
-  }
-}
-
 .hud-rpm {
   right: 0;
   top: 2.8rem;
@@ -1554,13 +1450,13 @@ html:has(.flight-story [data-stop]:target) {
   position: fixed;
   inset: 0;
   z-index: 30;
-  pointer-events: none;
+  pointer-events: auto;
   place-items: center;
   background: var(--surface);
   color: var(--muted);
 }
-[data-theme='light'] .boot-screen {
-  color: var(--muted);
+[data-boot='pending'] body > :not(.boot-screen, script, style) {
+  visibility: hidden;
 }
 [data-boot] .boot-screen {
   display: grid;
@@ -1570,7 +1466,7 @@ html:has(.flight-story [data-stop]:target) {
   inset: 0;
   width: 100%;
   height: 100%;
-  stroke-width: 0.78;
+  stroke-width: 0.56;
   filter: drop-shadow(0 0 2px #b8d8ee66);
 }
 /* A phone shows the pattern as a band, not a full screen of traces. */
@@ -1604,7 +1500,9 @@ html:has(.flight-story [data-stop]:target) {
   animation: boot-lines 0.9s ease-in-out infinite alternate;
 }
 [data-boot='ready'] .boot-screen {
-  animation: boot-out 0.18s ease-out both;
+  background: transparent;
+  pointer-events: none;
+  animation: boot-out 0.95s ease-out both;
 }
 @keyframes boot-lines {
   from {
@@ -1617,11 +1515,19 @@ html:has(.flight-story [data-stop]:target) {
   }
 }
 @keyframes boot-out {
-  25% {
-    color: var(--ink);
+  24% {
+    opacity: 1;
   }
   to {
     opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot-trace {
+    animation: none;
+  }
+  [data-boot='ready'] .boot-screen {
+    display: none;
   }
 }
 .fpv-word,
@@ -1668,10 +1574,7 @@ html:has(.flight-story [data-stop]:target) {
 .goggle-view {
   background: var(--surface);
 }
-.view-land,
-.season-weather {
-  opacity: var(--signal-image, 1);
-}
+
 .goggle-view[data-phase='5'] .osd-status {
   top: 61%;
 }
@@ -1759,12 +1662,6 @@ html:has(.flight-story [data-stop]:target) {
   .goggle-chapter {
     height: auto;
     min-height: 100svh;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-boot='ready'] .boot-screen {
-    display: none;
   }
 }
 
@@ -1944,10 +1841,6 @@ html:has(.flight-story [data-stop]:target) {
   .core-port::before {
     animation: none;
   }
-  .view-land {
-    transform: none;
-    transition: none;
-  }
 }
 
 @media (min-width: 841px) and (min-height: 380px) {
@@ -1983,7 +1876,7 @@ html:has(.flight-story [data-stop]:target) {
 .goggle-view[data-exhausted='true'] .video-noise {
   opacity: 1;
 }
-.goggle-view[data-exhausted='true'] :is(.view-land, .osd-hud, .season-weather) {
+.goggle-view[data-exhausted='true'] :is(.view-land, .osd-hud) {
   visibility: hidden;
 }
 
@@ -2031,8 +1924,7 @@ html:has(.flight-story [data-stop]:target) {
   animation: none;
   opacity: 0;
 }
-.goggle-view[data-lost='true'] .osd-hud,
-.goggle-view[data-lost='true'] .season-weather {
+.goggle-view[data-lost='true'] .osd-hud {
   visibility: hidden;
 }
 

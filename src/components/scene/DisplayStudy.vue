@@ -4,6 +4,8 @@ import { usePointerNote } from '../../lib/usePointerNote';
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import { useStudySelection } from '../../lib/useStudySelection';
 import { type Locale } from '../../lib/i18n';
+import { fields, fieldMarks } from '../../data/osd-fields';
+import GoggleLandscape from './GoggleLandscape.vue';
 import StudyNote from './StudyNote.vue';
 import Icon from '../ui/Icon.vue';
 const input = defineProps<{ locale: Locale }>();
@@ -155,7 +157,7 @@ function measure() {
     '--bands',
     String(reduced() ? 0 : Math.sin(exit * Math.PI) * 0.42),
   );
-  style.setProperty('--zoom', String(reduced() ? 1 : 1.12 + 0.45 * p));
+  style.setProperty('--zoom', String(reduced() ? 1 : 1.05 + 0.12 * p));
   style.setProperty('--dropout', String(reduced() ? 0 : exit ** 2));
   style.setProperty('--hud-opacity', String(reduced() ? 1 : 1 - exit ** 3));
 }
@@ -216,113 +218,6 @@ onBeforeUnmount(() => {
 });
 const { surface, noteAt, place } = usePointerNote();
 const base = import.meta.env.BASE_URL + 'media/study/';
-const fieldMarks: Record<string, string> = {
-  time: '◷',
-  altitude: 'ALT',
-  speed: 'GS',
-};
-const fields = [
-  {
-    id: 'time',
-    value: '00:00',
-    uk: 'Таймер',
-    en: 'Timer',
-    text: {
-      uk: 'Час від початку цього польоту у хвилинах і секундах.',
-      en: 'Time since the start of this flight, in minutes and seconds.',
-    },
-  },
-  {
-    id: 'voltage',
-    value: '4.35 V',
-    uk: 'Напруга',
-    en: 'Battery voltage',
-    text: {
-      uk: 'Напруга однієї комірки LiHV у вольтах. У цій демонстрації заряджена комірка має 4,35 В.',
-      en: 'Voltage across a single LiHV cell, measured in volts. This simulation starts with a fully charged cell at 4.35 V.',
-    },
-  },
-  {
-    id: 'current',
-    value: '2.1 A',
-    uk: 'Струм',
-    en: 'Current',
-    text: {
-      uk: 'Це струм, який у цей момент споживає коптер. Його вимірюють в амперах.',
-      en: 'The current drawn by the quad at this instant, measured in amperes.',
-    },
-  },
-  {
-    id: 'charge',
-    value: '0 mAh',
-    uk: 'Витрачений заряд',
-    en: 'Charge used',
-    text: {
-      uk: 'Лічильник показує, скільки заряду вже витрачено з акумулятора.',
-      en: 'The counter shows how much charge the quad has drawn from the battery.',
-    },
-  },
-  {
-    id: 'link',
-    value: 'LQ 100%',
-    uk: 'Якість зв’язку',
-    en: 'Link quality',
-    text: {
-      uk: 'Відсоток очікуваних пакетів керування, які отримав приймач. Відеосигнал має окремий канал.',
-      en: 'Percentage of expected control packets received. The video feed uses a separate link.',
-    },
-  },
-  {
-    id: 'compass',
-    value: 'N',
-    uk: 'Компас',
-    en: 'Compass',
-    text: {
-      uk: 'Центральна позначка показує курс коптера. Літера N означає північ.',
-      en: 'The centre mark shows the heading of the quad. N stands for north.',
-    },
-  },
-  {
-    id: 'altitude',
-    uk: 'Висота',
-    en: 'Altitude',
-    value: '12 m',
-    text: {
-      uk: 'Висота відносно початкової позначки.',
-      en: 'Height relative to the starting reference.',
-    },
-  },
-  {
-    id: 'rpm',
-    uk: 'Оберти двигуна',
-    en: 'Motor speed',
-    value: '9 200 RPM',
-    text: {
-      uk: 'Кількість обертів двигуна за хвилину. Це умовний показник для цього кадру.',
-      en: 'Motor revolutions per minute. The value shown here belongs to the sample scene.',
-    },
-  },
-  {
-    id: 'position',
-    uk: 'Координати',
-    en: 'Coordinates',
-    value: '48.0000° N · 16.0000° E',
-    text: {
-      uk: 'Спочатку показано широту, потім довготу. Координати тут умовні.',
-      en: 'Latitude comes first, followed by longitude. These are sample coordinates.',
-    },
-  },
-  {
-    id: 'speed',
-    uk: 'Наземна швидкість',
-    en: 'Ground speed',
-    value: '14 km/h',
-    text: {
-      uk: 'Швидкість відносно землі за даними GPS. Набір полів залежить від датчиків і профілю OSD.',
-      en: 'GPS speed over the ground. The available fields depend on the sensors and OSD profile.',
-    },
-  },
-] as const;
 function reading(field: (typeof fields)[number]) {
   if (!time.value) return field.value;
   const t = time.value;
@@ -396,18 +291,7 @@ const shown = computed(() =>
       @pointermove="look"
       @pointerleave="centreView"
     >
-      <div class="view-land" aria-hidden="true">
-        <img
-          :src="base + 'forest-lake.webp'"
-          width="1280"
-          height="853"
-          loading="lazy"
-          decoding="async"
-          alt=""
-        />
-      </div>
-      <div class="view-shade"></div>
-      <div class="season-weather" aria-hidden="true"></div>
+      <GoggleLandscape />
       <div
         class="video-noise"
         :style="{ backgroundImage: `url(${base}video-grain.png)` }"

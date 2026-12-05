@@ -6,6 +6,15 @@ import RotorWake from './RotorWake.astro';
 
 <div class="season-air" aria-hidden="true">
   <div class="season-bed">
+    <div class="snow-clumps">
+      {[
+        ['13%', '65%', '2.8rem'],
+        ['59%', '87%', '3.65rem'],
+        ['85%', '36%', '2.1rem'],
+      ].map(([left, top, width], i) => (
+        <i style={{ left, top, width, backgroundPositionX: `${i * 50}%` }}></i>
+      ))}
+    </div>
     {particles.map((p, i) => (
       <i
         class="season-piece"
@@ -61,6 +70,19 @@ import RotorWake from './RotorWake.astro';
   }
   .season-air[data-ground] .season-bed {
     opacity: 1;
+  }
+  .snow-clumps {
+    display: none;
+  }
+  :global([data-season='winter']) .snow-clumps {
+    display: block;
+  }
+  .snow-clumps i {
+    position: absolute;
+    aspect-ratio: 4;
+    background: url('../../assets/seasons/snow-clump.svg') center / 300% 100%
+      no-repeat;
+    max-width: 12%;
   }
   .season-piece {
     display: block;

@@ -413,6 +413,7 @@ test('a full drawing stays in view before the parts mat appears', async ({
   const scene = page.locator('[data-story]');
   const mat = page.locator('.bench-mat');
   await expect(scene).toHaveAttribute('data-live', 'true');
+  await expect(page.locator('.boot-screen')).toBeHidden();
   const seek = (fraction: number) =>
     page.locator('#motion').evaluate((gate, progress) => {
       const { top, height } = gate.getBoundingClientRect();
@@ -501,7 +502,9 @@ test('both settled layouts keep the names and the opened corner card inside the 
     await expect(buttons).toHaveCount(model === 'seven' ? 16 : 13);
     const mat = await page.locator('.bench-mat').boundingBox();
     const topic = page.locator('#anatomy .mat-topic');
-    await expect(topic).toHaveAccessibleName('Будова дрона');
+    await expect(topic).toHaveAccessibleName(
+      'Будова дрона Рама, камера й пропелери.',
+    );
     const topicBox = (await topic.boundingBox())!;
     const rail = (await page.locator('[data-model-menu]').boundingBox())!;
     expect(topicBox.x).toBeGreaterThanOrEqual(rail.x + rail.width);

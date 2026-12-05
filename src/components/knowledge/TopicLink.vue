@@ -7,7 +7,6 @@ defineProps<{
   topic: Topic;
   locale: Locale;
   compact?: boolean;
-  heading?: boolean;
 }>();
 </script>
 <template>
@@ -19,12 +18,8 @@ defineProps<{
     <template v-else>
       <Icon :name="topic.icon" />
       <div>
-        <component
-          :is="heading ? 'h2' : 'strong'"
-          :class="{ 'section-title': heading }"
-          >{{ topic.title[locale] }} <LinkArrow
-        /></component>
-        <small v-if="!heading">{{ topic.summary[locale] }}</small>
+        <strong>{{ topic.title[locale] }} <LinkArrow /></strong>
+        <small>{{ topic.summary[locale] }}</small>
       </div>
     </template>
   </a>

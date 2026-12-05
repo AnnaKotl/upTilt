@@ -36,7 +36,7 @@ export function pageTags(
   base?: string,
 ): PageTags {
   const canonical = absoluteUrl(locale, path, site, base);
-  const full = `${title} · ${siteName}`;
+  const full = path ? `${title} · ${siteName}` : siteName;
   const image = new URL(
     (base ?? import.meta.env.BASE_URL).replace(/\/+$/, '') +
       '/' +

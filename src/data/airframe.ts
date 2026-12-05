@@ -217,9 +217,16 @@ const rows = [
   ['camera', 'antenna', 'battery', 'battery-holder'],
   ['connector', 'power-lead', 'light-strip', 'mounts'],
 ];
+// Scene-space bounds of the live mat, also used for the CSS rim and heading.
+export const matBounds = { left: 0.1333, right: 0.9286 } as const;
 export function matPosition(part: StudyPart, openFrame: boolean) {
   const row = openFrame ? rows.findIndex((ids) => ids.includes(part.id)) : -1;
   const x = row < 0 ? part.x : 0.178 + rows[row].indexOf(part.id) * 0.222;
   const y = row < 0 ? part.y : 0.16 + row * 0.217;
-  return { x: 0.51 + (x - 0.51) * 0.91, y: 0.5 + (y - 0.5) * 0.91 };
+  // The authored board spans x = .05 … .97. Project that interval onto the mat.
+  const u = (x - 0.05) / 0.92;
+  return {
+    x: matBounds.left + u * (matBounds.right - matBounds.left),
+    y: 0.5 + (y - 0.5) * 0.91,
+  };
 }

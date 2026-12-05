@@ -1,5 +1,6 @@
 ---
 import { pageUrl } from '../lib/i18n';
+import SiteIcons from '../components/layout/SiteIcons.astro';
 import { paths } from '../components/ui/paths';
 ---
 
@@ -9,7 +10,8 @@ import { paths } from '../components/ui/paths';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>upTilt</title>
+    <title>{import.meta.env.DEV ? 'DEV upTilt' : 'upTilt'}</title>
+    <SiteIcons />
     <style is:inline>
       html {
         background: #0d0f13;

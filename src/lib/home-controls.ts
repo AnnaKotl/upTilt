@@ -34,6 +34,9 @@ const shell = [
   '#before-flight a',
   '#before-flight li a span',
   'meta[name="description"]',
+  'link[rel="canonical"]',
+  'meta[property^="og:"]',
+  'meta[name^="twitter:"]',
 ];
 function capture(doc: Document) {
   return shell.map((selector) =>

@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { seasonPreview } from '../lib/preferences';
 import ActionLabel from '../components/ui/ActionLabel.vue';
 import Icon from '../components/ui/Icon.vue';
+import SiteIcons from '../components/layout/SiteIcons.astro';
 import Header from '../components/layout/Header.astro';
 import pixelCyrillic from '../assets/fonts/press-start-2p-cyrl.woff2?url';
 import pixelLatin from '../assets/fonts/press-start-2p-latin.woff2?url';
@@ -56,7 +57,7 @@ const tags = pageTags(
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
-    <title>{tags.title}</title>
+    <title>{import.meta.env.DEV ? 'DEV ' + tags.title : tags.title}</title>
     <link rel="canonical" href={tags.canonical} />
     {tags.meta.map((tag) => (
       <meta {...tag} />
@@ -64,11 +65,7 @@ const tags = pageTags(
     {preloadedFonts.map((href) => (
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
     ))}
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href={`${import.meta.env.BASE_URL}favicon.svg`}
-    />
+    <SiteIcons />
     {tags.alternates.map((alternate) => (
       <link rel="alternate" {...alternate} />
     ))}
@@ -114,6 +111,7 @@ const tags = pageTags(
     >
       {text.skip}
     </a>
+    <slot name="boot" />
     <Header locale={locale} path={path} />
     <main id="main" tabindex="-1">
       <slot />

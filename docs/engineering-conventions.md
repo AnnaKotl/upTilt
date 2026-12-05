@@ -95,7 +95,10 @@ explicit tour replay starts on settled ground. Theme, language, model and
 scroll changes preserve the current takeoff time. Keep the seasonal layer
 behind the aircraft and suspend its animations outside the hero.
 The rotor wake uses the same sprites and starts at the airborne cue. Keep
-its animation phase when the reader leaves the hero and returns.
+its animation phase when the reader leaves the hero and returns. Place airborne
+sprites outside the aircraft silhouette in both poster and live layouts.
+`matBounds` and `matPosition` in `airframe.ts` supply the CSS mat edges,
+part controls and WebGL slots. Check both aircraft when changing the board.
 
 ## Model stills
 

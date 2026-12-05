@@ -14,13 +14,13 @@ test('the rotor wake starts after takeoff and pauses outside the hero', async ({
         .getAnimations({ subtree: true })
         .map((animation) => animation.playState),
     );
-  await expect(pieces).toHaveCount(4);
+  await expect(pieces).toHaveCount(6);
   expect(await states()).toEqual([]);
 
   await expect(story).toHaveAttribute('data-airborne', 'true', {
     timeout: 10_000,
   });
-  await expect.poll(states).toEqual(Array(4).fill('running'));
+  await expect.poll(states).toEqual(Array(6).fill('running'));
   await expect
     .poll(() =>
       pieces.first().evaluate((el) => Number(getComputedStyle(el).opacity)),
@@ -30,12 +30,12 @@ test('the rotor wake starts after takeoff and pauses outside the hero', async ({
   await page.evaluate(() =>
     scrollTo({ top: innerHeight, behavior: 'instant' }),
   );
-  await expect.poll(states).toEqual(Array(4).fill('paused'));
+  await expect.poll(states).toEqual(Array(6).fill('paused'));
   const time = () =>
     pieces.first().evaluate((el) => el.getAnimations()[0].currentTime);
   const pausedAt = await time();
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-  await expect.poll(states).toEqual(Array(4).fill('running'));
+  await expect.poll(states).toEqual(Array(6).fill('running'));
   expect(Number(await time())).toBeGreaterThanOrEqual(Number(pausedAt));
 
   await page.emulateMedia({ reducedMotion: 'reduce' });

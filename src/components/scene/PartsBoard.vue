@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { topics } from '../../data/topics';
-import TopicLink from '../knowledge/TopicLink.vue';
+import ChapterLink from './ChapterLink.vue';
 import { usePageLanguage } from '../../lib/page-language';
 import { currentAircraft, type Aircraft } from '../../lib/aircraft';
 import { ref, nextTick, onMounted, onBeforeUnmount } from 'vue';
-import { isThemed } from '../../data/posters';
+import PartPoster from './PartPoster.vue';
 import { parts, matPosition, separateBoards } from '../../data/airframe';
 import { useStudySelection } from '../../lib/useStudySelection';
-import { type Locale } from '../../lib/i18n';
+import { pageUrl, type Locale } from '../../lib/i18n';
 import StudyNote from './StudyNote.vue';
 import { partArticle } from '../../data/study-titles';
 const input = defineProps<{ locale: Locale }>();
@@ -17,7 +17,6 @@ const { selected, choose, ready } = useStudySelection(parts, 'part');
 const hover = ref<number | null>(null),
   dialog = ref<InstanceType<typeof StudyNote>>(),
   opener = ref<HTMLElement>();
-const base = import.meta.env.BASE_URL + 'media/study/';
 const model = ref<Aircraft>('whoop');
 function syncModel() {
   model.value = currentAircraft();
@@ -55,9 +54,6 @@ function poster(id: string) {
   return model.value === 'seven' && (sevenOwn.has(id) || separateBoards.has(id))
     ? 'seven-' + id
     : id;
-}
-function art(id: string) {
-  return base + poster(id);
 }
 function name(part: (typeof parts)[number]) {
   if (model.value === 'seven' && part.id === 'antenna')
@@ -151,12 +147,14 @@ async function open(event: Event, index: number) {
     class="anatomy-chapter"
   >
     <div class="board-pin">
-      <TopicLink
+      <ChapterLink
         heading
         class="mat-topic"
         :inert="!settled"
-        :topic="anatomy"
-        :locale="locale"
+        :href="pageUrl(locale, 'knowledge/' + anatomy.id)"
+        :icon="anatomy.icon"
+        :title-text="anatomy.title[locale]"
+        :caption="anatomy.summary[locale]"
       />
       <div class="parts-board">
         <button
@@ -181,21 +179,11 @@ async function open(event: Event, index: number) {
           @blur="highlight(null)"
           @click="open($event, i)"
         >
-          <span
+          <PartPoster
             v-if="model === 'seven' || !separateBoards.has(part.id)"
             class="part-render"
-            aria-hidden="true"
-            ><img
-              :class="{ 'night-image': isThemed(poster(part.id)) }"
-              :src="art(part.id) + '-dark.webp'"
-              loading="lazy"
-              alt="" /><img
-              v-if="isThemed(poster(part.id))"
-              class="day-image"
-              :src="art(part.id) + '-light.webp'"
-              alt=""
-              loading="lazy"
-          /></span>
+            :name="poster(part.id)"
+          />
           <span class="part-label">{{ name(part) }}</span>
         </button>
       </div>
@@ -211,16 +199,7 @@ async function open(event: Event, index: number) {
       @closed="opener?.focus({ preventScroll: true })"
     >
       <template #image>
-        <span class="dialog-render" aria-hidden="true"
-          ><img
-            :class="{ 'night-image': isThemed(poster(parts[selected].id)) }"
-            :src="art(parts[selected].id) + '-dark.webp'"
-            alt="" /><img
-            v-if="isThemed(poster(parts[selected].id))"
-            class="day-image"
-            :src="art(parts[selected].id) + '-light.webp'"
-            alt=""
-        /></span>
+        <PartPoster class="dialog-render" :name="poster(parts[selected].id)" />
       </template>
       <template #alias>
         <small
@@ -236,16 +215,13 @@ async function open(event: Event, index: number) {
 </template>
 <style scoped>
 .mat-topic {
-  --topic-icon-size: 2rem;
+  --chapter-icon: 1.3rem;
+  --chapter-icon-gap: 0.42rem;
+  --chapter-title: clamp(0.98rem, 1.12vw, 1.2rem);
+  --chapter-caption: 0.76rem;
+  --chapter-gap: 0.38rem;
   width: fit-content;
-  color: var(--ink);
-  opacity: 1;
-  transition:
-    opacity var(--ui-motion),
-    color var(--ui-motion);
-}
-.mat-topic :deep(h2) {
-  font-size: clamp(0.85rem, 1.2vw, 1.2rem);
+  transition: opacity var(--ui-motion);
 }
 .mat-topic[inert] {
   opacity: 0;
@@ -254,20 +230,23 @@ async function open(event: Event, index: number) {
   .mat-topic {
     position: absolute;
     z-index: 2;
-    top: 0;
-    left: 10%;
-    height: 9svh;
-    align-items: center;
+    top: 4.5%;
+    left: var(--mat-left);
+    translate: 0 -50%;
   }
 }
 @media (min-width: 1200px) and (min-height: 380px) {
   .mat-topic {
-    --topic-padding: 0.15rem;
-    top: 74%;
-    left: calc(4.57% + var(--tap) / 2);
-    height: auto;
-    transform-origin: left center;
-    transform: rotate(-90deg);
+    left: calc(var(--tap) + 0.65rem);
+    width: calc(var(--mat-left) - var(--tap) - 1.2rem);
+    top: 50%;
+  }
+}
+@media (min-width: 841px) and (max-width: 1199px) and (min-height: 380px) and (max-height: 570px) {
+  .mat-topic {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
   }
 }
 </style>

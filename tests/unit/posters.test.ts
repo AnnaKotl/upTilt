@@ -28,6 +28,7 @@ describe('model still manifest', () => {
     // Backdrops and textures are authored by hand, not rendered from the model.
     const authored = new Set([
       'forest-lake.webp',
+      'forest-lake-wide.avif',
       'lake-day.webp',
       'lake-dusk.webp',
       'video-grain.png',
