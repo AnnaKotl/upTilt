@@ -51,34 +51,6 @@ const kit = [
 ---
 
 <SiteLayout locale={locale} title="FPV" description={t(locale).intro}>
-  <script slot="head" is:inline>
-    try {
-      if (!sessionStorage.getItem('uptilt:boot') && !location.hash) {
-        const root = document.documentElement;
-        root.dataset.boot = 'pending';
-        sessionStorage.setItem('uptilt:boot', '1');
-        // Let the first keyboard navigation reach the skip link immediately.
-        const endBoot = () => {
-          delete root.dataset.boot;
-          document.removeEventListener('keydown', onKey);
-          document.removeEventListener('animationend', onFade);
-          document.removeEventListener('animationcancel', onFade);
-        };
-        const onKey = (event) => {
-          if (event.key === 'Tab') endBoot();
-        };
-        const onFade = (event) => {
-          if (event.animationName === 'boot-out') endBoot();
-        };
-        document.addEventListener('animationend', onFade);
-        document.addEventListener('animationcancel', onFade);
-        document.addEventListener('keydown', onKey);
-        setTimeout(() => {
-          if (root.dataset.boot === 'pending') endBoot();
-        }, 2000);
-      }
-    } catch {}
-  </script>
   <BootScreen slot="boot" />
   <div
     class="flight-story"

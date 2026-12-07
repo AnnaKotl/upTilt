@@ -183,7 +183,7 @@ const routes = [
     max-width: 72%;
   }
   .start-routes h2 {
-    font-size: clamp(1.6rem, 2.9vw, 2.9rem);
+    font-size: var(--chapter-heading-size, clamp(1.6rem, 2.9vw, 2.9rem));
   }
   ul {
     position: relative;
@@ -351,15 +351,14 @@ const routes = [
   }
   @media (max-width: 840px) {
     .start-frame {
-      padding: 6rem 1.25rem 2rem var(--nav-content-start, 3.6rem);
+      padding: 6rem 1.25rem clamp(4rem, 11svh, 7rem)
+        var(--nav-content-start, 3.6rem);
       gap: 2.25rem;
     }
     .start-heading {
       max-width: 100%;
     }
-    .start-routes h2 {
-      font-size: clamp(1.25rem, 4.8vw, 2rem);
-    }
+
     ul {
       grid-template-columns: 1fr;
       max-width: 32rem;

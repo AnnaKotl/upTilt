@@ -146,10 +146,11 @@ const pieces = [
       width: calc(var(--size) * 0.78);
     }
   }
-  @media (max-width: 840px) and (min-height: 600px) {
+  @media (max-width: 840px) and (orientation: portrait) {
     .rotor-wake {
-      left: calc(50% + max(0.9rem, var(--nav-content-start, 0px)) / 2);
-      top: 52%;
+      left: var(--aircraft-x);
+      top: var(--aircraft-y);
+      height: var(--aircraft-row);
     }
   }
   @media (max-width: 840px) {

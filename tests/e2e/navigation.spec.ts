@@ -174,10 +174,11 @@ test('kinematics notation explains itself on hover and keyboard', async ({
 test.describe('portrait hero', () => {
   test.use({ hasTouch: true });
   for (const [width, height] of [
+    [320, 568],
     [393, 852],
     [820, 1180],
   ] as const) {
-    test(`rings the quad with its directions at ${width}`, async ({ page }) => {
+    test(`opens directions below the quad at ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.goto('uk/');
       const story = page.locator('[data-story]');
@@ -188,18 +189,39 @@ test.describe('portrait hero', () => {
       await expect(page.locator('.hero-type h1')).toContainText('irst');
       const ports = page.locator('.core-port');
       await expect(ports).toHaveCount(9);
+      const book = page.locator('.book-trigger');
+      await expect(book).toHaveAttribute('aria-expanded', 'false');
+      await book.tap();
+      await expect(book).toHaveAttribute('aria-expanded', 'true');
+      await expect(ports.first()).toBeVisible();
+      // Touch emits pointerleave after a tap. The menu must remain open for reading.
+      await page.waitForTimeout(800);
       await expect(ports.first()).toBeVisible();
       const geometry = await page.evaluate(() => {
         const box = (selector: string) =>
           (
             document.querySelector(selector) as HTMLElement
           ).getBoundingClientRect();
+        const labels = Array.from(
+          document.querySelectorAll('.core-port span'),
+          (el) => el.getBoundingClientRect(),
+        );
         const quad = box('.hero-machine');
         const ring = box('.core-branches');
         return {
-          offCentre: Math.abs(
-            quad.x + quad.width / 2 - (ring.x + ring.width / 2),
+          belowQuad: ring.top > quad.bottom,
+          labelsOverlap: labels.some((a, i) =>
+            labels
+              .slice(i + 1)
+              .some(
+                (b) =>
+                  a.left < b.right &&
+                  b.left < a.right &&
+                  a.top < b.bottom &&
+                  b.top < a.bottom,
+              ),
           ),
+          chipInside: box('.book-chip').bottom <= window.innerHeight,
           offScreen: [...document.querySelectorAll('.core-port span')].filter(
             (node) => {
               const label = node.getBoundingClientRect();
@@ -209,11 +231,18 @@ test.describe('portrait hero', () => {
           wide: document.documentElement.scrollWidth <= window.innerWidth,
         };
       });
-      expect(geometry.offCentre).toBeLessThan(4);
+      expect(geometry.belowQuad).toBe(true);
+      expect(geometry.labelsOverlap).toBe(false);
+      expect(geometry.chipInside).toBe(true);
       expect(geometry.offScreen).toBe(0);
       expect(geometry.wide).toBe(true);
-      await page.locator('.core-port').first().tap();
-      await expect(page).toHaveURL(/\/uk\/knowledge\/\w+\/$/);
+      if (width === 393) {
+        await book.tap();
+        await expect(page).toHaveURL(/\/uk\/knowledge\/$/);
+      } else {
+        await ports.first().tap();
+        await expect(page).toHaveURL(/\/uk\/knowledge\/\w+\/$/);
+      }
     });
   }
 });

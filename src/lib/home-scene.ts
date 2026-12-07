@@ -75,13 +75,9 @@ export function initHomeScene(story: HTMLElement) {
 
   function ready() {
     if (!waiting || sleeping || document.hidden) return;
-    const root = document.documentElement;
-    if (root.dataset.boot === 'pending') {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        delete root.dataset.boot;
-      } else {
-        root.dataset.boot = 'ready';
-      }
+    if (document.documentElement.dataset.boot) {
+      document.addEventListener('home-boot-end', ready, { once: true });
+      return;
     }
     start();
   }

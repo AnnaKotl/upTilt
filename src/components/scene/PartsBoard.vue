@@ -156,36 +156,38 @@ async function open(event: Event, index: number) {
         :title-text="anatomy.title[locale]"
         :caption="anatomy.summary[locale]"
       />
-      <div class="parts-board">
-        <button
-          v-for="(part, i) in parts"
-          :key="part.id"
-          v-show="model === 'seven' || !separateBoards.has(part.id)"
-          :style="{
-            '--label-offset': 'var(--label-' + part.id + ',7svh)',
-            '--part-width': part.width * 91 + '%',
-            '--x': matPosition(part, model === 'seven').x * 100 + '%',
-            '--y': matPosition(part, model === 'seven').y * 100 + '%',
-          }"
-          class="board-part"
-          :class="{ dim: hover !== null && hover !== i }"
-          :disabled="!ready || !settled"
-          :data-part="part.id"
-          :aria-pressed="selected === i"
-          :aria-label="name(part)"
-          @pointerenter="highlight(i)"
-          @pointerleave="highlight(null)"
-          @focus="highlight(i)"
-          @blur="highlight(null)"
-          @click="open($event, i)"
-        >
-          <PartPoster
-            v-if="model === 'seven' || !separateBoards.has(part.id)"
-            class="part-render"
-            :name="poster(part.id)"
-          />
-          <span class="part-label">{{ name(part) }}</span>
-        </button>
+      <div class="board-viewport">
+        <div class="parts-board">
+          <button
+            v-for="(part, i) in parts"
+            :key="part.id"
+            v-show="model === 'seven' || !separateBoards.has(part.id)"
+            :style="{
+              '--label-offset': 'var(--label-' + part.id + ',7svh)',
+              '--part-width': part.width * 91 + '%',
+              '--x': matPosition(part, model === 'seven').x * 100 + '%',
+              '--y': matPosition(part, model === 'seven').y * 100 + '%',
+            }"
+            class="board-part"
+            :class="{ dim: hover !== null && hover !== i }"
+            :disabled="!ready || !settled"
+            :data-part="part.id"
+            :aria-pressed="selected === i"
+            :aria-label="name(part)"
+            @pointerenter="highlight(i)"
+            @pointerleave="highlight(null)"
+            @focus="highlight(i)"
+            @blur="highlight(null)"
+            @click="open($event, i)"
+          >
+            <PartPoster
+              v-if="model === 'seven' || !separateBoards.has(part.id)"
+              class="part-render"
+              :name="poster(part.id)"
+            />
+            <span class="part-label">{{ name(part) }}</span>
+          </button>
+        </div>
       </div>
     </div>
     <StudyNote
@@ -217,7 +219,7 @@ async function open(event: Event, index: number) {
 .mat-topic {
   --chapter-icon: 1.3rem;
   --chapter-icon-gap: 0.42rem;
-  --chapter-title: clamp(0.98rem, 1.12vw, 1.2rem);
+  --chapter-title: var(--chapter-heading-size, clamp(0.98rem, 1.12vw, 1.2rem));
   --chapter-caption: 0.76rem;
   --chapter-gap: 0.38rem;
   width: fit-content;
@@ -226,27 +228,35 @@ async function open(event: Event, index: number) {
 .mat-topic[inert] {
   opacity: 0;
 }
-@media (min-width: 841px) and (min-height: 380px) {
+@media (min-width: 761px) and (min-height: 380px) {
   .mat-topic {
     position: absolute;
     z-index: 2;
-    top: 4.5%;
-    left: var(--mat-left);
-    translate: 0 -50%;
-  }
-}
-@media (min-width: 1200px) and (min-height: 380px) {
-  .mat-topic {
-    left: calc(var(--tap) + 0.65rem);
-    width: calc(var(--mat-left) - var(--tap) - 1.2rem);
     top: 50%;
+    left: min(
+      calc(var(--mat-left) - 2.5rem),
+      calc((var(--nav-content-start, var(--tap)) + var(--mat-left)) / 2)
+    );
+    width: max-content;
+    translate: -50% -50%;
+    rotate: -90deg;
   }
 }
-@media (min-width: 841px) and (max-width: 1199px) and (min-height: 380px) and (max-height: 570px) {
+@media (min-width: 841px) and (max-width: 1024px) and (min-height: 380px) {
   .mat-topic {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
+    --chapter-gap: 0.12rem;
+    padding-block: 0;
+    left: calc((4rem + var(--mat-left)) / 2);
+  }
+  .mat-topic :deep(h2),
+  .mat-topic :deep(small) {
+    line-height: 1;
+  }
+}
+@media (min-width: 761px) and (max-width: 840px) and (min-height: 380px) {
+  .board-pin {
+    --mat-left: calc(var(--nav-content-start, 5rem) + 4rem);
+    padding-left: var(--mat-left);
   }
 }
 </style>

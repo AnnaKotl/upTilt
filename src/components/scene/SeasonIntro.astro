@@ -108,10 +108,10 @@ import RotorWake from './RotorWake.astro';
       display: none;
     }
   }
-  @media (max-width: 840px) and (min-height: 600px) {
+  @media (max-width: 840px) and (orientation: portrait) {
     .season-bed {
-      left: calc(50% + max(0.9rem, var(--nav-content-start, 0px)) / 2);
-      top: 65%;
+      left: var(--aircraft-x);
+      top: calc(var(--aircraft-y) + var(--aircraft-row) * 0.35);
       width: 55%;
       height: 7svh;
     }

@@ -166,11 +166,11 @@ function look(event: PointerEvent) {
   const rect = surface.value.getBoundingClientRect();
   surface.value.style.setProperty(
     '--look',
-    ((event.clientX - rect.left) / rect.width - 0.5) * 9 + 'vw',
+    ((event.clientX - rect.left) / rect.width - 0.5) * 16 + 'vw',
   );
   surface.value.style.setProperty(
     '--look-y',
-    ((event.clientY - rect.top) / rect.height - 0.5) * 7 + 'svh',
+    ((event.clientY - rect.top) / rect.height - 0.5) * 11 + 'svh',
   );
 }
 function centreView() {

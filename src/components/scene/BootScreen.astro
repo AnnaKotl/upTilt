@@ -2,6 +2,39 @@
 import { paths } from '../ui/paths';
 ---
 
+<script is:inline>
+  try {
+    if (
+      !sessionStorage.getItem('uptilt:boot') &&
+      !location.hash &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      const root = document.documentElement;
+      sessionStorage.setItem('uptilt:boot', '1');
+      root.dataset.boot = 'pending';
+      // Let the first keyboard navigation reach the skip link immediately.
+      const endBoot = () => {
+        delete root.dataset.boot;
+        clearTimeout(deadline);
+        document.dispatchEvent(new Event('home-boot-end'));
+        document.removeEventListener('keydown', onKey);
+        document.removeEventListener('animationend', onFade);
+        document.removeEventListener('animationcancel', onFade);
+      };
+      const onKey = (event) => {
+        if (event.key === 'Tab') endBoot();
+      };
+      const onFade = (event) => {
+        if (event.animationName === 'boot-out') endBoot();
+      };
+      document.addEventListener('animationend', onFade);
+      document.addEventListener('animationcancel', onFade);
+      document.addEventListener('keydown', onKey);
+      const deadline = setTimeout(endBoot, 2300);
+    }
+  } catch {}
+</script>
+
 <div class="boot-screen" aria-hidden="true">
   <svg
     class="boot-circuit"

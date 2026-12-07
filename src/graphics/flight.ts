@@ -972,12 +972,13 @@ export function mountFlight(host: HTMLElement, story: HTMLElement) {
     'restart-intro',
     () => {
       introStart = Number(story.dataset.takeoff);
-      ghosts.reset();
       hoverX = hoverY = tx = ty = 0;
       invalidate();
     },
     { signal },
   );
+  // Finishing the splash can start the hero clock after a reader has already scrolled.
+  window.addEventListener('tour-restart', ghosts.reset, { signal });
   story.addEventListener(
     'gate-reshape',
     (event) => {

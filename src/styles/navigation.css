@@ -349,15 +349,15 @@
   }
   .author-credit .author-tab {
     position: fixed;
-    left: auto;
-    right: 1.25rem;
-    bottom: calc(var(--dock-height) + var(--tap) + 1rem);
+    left: 0;
+    bottom: max(39svh, calc(var(--dock-height) + 2 * var(--tap) + 7.5rem));
     width: var(--tap);
     height: var(--tap);
     padding: 0;
     justify-content: center;
     border: 1px solid var(--line);
-    border-radius: 11px;
+    border-left: 0;
+    border-radius: 0 11px 11px 0;
     background: var(--surface);
   }
   .author-credit .author-tab[data-open] {

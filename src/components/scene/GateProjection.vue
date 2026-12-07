@@ -898,7 +898,7 @@ figcaption > small {
   margin-block-start: clamp(0.75rem, 2svh, 1.25rem);
 }
 figcaption h2 {
-  font-size: clamp(1.05rem, 1.7vw, 1.65rem);
+  font-size: var(--chapter-heading-size, clamp(1.05rem, 1.7vw, 1.65rem));
   color: var(--ink);
 }
 small {
