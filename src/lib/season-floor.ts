@@ -20,6 +20,7 @@ export function mountSeasonFloor(story: HTMLElement, saveData: boolean) {
     field.querySelectorAll<HTMLElement>('.season-piece'),
   );
   const compact = matchMedia('(max-width:840px), (max-height:480px)');
+  const portrait = matchMedia('(max-width:840px) and (orientation:portrait)');
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const season = document.documentElement.dataset.season as Season;
   const tracks = particles.map((p) => trajectory(p, season));
@@ -39,7 +40,13 @@ export function mountSeasonFloor(story: HTMLElement, saveData: boolean) {
   function play() {
     drip?.(visible && !reduced.matches && started !== undefined);
     clear();
-    if (started === undefined || sleeping || !visible || reduced.matches)
+    if (
+      started === undefined ||
+      sleeping ||
+      !visible ||
+      reduced.matches ||
+      portrait.matches
+    )
       return;
     const epoch = started;
     const elapsed = performance.now() - epoch;
@@ -101,6 +108,7 @@ export function mountSeasonFloor(story: HTMLElement, saveData: boolean) {
   window.addEventListener('resize', schedule, { passive: true });
   compact.addEventListener('change', play);
   reduced.addEventListener('change', play);
+  portrait.addEventListener('change', play);
   document.addEventListener('visibilitychange', syncVisibility);
   syncVisibility();
   return {

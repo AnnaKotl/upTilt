@@ -217,11 +217,11 @@ async function open(event: Event, index: number) {
 </template>
 <style scoped>
 .mat-topic {
-  --chapter-icon: 1.3rem;
+  --chapter-icon: 1.45rem;
   --chapter-icon-gap: 0.42rem;
-  --chapter-title: var(--chapter-heading-size, clamp(0.98rem, 1.12vw, 1.2rem));
-  --chapter-caption: 0.76rem;
-  --chapter-gap: 0.38rem;
+  --chapter-title: var(--chapter-heading-size, clamp(1.12rem, 1.5vw, 1.48rem));
+  --chapter-caption: 0.81rem;
+  --chapter-gap: 0.48rem;
   width: fit-content;
   transition: opacity var(--ui-motion);
 }
@@ -233,20 +233,19 @@ async function open(event: Event, index: number) {
     position: absolute;
     z-index: 2;
     top: 50%;
-    left: min(
-      calc(var(--mat-left) - 2.5rem),
-      calc((var(--nav-content-start, var(--tap)) + var(--mat-left)) / 2)
-    );
+    left: calc(var(--mat-left) - clamp(0.5rem, 1vw, 1rem));
     width: max-content;
-    translate: -50% -50%;
-    rotate: -90deg;
+    transform-origin: top left;
+    transform: rotate(-90deg) translate(-50%, -100%);
   }
 }
 @media (min-width: 841px) and (max-width: 1024px) and (min-height: 380px) {
   .mat-topic {
     --chapter-gap: 0.12rem;
+    --chapter-title: clamp(1.12rem, 2.2vw, 1.4rem);
+    --chapter-icon: 1.25rem;
     padding-block: 0;
-    left: calc((4rem + var(--mat-left)) / 2);
+    left: calc(var(--mat-left) - 0.35rem);
   }
   .mat-topic :deep(h2),
   .mat-topic :deep(small) {

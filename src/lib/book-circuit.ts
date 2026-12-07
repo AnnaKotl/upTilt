@@ -47,12 +47,30 @@ const sockets =
     ] as const;
   });
 
-export function port(i: number) {
-  const [x, y] = sockets[i]!;
-  return { x, y: (y * height) / board.height };
+const portraitSockets = [
+  [44, 40],
+  [226, 40],
+  [242, 90],
+  [242, 148],
+  [178, 184],
+  [92, 184],
+  [28, 148],
+  [28, 90],
+  [135, 16],
+] as const;
+
+export function circuitPorts(portrait: boolean) {
+  const layout =
+    portrait && sockets.length === portraitSockets.length
+      ? portraitSockets
+      : sockets;
+  return layout.map(([x, row]) => {
+    const y = (row * height) / board.height;
+    return { x, y, path: trace(x, y) };
+  });
 }
-export function trace(i: number) {
-  const { x, y } = port(i);
+
+function trace(x: number, y: number) {
   const cx = board.width / 2,
     cy = height / 2,
     dx = x - cx,

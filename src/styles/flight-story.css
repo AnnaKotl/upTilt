@@ -2110,7 +2110,7 @@ html:has(.flight-story [data-stop]:target) {
   .radio-study {
     inset: 0;
     padding: clamp(1.25rem, 4svh, 3rem) 1rem calc(var(--dock-height) + 0.5rem);
-    grid-template-rows: auto minmax(5rem, 0.78fr) 4.25rem minmax(8rem, 1.22fr);
+    grid-template-rows: auto minmax(6rem, 0.91fr) 4rem minmax(7.5rem, 1.09fr);
     justify-items: center;
   }
   .radio-heading {
@@ -2124,17 +2124,19 @@ html:has(.flight-story [data-stop]:target) {
   }
   .radio-pair > .study-poster {
     grid-row: 4;
-    width: min(94%, 26rem);
+    width: min(85%, 23.5rem);
     height: 100%;
   }
   .radio-pair [data-aircraft-art] {
-    grid-row: 2;
+    grid-row: 2 / 4;
+    grid-column: 1;
     width: min(67%, 19rem);
-    height: 82%;
+    height: min(18svh, calc(100% - 8rem));
   }
   .radio-study .cursor-note {
     position: static;
     grid-row: 3;
+    grid-column: 1;
     font-size: 0.73rem;
     line-height: 1.32;
     padding: 0.32rem 0.5rem;
@@ -2249,8 +2251,8 @@ dialog.study-note-dialog .note-close button:focus-visible {
 @media (max-width: 840px) and (orientation: portrait) {
   .flight-story {
     --hero-pad: clamp(1.5rem, 4svh, 3rem);
-    --title-row: clamp(5.75rem, 17svh, 9rem);
-    --aircraft-row: clamp(6rem, 24svh, 17rem);
+    --title-row: clamp(5.15rem, 13svh, 7.75rem);
+    --aircraft-row: clamp(6rem, 18svh, 13rem);
     --aircraft-y: calc(
       var(--hero-pad) + var(--title-row) + var(--aircraft-row) / 2
     );
@@ -2281,7 +2283,7 @@ dialog.study-note-dialog .note-close button:focus-visible {
     justify-self: center;
     position: relative;
     width: min(100%, 26rem);
-    height: clamp(17.75rem, 39svh, 24rem);
+    height: clamp(17.75rem, 46svh, 27rem);
     margin: 0;
   }
   .core-cluster {
@@ -2289,7 +2291,7 @@ dialog.study-note-dialog .note-close button:focus-visible {
   }
   .core-branches {
     position: absolute;
-    inset: 10% 12%;
+    inset: 12% 11%;
     width: auto;
     height: auto;
     display: block;
@@ -2354,9 +2356,7 @@ dialog.study-note-dialog .note-close button:focus-visible {
     margin-left: max(-24%, -10.5rem);
   }
   .rest-shadow {
-    left: var(--aircraft-x);
-    top: calc(var(--aircraft-y) + var(--aircraft-row) * 0.35);
-    width: 32%;
+    display: none;
   }
 }
 /* No scene here, so the quad keeps its own hover once the entrance settles. */

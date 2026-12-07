@@ -42,7 +42,7 @@ test('the rotor wake starts after takeoff and pauses outside the hero', async ({
   await expect.poll(states).toEqual([]);
 });
 
-test('the portrait floor keeps its clock through controls and scroll reversal', async ({
+test('portrait keeps airborne particles and restores the floor on rotation', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 393, height: 852 });
@@ -50,7 +50,8 @@ test('the portrait floor keeps its clock through controls and scroll reversal', 
   const story = page.locator('[data-story]');
   const field = page.locator('.season-air');
   await expect(field).toHaveAttribute('data-ground', '');
-  await expect(page.locator('.season-piece:visible')).toHaveCount(8);
+  await expect(field.locator('.season-bed')).toBeHidden();
+  await expect(page.locator('.rest-shadow')).toBeHidden();
   const clock = (await story.getAttribute('data-takeoff'))!;
   await page.getByRole('switch').click();
   await page.locator('[data-language]').click();
@@ -69,6 +70,10 @@ test('the portrait floor keeps its clock through controls and scroll reversal', 
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await expect(field).toHaveCSS('opacity', '1');
   await expect(story).toHaveAttribute('data-takeoff', clock);
+  await expect(field.locator('.rotor-wake')).toBeVisible();
+  await page.setViewportSize({ width: 820, height: 600 });
+  await expect(field.locator('.season-bed')).toBeVisible();
+  await expect(story).toHaveAttribute('data-takeoff', clock);
   await expect
     .poll(
       () =>
@@ -86,7 +91,7 @@ test('the portrait floor keeps its clock through controls and scroll reversal', 
 test('replaying the tour resets the floor before the next gust', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 820, height: 1180 });
+  await page.setViewportSize({ width: 820, height: 660 });
   await page.goto('en/?season=summer');
   const field = page.locator('.season-air');
   const story = page.locator('[data-story]');

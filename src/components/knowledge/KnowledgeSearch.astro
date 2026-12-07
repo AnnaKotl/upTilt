@@ -61,17 +61,6 @@ const label = uk ? 'Пошук' : 'Search';
       toggle.setAttribute('aria-expanded', String(open));
       if (open) input.focus({ preventScroll: true });
     }
-    // Keep search in the reading area when the primary rail becomes a phone dock.
-    const rail = search.parentElement!;
-    const reading = document.querySelector('.reading-page');
-    const compact = matchMedia('(max-width: 760px)');
-    function placeSearch() {
-      setOpen(false);
-      if (compact.matches && reading) reading.prepend(search!);
-      else rail.append(search!);
-    }
-    compact.addEventListener('change', placeSearch);
-    placeSearch();
     toggle.addEventListener('click', () => setOpen(form.inert));
     search.querySelector('.search-shade')!.addEventListener('click', () => {
       setOpen(false);

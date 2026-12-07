@@ -112,11 +112,24 @@ test.describe('touch navigation', () => {
         await library.tap();
         await expect(page).toHaveURL(/en\/knowledge\/$/);
         const search = page.getByRole('button', { name: 'Search' });
-        if (dock) await expect(page.locator('main')).toContainText('Search');
+        if (dock) {
+          await expect(rail.locator('.edge-tab:visible')).toHaveCount(4);
+          expect((await rail.boundingBox())!.height).toBeLessThanOrEqual(54);
+          await expect(
+            rail.getByRole('button', { name: 'Search' }),
+          ).toBeInViewport();
+        }
         await search.tap();
         await expect(page.getByRole('searchbox')).toBeFocused();
         await page.keyboard.press('Escape');
         await expect(search).toHaveAttribute('aria-expanded', 'false');
+        if (dock) {
+          await page.goto('en/knowledge/video/osd/');
+          await expect(rail.locator('[data-library]')).toBeHidden();
+          await expect(rail.locator('.edge-tab:visible')).toHaveCount(4);
+          await page.locator('main a[href$="/en/knowledge/"]').first().tap();
+          await expect(page).toHaveURL(/en\/knowledge\/$/);
+        }
       },
     );
   }

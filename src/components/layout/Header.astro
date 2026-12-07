@@ -54,17 +54,19 @@ const text = t(locale);
       />
     </a>
   )}
-  <a
-    class="edge-tab"
-    data-library
-    data-away={!path || path === 'knowledge' || undefined}
-    inert={!path || path === 'knowledge' || undefined}
-    aria-label={text.knowledge}
-    href={pageUrl(locale, 'knowledge')}
-  >
-    <Icon name="book" />
-    <ActionLabel text={text.knowledge} />
-  </a>
+  {path !== 'knowledge' && (
+    <a
+      class="edge-tab"
+      data-library
+      data-away={!path || undefined}
+      inert={!path || undefined}
+      aria-label={text.knowledge}
+      href={pageUrl(locale, 'knowledge')}
+    >
+      <Icon name="book" />
+      <ActionLabel text={text.knowledge} />
+    </a>
+  )}
   {path.split('/')[0] === 'knowledge' && <KnowledgeSearch locale={locale} />}
   {!path && (
     <button

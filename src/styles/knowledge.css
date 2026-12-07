@@ -355,7 +355,7 @@
   transition:
     opacity var(--ui-motion),
     clip-path var(--ui-motion),
-    visibility var(--ui-motion);
+    visibility 0s 200ms;
 }
 .library-search[data-open] form {
   opacity: 1;
@@ -397,34 +397,27 @@
   .reading-page {
     padding-inline: clamp(1rem, 5vw, 2.5rem);
   }
-  /* Script moves the search control in here. The slot holds its box from the
-     first paint so the article does not jump when it lands, and is not
-     reserved at all where no script will fill it. */
-  @media (scripting: enabled) {
-    .reading-page::before {
-      content: '';
-      display: block;
-      height: calc(var(--tap) + 1rem);
-    }
+  :root[data-knowledge] {
+    --dock-height: calc(3.25rem + env(safe-area-inset-bottom, 0px));
   }
-  .reading-page .library-search {
-    --rail-size: var(--tap);
-    width: 100%;
-    margin-top: calc(-1 * (var(--tap) + 1rem));
-    margin-bottom: 1rem;
+  [data-knowledge] .edge-rail {
+    height: var(--dock-height);
+    grid-template-rows: minmax(0, 1fr);
   }
-  .reading-page [data-search-toggle] {
-    flex-direction: row;
-    gap: 0.5rem;
-    width: auto;
+  [data-knowledge] .edge-rail .edge-tab {
     min-height: var(--tap);
-    border: 0;
-    color: var(--accent);
+    padding-block: 0.125rem;
+  }
+  .edge-rail [data-library] {
+    display: none;
+  }
+  .library-search {
+    width: 100%;
   }
   .library-search form {
-    top: 100%;
-    left: 0;
-    width: min(100%, 21rem);
+    position: fixed;
+    inset: max(0.75rem, env(safe-area-inset-top)) 0.75rem auto;
+    width: auto;
   }
 }
 
