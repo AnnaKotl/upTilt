@@ -5,7 +5,7 @@ defineProps<{ expanded: boolean; branches: ReturnType<typeof circuitPorts> }>();
 
 <template>
   <svg
-    class="pcb-island"
+    class="pcb-directions"
     :data-expanded="expanded"
     :viewBox="`0 0 ${board.width} ${board.height}`"
     preserveAspectRatio="none"
@@ -39,23 +39,21 @@ defineProps<{ expanded: boolean; branches: ReturnType<typeof circuitPorts> }>();
 </template>
 
 <style scoped>
-.pcb-island {
+.pcb-directions {
   pointer-events: none;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
-  color: var(--muted);
-  opacity: 0.42;
+  color: var(--accent);
+  opacity: 0;
   transform: scale(0.88);
   transition:
     transform 0.32s ease,
-    color var(--ui-motion),
     opacity var(--ui-motion);
 }
-.pcb-island[data-expanded='true'] {
-  color: var(--accent);
+.pcb-directions[data-expanded='true'] {
   opacity: 0.84;
   transform: none;
 }
@@ -77,34 +75,29 @@ defineProps<{ expanded: boolean; branches: ReturnType<typeof circuitPorts> }>();
   visibility: hidden;
   stroke-width: 0.85;
 }
-:global([data-airborne][data-hero-awake] .pcb-island .pcb-current) {
+:global(
+  [data-airborne][data-hero-awake]
+    .pcb-directions[data-expanded='true']
+    .pcb-current
+) {
   visibility: visible;
   animation-play-state: running;
-}
-.pcb-island[data-expanded='true'] .pcb-current {
   animation-duration: 2.7s;
 }
 @media (max-width: 840px), (max-height: 379px) {
-  /* In the list layout the chip starts the first row at the leading edge. */
-  .pcb-island {
-    inset: 1.7rem auto auto 1.7rem;
-    width: clamp(10rem, 53vw, 16rem);
-    height: auto;
-    transform: translate(-50%, -50%) scale(0.88);
-  }
-  .pcb-island[data-expanded='true'] {
+  /* Short landscape windows use a list instead of a spatial arrangement. */
+  .pcb-directions[data-expanded='true'] {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.88);
   }
 }
 @media (max-width: 840px) and (orientation: portrait) {
-  .pcb-island {
+  .pcb-directions {
     inset: 12% auto auto 11%;
     width: 78%;
     height: 76%;
     transform: scale(0.9);
   }
-  .pcb-island[data-expanded='true'] {
+  .pcb-directions[data-expanded='true'] {
     opacity: 0.8;
     transform: none;
   }
@@ -113,7 +106,7 @@ defineProps<{ expanded: boolean; branches: ReturnType<typeof circuitPorts> }>();
   .pcb-current {
     display: none;
   }
-  .pcb-island {
+  .pcb-directions {
     transition: none;
   }
 }

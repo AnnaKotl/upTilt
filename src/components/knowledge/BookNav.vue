@@ -2,6 +2,7 @@
 import { usePageLanguage } from '../../lib/page-language';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import BookCircuitDecoration from './BookCircuitDecoration.vue';
+import BookIdleCircuit from './BookIdleCircuit.vue';
 import Icon from '../ui/Icon.vue';
 import { pageUrl, t, type Locale } from '../../lib/i18n';
 import { board, circuitPorts } from '../../lib/book-circuit';
@@ -110,6 +111,7 @@ function pointerLeave(event: PointerEvent) {
         @pointerenter="hover"
         @focus="focusBook"
       >
+        <BookIdleCircuit :expanded="expanded" />
         <span class="book-chip"><Icon name="book" /></span>
       </a>
       <Transition name="branch-fade"
