@@ -87,12 +87,7 @@ test.describe('touch navigation', () => {
         if (dock) await expect(library).toBeVisible();
         else await expect(library).toBeHidden();
         const heroSearch = rail.locator('[data-search-toggle]');
-        if (dock) await expect(heroSearch).toBeHidden();
-        else {
-          await heroSearch.tap();
-          await expect(rail.getByRole('searchbox')).toBeFocused();
-          await page.keyboard.press('Escape');
-        }
+        await expect(heroSearch).toBeHidden();
         const picker = rail.locator('[data-model-menu]');
         await picker.tap();
         const frame = rail.locator('[data-aircraft-option="seven"]');
@@ -114,25 +109,52 @@ test.describe('touch navigation', () => {
           'opacity',
           '1',
         );
+        await expect(heroSearch).toBeHidden();
+        await page
+          .locator('#motion')
+          .evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+        if (dock) await expect(heroSearch).toBeHidden();
+        else {
+          await expect(heroSearch).toBeVisible();
+          const [bookBox, searchBox] = await Promise.all([
+            library.boundingBox(),
+            heroSearch.boundingBox(),
+          ]);
+          expect(searchBox!.y).toBeGreaterThan(bookBox!.y + bookBox!.height);
+          await heroSearch.tap();
+          await expect(rail.getByRole('searchbox')).toBeFocused();
+          await page
+            .locator('#start')
+            .evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+          await expect(heroSearch).toBeHidden();
+          await expect(heroSearch).toHaveAttribute('aria-expanded', 'false');
+        }
         // Fixed on a phone now, so hidden is the meaningful assertion.
         await expect(page.locator('footer [data-author]')).toBeHidden();
         await library.tap();
         await expect(page).toHaveURL(/en\/knowledge\/$/);
-        const search = page.getByRole('button', { name: 'Search' });
+        const search = page.getByRole('button', {
+          name: 'Search',
+          exact: true,
+        });
         if (dock) {
           await expect(rail.locator('.edge-tab:visible')).toHaveCount(4);
           expect((await rail.boundingBox())!.height).toBeLessThanOrEqual(54);
           await expect(
             rail.getByRole('button', { name: 'Search' }),
           ).toBeInViewport();
-          await search.tap();
-          await expect(page.getByRole('searchbox')).toBeFocused();
-          await page.keyboard.press('Escape');
-          await expect(search).toHaveAttribute('aria-expanded', 'false');
         } else {
           await expect(rail.locator('[data-search-toggle]')).toBeHidden();
-          await expect(page.getByRole('searchbox')).toBeInViewport();
+          await expect(
+            page.locator('main').getByRole('button', { name: 'Search' }),
+          ).toBeInViewport();
         }
+        await expect(page.getByRole('searchbox')).toBeHidden();
+        await search.tap();
+        await expect(page.getByRole('searchbox')).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(search).toHaveAttribute('aria-expanded', 'false');
+        await expect(search).toBeFocused();
         if (dock) {
           await page.goto('en/knowledge/video/osd/');
           await expect(rail.locator('[data-library]')).toBeHidden();

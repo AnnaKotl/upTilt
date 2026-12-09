@@ -3,25 +3,35 @@ import Icon from '../ui/Icon.vue';
 import SearchToggle from './SearchToggle.astro';
 import { pageUrl, t, type Locale } from '../../lib/i18n';
 import '../../styles/knowledge-search.css';
+interface Props {
+  locale: Locale;
+  placement?: 'rail' | 'index' | 'start';
+  label?: string;
+  home?: boolean;
+}
 const {
   locale,
-  index = false,
+  placement = 'rail',
+  label = t(locale).search,
   home = false,
-} = Astro.props as { locale: Locale; index?: boolean; home?: boolean };
-const label = t(locale).search;
+} = Astro.props;
+const inline = placement !== 'rail';
+const formId = placement === 'start' ? 'start-query' : 'knowledge-search';
 ---
 
 <div
   class="library-search"
   data-library-search
-  data-index-search={index || undefined}
+  data-search-placement={placement}
   data-home-search={home || undefined}
+  data-away={home || undefined}
+  inert={home}
 >
-  <div class="search-shade" aria-hidden="true"></div>
-  {!index && <SearchToggle {locale} />}
+  {placement !== 'start' && <div class="search-shade" aria-hidden="true"></div>}
+  <SearchToggle {locale} {label} controls={formId} {inline} />
   <form
-    inert={!index}
-    id="knowledge-search"
+    inert
+    id={formId}
     role="search"
     method="get"
     action={pageUrl(locale, 'knowledge/search')}
@@ -30,7 +40,6 @@ const label = t(locale).search;
       type="search"
       aria-label={label}
       name="q"
-      placeholder={index ? label : undefined}
       required
       enterkeyhint="search"
       autocomplete="off"
@@ -43,13 +52,13 @@ const label = t(locale).search;
     >
       <Icon name="close" />
     </button>
-    {index && (
+    {inline && (
       <button
-        class="index-submit"
+        class="search-submit"
         type="submit"
         aria-label={locale === 'uk' ? 'Знайти' : 'Submit search'}
       >
-        <Icon name="search" />
+        <Icon name="forward" />
       </button>
     )}
   </form>
@@ -57,9 +66,8 @@ const label = t(locale).search;
 
 <script>
   import { initKnowledgeSearch } from '../../lib/knowledge-search';
-  const panel = document.querySelector<HTMLElement>('[data-library-search]');
-  const toggle = document.querySelector<HTMLButtonElement>(
-    '[data-search-toggle]',
-  );
-  if (panel && toggle) initKnowledgeSearch(panel, toggle);
+  for (const panel of document.querySelectorAll<HTMLElement>(
+    '[data-library-search]',
+  ))
+    initKnowledgeSearch(panel);
 </script>

@@ -29,7 +29,7 @@ const locale = Astro.params.lang as Locale;
       </a>
       <h1>{t(locale).knowledge}</h1>
     </div>
-    <KnowledgeSearch {locale} index />
+    <KnowledgeSearch {locale} placement="index" />
     <KnowledgeCore locale={locale} />
   </section>
 </SiteLayout>

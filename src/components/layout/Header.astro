@@ -55,7 +55,6 @@ const text = t(locale);
   </a>
   <ThemeToggle locale={locale} />
   {!path && <AircraftPicker locale={locale} />}
-  {!path && <KnowledgeSearch {locale} home />}
   {!path && (
     <a
       class="edge-tab"
@@ -69,7 +68,8 @@ const text = t(locale);
       <ActionLabel text={text.knowledge} />
     </a>
   )}
-  {path === 'knowledge' && <SearchToggle {locale} index />}
+  {!path && <KnowledgeSearch {locale} home />}
+  {path === 'knowledge' && <SearchToggle {locale} dockOnly />}
   {path.startsWith('knowledge/') && <KnowledgeSearch {locale} />}
   {!path && (
     <button

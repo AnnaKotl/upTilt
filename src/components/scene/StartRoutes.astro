@@ -1,8 +1,8 @@
 ---
 import ChapterLink from './ChapterLink.vue';
 import { pageUrl, type Locale } from '../../lib/i18n';
-import Icon from '../ui/Icon.vue';
 import StudyPoster from './StudyPoster.astro';
+import KnowledgeSearch from '../knowledge/KnowledgeSearch.astro';
 const { locale } = Astro.props as { locale: Locale };
 const i = locale === 'uk' ? 0 : 1;
 const searchLabel =
@@ -56,34 +56,7 @@ const routes = [
         {i === 0 ? 'З чого почати' : 'Where to start'}
       </h2>
       <div class="start-search">
-        <button
-          class="search-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="start-query"
-        >
-          <Icon name="search" />
-          <span>{searchLabel}</span>
-        </button>
-        <form
-          id="start-query"
-          inert
-          role="search"
-          method="get"
-          action={pageUrl(locale, 'knowledge/search')}
-        >
-          <input
-            type="search"
-            name="q"
-            required
-            enterkeyhint="search"
-            aria-label={searchLabel}
-            autocomplete="off"
-          />
-          <button type="submit" aria-label={i === 0 ? 'Пошук' : 'Search'}>
-            <Icon name="forward" />
-          </button>
-        </form>
+        <KnowledgeSearch {locale} placement="start" label={searchLabel} />
       </div>
     </div>
     <ul>
@@ -114,22 +87,6 @@ const routes = [
 </section>
 <script>
   const routes = document.querySelector<HTMLElement>('#start')!;
-  const search = routes.querySelector<HTMLElement>('.start-search')!;
-  const toggle = search.querySelector('button')!;
-  const form = search.querySelector('form')!;
-  function setOpen(open: boolean) {
-    toggle.setAttribute('aria-expanded', String(open));
-    form.inert = !open;
-    if (open) form.querySelector('input')!.focus({ preventScroll: true });
-  }
-  toggle.addEventListener('click', () => setOpen(form.inert));
-  search.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !form.inert) {
-      setOpen(false);
-      toggle.focus({ preventScroll: true });
-    }
-  });
-  window.addEventListener('pagehide', () => setOpen(false));
   // Measure the two layouts only when their geometry changes. The canvas
   // supplies one reversible progress value for all three links and the drone.
   const list = routes.querySelector('ul')!;
@@ -197,10 +154,6 @@ const routes = [
   li {
     margin-top: calc(var(--step) * clamp(2.8rem, 11svh, 8rem));
   }
-  .search-toggle {
-    color: var(--accent);
-    font: 0.85rem/1.5 var(--font-mono);
-  }
   .route-corner {
     position: relative;
     flex: 0 1 clamp(2rem, 5vw, 5rem);
@@ -246,65 +199,6 @@ const routes = [
     width: min(22rem, 100%);
     margin-top: 0.45rem;
     padding-bottom: 48px;
-  }
-  .search-toggle {
-    font-size: clamp(0.97rem, 1.15vw, 1.12rem);
-    cursor: pointer;
-    display: flex;
-    gap: 0.65rem;
-    align-items: center;
-    min-height: 44px;
-    width: fit-content;
-  }
-
-  .search-toggle :global(svg),
-  form :global(svg) {
-    width: 1.35rem;
-  }
-  form {
-    position: absolute;
-    z-index: 1;
-    inset-inline: 0;
-    display: flex;
-    border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
-    border-radius: 0.5rem;
-    background: var(--surface);
-    min-height: 44px;
-    opacity: 1;
-    transition:
-      opacity 0.22s,
-      transform 0.22s,
-      border-color 0.22s;
-  }
-  form[inert] {
-    opacity: 0;
-    transform: translateY(-4px);
-    pointer-events: none;
-  }
-  form:focus-within {
-    border-color: var(--accent);
-  }
-  input:focus-visible {
-    outline: none;
-  }
-  .search-toggle,
-  form button {
-    transition: color 0.2s ease;
-  }
-  .search-toggle:is(:hover, :focus-visible),
-  form button:is(:hover, :focus-visible) {
-    color: color-mix(in srgb, var(--accent) 65%, var(--ink));
-  }
-  input {
-    min-width: 0;
-    flex: 1;
-    padding: 0.5rem 0.8rem;
-  }
-  form button {
-    width: 44px;
-    display: grid;
-    place-items: center;
-    color: var(--accent);
   }
   .start-still {
     position: absolute;
@@ -368,6 +262,52 @@ const routes = [
       margin-top: 0;
     }
 
+    .route-corner {
+      position: relative;
+      flex: 0 1 clamp(2rem, 5vw, 5rem);
+      align-self: center;
+      margin-left: auto;
+      pointer-events: none;
+      --pulse-period: 4.5s;
+      --pulse-delay: calc(var(--step) * -1.3s);
+    }
+    .route-corner svg {
+      position: absolute;
+      inset: auto auto -1px 0;
+      width: calc(100% + 0.25rem);
+      height: clamp(1.6rem, 5svh, 3.2rem);
+      overflow: visible;
+      fill: none;
+      stroke: var(--line);
+    }
+    .route-corner path {
+      vector-effect: non-scaling-stroke;
+    }
+    .route-corner::after {
+      content: '';
+      position: absolute;
+      width: 0.28rem;
+      height: 0.28rem;
+      border: 1px solid var(--muted);
+      border-radius: 50%;
+      background: var(--surface);
+      translate: -50% -50%;
+    }
+    .route-corner .pcb-current {
+      visibility: hidden;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      [data-entered] .route-corner .pcb-current {
+        visibility: visible;
+        animation-play-state: running;
+      }
+    }
+    .start-search {
+      position: relative;
+      width: min(22rem, 100%);
+      margin-top: 0.45rem;
+      padding-bottom: 48px;
+    }
     .start-still {
       top: 0.5rem;
     }

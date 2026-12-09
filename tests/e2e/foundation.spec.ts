@@ -185,9 +185,29 @@ test('knowledge search keeps the query when returning from a lesson', async ({
 }) => {
   await page.goto('en/knowledge/');
   const search = page.getByRole('button', { name: 'Search', exact: true });
-  await expect(search).toHaveCount(0);
+  await expect(search).toHaveAttribute('aria-expanded', 'false');
   const query = page.getByRole('searchbox');
+  await expect(query).toBeHidden();
+  const grid = page.locator('.library-list');
+  const gridTop = () =>
+    grid.evaluate((element) => element.getBoundingClientRect().top + scrollY);
+  const closedTop = await gridTop();
+  await search.focus();
+  await page.keyboard.press('Enter');
+  await expect(query).toBeFocused();
+  expect(await gridTop()).toBe(closedTop);
   await query.fill('flight physics');
+  const desktop = page.viewportSize()!;
+  await page.setViewportSize({ width: 760, height: 850 });
+  await expect(query).toBeInViewport();
+  await expect(query).toHaveValue('flight physics');
+  await query.press('Escape');
+  await expect(
+    page.locator('.edge-rail').getByRole('button', { name: 'Search' }),
+  ).toBeFocused();
+  await page.setViewportSize(desktop);
+  await search.click();
+  await expect(query).toHaveValue('flight physics');
   await expect(page.locator('.topic-row:visible')).toHaveCount(topics.length);
   await query.press('Enter');
   await expect(page).toHaveURL(/knowledge\/search\/\?q=flight\+physics/);
@@ -236,6 +256,7 @@ test('the tenth direction opens from the index and its lessons are searchable', 
     'Reading a log by timestamp',
   );
   await page.locator('.crumbs a[href$="/en/knowledge/"]').click();
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
   await page.getByRole('searchbox').fill('timestamp');
   await page.getByRole('button', { name: 'Submit search' }).click();
   await expect(

@@ -2,21 +2,31 @@
 import ActionLabel from '../ui/ActionLabel.vue';
 import Icon from '../ui/Icon.vue';
 import { t, type Locale } from '../../lib/i18n';
-const { locale, index = false } = Astro.props as {
+interface Props {
   locale: Locale;
-  index?: boolean;
-};
+  label?: string;
+  controls?: string;
+  inline?: boolean;
+  dockOnly?: boolean;
+}
+const {
+  locale,
+  label = t(locale).search,
+  controls = 'knowledge-search',
+  inline = false,
+  dockOnly = false,
+} = Astro.props;
 ---
 
 <button
   type="button"
-  class="edge-tab"
-  data-index-trigger={index || undefined}
+  class={inline ? 'search-toggle' : 'edge-tab'}
+  data-index-trigger={dockOnly || undefined}
   data-search-toggle
-  aria-label={t(locale).search}
+  aria-label={inline ? undefined : label}
   aria-expanded="false"
-  aria-controls="knowledge-search"
+  aria-controls={controls}
 >
   <Icon name="search" />
-  <ActionLabel text={t(locale).search} />
+  {inline ? <span>{label}</span> : <ActionLabel text={label} />}
 </button>
