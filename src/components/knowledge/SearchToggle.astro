@@ -1,0 +1,22 @@
+---
+import ActionLabel from '../ui/ActionLabel.vue';
+import Icon from '../ui/Icon.vue';
+import { t, type Locale } from '../../lib/i18n';
+const { locale, index = false } = Astro.props as {
+  locale: Locale;
+  index?: boolean;
+};
+---
+
+<button
+  type="button"
+  class="edge-tab"
+  data-index-trigger={index || undefined}
+  data-search-toggle
+  aria-label={t(locale).search}
+  aria-expanded="false"
+  aria-controls="knowledge-search"
+>
+  <Icon name="search" />
+  <ActionLabel text={t(locale).search} />
+</button>

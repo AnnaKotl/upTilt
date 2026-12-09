@@ -3,20 +3,13 @@ import { usePageLanguage } from '../../lib/page-language';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import BookCircuitDecoration from './BookCircuitDecoration.vue';
 import Icon from '../ui/Icon.vue';
-import { topics } from '../../data/topics';
 import { pageUrl, t, type Locale } from '../../lib/i18n';
-import { board, circuitPorts, height } from '../../lib/book-circuit';
+import { board, circuitPorts } from '../../lib/book-circuit';
 const input = defineProps<{ locale: Locale }>();
 const locale = usePageLanguage(input.locale);
 const expanded = ref(false);
 const portrait = ref(false);
-const branches = computed(() =>
-  circuitPorts(portrait.value).map((port, i) => ({
-    ...port,
-    topic: topics[i],
-    delay: i * 23 + 'ms',
-  })),
-);
+const branches = computed(() => circuitPorts(portrait.value));
 let layout: MediaQueryList | undefined;
 function syncLayout() {
   portrait.value = layout?.matches ?? false;
@@ -62,6 +55,10 @@ function escape() {
   trigger.value?.focus();
   close();
 }
+// WebKit moves focus to main on a mouse press unless the link takes it.
+function focusPort(event: MouseEvent) {
+  (event.currentTarget as HTMLAnchorElement).focus({ preventScroll: true });
+}
 function leave(event: FocusEvent) {
   if (!menu.value?.contains(event.relatedTarget as Node)) close();
 }
@@ -96,9 +93,10 @@ function pointerLeave(event: PointerEvent) {
   >
     <div
       class="core-cluster"
-      :style="{ '--tree-height': height + 'px' }"
+      :style="{ '--tree-height': board.height + 'px' }"
       :data-open="expanded"
     >
+      <BookCircuitDecoration :expanded="expanded" :branches="branches" />
       <a
         ref="trigger"
         :href="pageUrl(locale, 'knowledge')"
@@ -112,7 +110,6 @@ function pointerLeave(event: PointerEvent) {
         @pointerenter="hover"
         @focus="focusBook"
       >
-        <BookCircuitDecoration :expanded="expanded" />
         <span class="book-chip"><Icon name="book" /></span>
       </a>
       <Transition name="branch-fade"
@@ -122,38 +119,17 @@ function pointerLeave(event: PointerEvent) {
           :inert="!expanded"
           class="core-branches"
         >
-          <svg
-            class="core-copper"
-            :viewBox="`0 0 ${board.width} ${height}`"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <g
-              v-for="({ topic, path, x, y, delay }, i) in branches"
-              :key="topic.id"
-              :style="{ '--delay': delay }"
-            >
-              <path :d="path" pathLength="1" />
-              <path
-                class="trace-rail"
-                :d="path"
-                :transform="'translate(' + (i % 2 ? 2 : -2) + ' 2)'"
-                pathLength="1"
-              />
-              <path class="trace-current" :d="path" pathLength="1" />
-              <circle :cx="x" :cy="y" r="4" />
-            </g>
-          </svg>
           <a
             v-for="{ topic, x, y, delay } in branches"
             :key="topic.id"
             class="core-port"
-            :class="{ 'label-below': y >= height / 2 }"
+            @mousedown.left.prevent="focusPort"
+            :class="{ 'label-below': y >= board.height / 2 }"
             :href="pageUrl(locale, 'knowledge/' + topic.id)"
             :aria-label="topic.title[locale]"
             :style="{
               '--x': (x / board.width) * 100 + '%',
-              '--y': (y / height) * 100 + '%',
+              '--y': (y / board.height) * 100 + '%',
               '--delay': delay,
             }"
             ><Icon :name="topic.icon" /><span>{{

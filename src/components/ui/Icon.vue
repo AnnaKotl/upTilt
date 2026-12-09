@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { paths, type IconName } from './paths';
+import { paths, iconDetails, type IconName } from './paths';
 defineProps<{ name: IconName }>();
 </script>
 <template>
@@ -14,6 +14,10 @@ defineProps<{ name: IconName }>();
     stroke-linejoin="round"
     aria-hidden="true"
   >
-    <path :d="paths[name]" />
+    <path
+      :d="paths[name]"
+      :stroke-width="iconDetails[name] ? 1.35 : undefined"
+    />
+    <path v-if="iconDetails[name]" :d="iconDetails[name]" stroke-width=".85" />
   </svg>
 </template>

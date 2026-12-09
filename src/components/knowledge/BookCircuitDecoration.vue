@@ -1,47 +1,32 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
-import { traces } from '../../lib/book-circuit';
-
-defineProps<{ expanded: boolean }>();
-const clocks = ref(traces.map((_, i) => ({ period: 4.5, delay: -i * 0.61 })));
-onMounted(() => {
-  clocks.value = traces.map(() => {
-    const period = 3.6 + Math.random() * 2.3;
-    return { period, delay: -Math.random() * period };
-  });
-});
+import { board, type circuitPorts } from '../../lib/book-circuit';
+defineProps<{ expanded: boolean; branches: ReturnType<typeof circuitPorts> }>();
 </script>
 
 <template>
   <svg
     class="pcb-island"
     :data-expanded="expanded"
-    viewBox="-158 -104 316 208"
+    :viewBox="`0 0 ${board.width} ${board.height}`"
+    preserveAspectRatio="none"
     fill="none"
     aria-hidden="true"
   >
-    <g v-for="(trace, i) in traces" :key="trace.d">
+    <g v-for="(trace, i) in branches" :key="trace.topic.id">
+      <path :d="trace.rail" class="pcb-rail" />
+      <path :d="trace.path" class="pcb-route" />
       <path
-        :d="trace.d"
-        class="pcb-route"
-        :class="{ 'pcb-faint': trace.faint }"
-      />
-      <path
-        :d="trace.d"
+        :d="trace.path"
         pathLength="100"
         class="pcb-current"
         :style="{
-          '--pulse-period': clocks[i].period + 's',
-          '--pulse-delay': clocks[i].delay + 's',
+          '--pulse-period': 4 + (i % 4) * 0.45 + 's',
+          '--pulse-delay': -i * 0.67 + 's',
         }"
       />
-      <g
-        :transform="`translate(${trace.x} ${trace.y})`"
-        class="pcb-terminal"
-        :class="{ 'pcb-faint': trace.faint }"
-      >
-        <circle v-if="trace.kind === 'via'" r="2.6" />
-        <g v-else-if="trace.kind === 'chip'">
+      <g :transform="`translate(${trace.x} ${trace.y})`" class="pcb-terminal">
+        <circle v-if="trace.terminal === 'via'" r="2.6" />
+        <g v-else-if="trace.terminal === 'chip'">
           <rect x="-4" y="-4" width="8" height="8" rx="1" />
           <path
             d="M-2 -4v-2m4 2v-2m-4 10v2m4-2v2M-4 -2h-2m2 4h-2m10-4h2m-2 4h2"
@@ -57,57 +42,79 @@ onMounted(() => {
 .pcb-island {
   pointer-events: none;
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: clamp(18rem, 36vw, 40rem);
-  height: auto;
-  max-width: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
-  transform: translate(-50%, -50%);
   color: var(--muted);
-  opacity: 0.44;
-  transition: opacity 0.35s;
+  opacity: 0.42;
+  transform: scale(0.88);
+  transition:
+    transform 0.32s ease,
+    color var(--ui-motion),
+    opacity var(--ui-motion);
+}
+.pcb-island[data-expanded='true'] {
+  color: var(--accent);
+  opacity: 0.84;
+  transform: none;
 }
 .pcb-route,
 .pcb-terminal {
   stroke: currentColor;
-  stroke-width: 0.65;
-  opacity: 0.36;
+  stroke-width: 0.8;
+  opacity: 0.66;
+}
+.pcb-rail {
+  stroke: currentColor;
+  stroke-width: 0.43;
+  opacity: 0.38;
 }
 .pcb-terminal {
   fill: var(--surface);
 }
-.pcb-faint {
-  opacity: 0.22;
-}
 .pcb-current {
   visibility: hidden;
+  stroke-width: 0.85;
 }
-:global(
-  [data-airborne][data-hero-awake] .hero-shot [data-open='false'] .pcb-current
-) {
+:global([data-airborne][data-hero-awake] .pcb-island .pcb-current) {
   visibility: visible;
   animation-play-state: running;
 }
-.pcb-island[data-expanded='true'] {
-  opacity: 0.13;
+.pcb-island[data-expanded='true'] .pcb-current {
+  animation-duration: 2.7s;
 }
 @media (max-width: 840px), (max-height: 379px) {
+  /* In the list layout the chip starts the first row at the leading edge. */
   .pcb-island {
+    inset: 1.7rem auto auto 1.7rem;
     width: clamp(10rem, 53vw, 16rem);
+    height: auto;
+    transform: translate(-50%, -50%) scale(0.88);
+  }
+  .pcb-island[data-expanded='true'] {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.88);
   }
 }
 @media (max-width: 840px) and (orientation: portrait) {
   .pcb-island {
-    width: clamp(14rem, 75vw, 20rem);
+    inset: 12% auto auto 11%;
+    width: 78%;
+    height: 76%;
+    transform: scale(0.9);
   }
-  .pcb-island[data-expanded='false'] {
-    opacity: 0.76;
+  .pcb-island[data-expanded='true'] {
+    opacity: 0.8;
+    transform: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .pcb-current {
     display: none;
+  }
+  .pcb-island {
+    transition: none;
   }
 }
 </style>

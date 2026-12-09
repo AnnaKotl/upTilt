@@ -202,5 +202,26 @@ export const topics = [
       url: 'https://docs.kicad.org/',
     },
   },
+  {
+    id: 'testing',
+    icon: 'diagnostics',
+    title: { uk: 'Тестування й діагностика', en: 'Testing and diagnostics' },
+    summary: {
+      uk: 'Повторювані перевірки, журнали й опис збоїв.',
+      en: 'Repeatable checks, logs and bug reports.',
+    },
+    question: {
+      uk: 'Що робить перевірку повторюваною?',
+      en: 'What makes a check repeatable?',
+    },
+    note: {
+      uk: 'Запиши початкові умови, одну дію й видиму ознаку успіху. Наприклад, у меню вводу симулятора вибери профіль пульта, посунь лівий стік угору й подивись, яка смуга зрушила. Інша людина з тим самим профілем зможе повторити перевірку.',
+      en: 'Record the starting conditions, one action and a visible sign of success. For example, select a controller profile on the simulator input screen, move the left stick up and observe which bar moves. Someone using the same profile can repeat the check.',
+    },
+    source: {
+      label: 'Mozilla · Bug Writing Guidelines',
+      url: 'https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html',
+    },
+  },
 ] as const;
 export type Topic = (typeof topics)[number];

@@ -1,27 +1,26 @@
 ---
-import ActionLabel from '../ui/ActionLabel.vue';
 import Icon from '../ui/Icon.vue';
-import { pageUrl, type Locale } from '../../lib/i18n';
-const { locale } = Astro.props as { locale: Locale };
-const uk = locale === 'uk';
-const label = uk ? 'Пошук' : 'Search';
+import SearchToggle from './SearchToggle.astro';
+import { pageUrl, t, type Locale } from '../../lib/i18n';
+import '../../styles/knowledge-search.css';
+const {
+  locale,
+  index = false,
+  home = false,
+} = Astro.props as { locale: Locale; index?: boolean; home?: boolean };
+const label = t(locale).search;
 ---
 
-<div class="library-search" data-library-search>
+<div
+  class="library-search"
+  data-library-search
+  data-index-search={index || undefined}
+  data-home-search={home || undefined}
+>
   <div class="search-shade" aria-hidden="true"></div>
-  <button
-    type="button"
-    class="edge-tab"
-    data-search-toggle
-    aria-label={label}
-    aria-expanded="false"
-    aria-controls="knowledge-search"
-  >
-    <Icon name="search" />
-    <ActionLabel text={label} />
-  </button>
+  {!index && <SearchToggle {locale} />}
   <form
-    inert
+    inert={!index}
     id="knowledge-search"
     role="search"
     method="get"
@@ -31,6 +30,7 @@ const label = uk ? 'Пошук' : 'Search';
       type="search"
       aria-label={label}
       name="q"
+      placeholder={index ? label : undefined}
       required
       enterkeyhint="search"
       autocomplete="off"
@@ -39,64 +39,27 @@ const label = uk ? 'Пошук' : 'Search';
       type="button"
       data-search-clear
       hidden
-      aria-label={uk ? 'Очистити пошук' : 'Clear search'}
+      aria-label={locale === 'uk' ? 'Очистити пошук' : 'Clear search'}
     >
       <Icon name="close" />
     </button>
+    {index && (
+      <button
+        class="index-submit"
+        type="submit"
+        aria-label={locale === 'uk' ? 'Знайти' : 'Submit search'}
+      >
+        <Icon name="search" />
+      </button>
+    )}
   </form>
 </div>
 
 <script>
-  const search = document.querySelector<HTMLElement>('[data-library-search]');
-  if (search) {
-    const toggle = search.querySelector<HTMLButtonElement>(
-      '[data-search-toggle]',
-    )!;
-    const form = search.querySelector('form')!;
-    const input = form.querySelector('input')!;
-    const clear = form.querySelector<HTMLButtonElement>('[data-search-clear]')!;
-    function setOpen(open: boolean) {
-      search!.toggleAttribute('data-open', open);
-      form.inert = !open;
-      toggle.setAttribute('aria-expanded', String(open));
-      if (open) input.focus({ preventScroll: true });
-    }
-    toggle.addEventListener('click', () => setOpen(form.inert));
-    search.querySelector('.search-shade')!.addEventListener('click', () => {
-      setOpen(false);
-      toggle.focus({ preventScroll: true });
-    });
-    window.addEventListener('pagehide', () => setOpen(false));
-    // Keep the drawer open while a pointer activates one of its buttons.
-    search.addEventListener('mousedown', (event) => {
-      if (!form.inert && (event.target as Element).closest('button'))
-        event.preventDefault();
-    });
-    search.addEventListener('focusout', (event) => {
-      if (!search.contains(event.relatedTarget as Node | null)) setOpen(false);
-    });
-    document.addEventListener('pointerdown', (event) => {
-      if (!search.contains(event.target as Node)) setOpen(false);
-    });
-    search.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || form.inert) return;
-      event.preventDefault();
-      toggle.focus();
-      setOpen(false);
-    });
-    input.addEventListener(
-      'input',
-      () => (clear.hidden = input.value.length === 0),
-    );
-    clear.addEventListener('click', () => {
-      input.value = '';
-      input.focus();
-      clear.hidden = true;
-    });
-    if (location.pathname.endsWith('/knowledge/search/')) {
-      input.value = new URLSearchParams(location.search).get('q') ?? '';
-      clear.hidden = !input.value;
-      if (!input.value) setOpen(true);
-    }
-  }
+  import { initKnowledgeSearch } from '../../lib/knowledge-search';
+  const panel = document.querySelector<HTMLElement>('[data-library-search]');
+  const toggle = document.querySelector<HTMLButtonElement>(
+    '[data-search-toggle]',
+  );
+  if (panel && toggle) initKnowledgeSearch(panel, toggle);
 </script>

@@ -1,6 +1,7 @@
 import { searchWords } from './search-term';
 import type { CustomRecord } from 'pagefind';
-import { lessonTrails, lessons, topicIntroductions } from '../data/lessons';
+import { topicIntroductions } from '../data/topic-introductions';
+import { lessonTrails, lessons } from '../data/lessons';
 import { topics } from '../data/topics';
 import { firmwareMedia, inavNote } from '../data/firmware-media';
 import { simulators, accessLabels } from '../data/simulators';

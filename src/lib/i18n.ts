@@ -4,6 +4,7 @@ export const messages = {
   uk: {
     home: 'До початку',
     knowledge: 'База знань',
+    search: 'Пошук',
     design: 'Оформлення',
     skip: 'До вмісту',
     theme: 'Світла тема',
@@ -27,6 +28,7 @@ export const messages = {
   en: {
     home: 'Back to start',
     knowledge: 'Knowledge base',
+    search: 'Search',
     design: 'Appearance',
     skip: 'Skip to content',
     theme: 'Light theme',

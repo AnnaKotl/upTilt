@@ -2,6 +2,7 @@
 import ActionLabel from '../ui/ActionLabel.vue';
 import Icon from '../ui/Icon.vue';
 import KnowledgeSearch from '../knowledge/KnowledgeSearch.astro';
+import SearchToggle from '../knowledge/SearchToggle.astro';
 import ThemeToggle from '../preferences/ThemeToggle.astro';
 import AircraftPicker from './AircraftPicker.astro';
 import { pageUrl, t, type Locale } from '../../lib/i18n';
@@ -24,6 +25,20 @@ const text = t(locale);
       : 'Language, theme and navigation'
   }
 >
+  {path && (
+    <a
+      class="edge-tab"
+      data-home
+      href={pageUrl(locale)}
+      aria-label={locale === 'uk' ? 'На головну сторінку' : 'Home page'}
+    >
+      <Icon name="quad" />
+      <ActionLabel
+        text={locale === 'uk' ? 'На головну сторінку' : 'Home page'}
+        compact={locale === 'uk' ? 'Головна' : 'Home'}
+      />
+    </a>
+  )}
   <a
     data-language
     class="edge-tab"
@@ -40,26 +55,13 @@ const text = t(locale);
   </a>
   <ThemeToggle locale={locale} />
   {!path && <AircraftPicker locale={locale} />}
-  {path && (
-    <a
-      class="edge-tab"
-      data-home
-      href={pageUrl(locale)}
-      aria-label={locale === 'uk' ? 'На головну сторінку' : 'Home page'}
-    >
-      <Icon name="quad" />
-      <ActionLabel
-        text={locale === 'uk' ? 'На головну сторінку' : 'Home page'}
-        compact={locale === 'uk' ? 'Головна' : 'Home'}
-      />
-    </a>
-  )}
-  {path !== 'knowledge' && (
+  {!path && <KnowledgeSearch {locale} home />}
+  {!path && (
     <a
       class="edge-tab"
       data-library
-      data-away={!path || undefined}
-      inert={!path || undefined}
+      data-away
+      inert
       aria-label={text.knowledge}
       href={pageUrl(locale, 'knowledge')}
     >
@@ -67,7 +69,8 @@ const text = t(locale);
       <ActionLabel text={text.knowledge} />
     </a>
   )}
-  {path.split('/')[0] === 'knowledge' && <KnowledgeSearch locale={locale} />}
+  {path === 'knowledge' && <SearchToggle {locale} index />}
+  {path.startsWith('knowledge/') && <KnowledgeSearch {locale} />}
   {!path && (
     <button
       type="button"
@@ -97,6 +100,7 @@ const text = t(locale);
   <span class="hint">{text.home}</span>
 </a>
 <script>
+  import { initLanguageNavigation } from '../../lib/language-navigation';
   import { setAway } from '../../lib/reveal';
   const hero = document.querySelector('#hero');
   const library = document.querySelector<HTMLElement>('[data-library]');
@@ -152,53 +156,5 @@ const text = t(locale);
     if (!(event.target as Element).closest('[data-author]'))
       author?.removeAttribute('data-open');
   });
-  const language = document.querySelector<HTMLAnchorElement>('[data-language]');
-  language?.addEventListener('click', (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-      return;
-    const section = [...document.querySelectorAll<HTMLElement>('[data-stop]')]
-      .reverse()
-      .find((el) => el.getBoundingClientRect().top <= innerHeight * 0.25);
-    const target = new URL(language.href);
-    target.search = location.search;
-    target.hash = location.hash;
-    if (hero) {
-      event.preventDefault();
-      window.dispatchEvent(
-        new CustomEvent('choose-language', { detail: target.href }),
-      );
-      return;
-    }
-    language.href = target.href;
-    try {
-      sessionStorage.setItem(
-        'uptilt:restore',
-        JSON.stringify({
-          path: target.pathname,
-          section: section?.id,
-          ratio: section
-            ? (scrollY - section.offsetTop) / section.offsetHeight
-            : 0,
-          y: scrollY,
-        }),
-      );
-    } catch {}
-  });
-  try {
-    const saved = JSON.parse(
-      sessionStorage.getItem('uptilt:restore') ?? 'null',
-    );
-    if (saved?.path === location.pathname) {
-      sessionStorage.removeItem('uptilt:restore');
-      const section = document.getElementById(saved.section);
-      requestAnimationFrame(() =>
-        window.scrollTo({
-          top: section
-            ? section.offsetTop + saved.ratio * section.offsetHeight
-            : saved.y,
-          behavior: 'instant',
-        }),
-      );
-    }
-  } catch {}
+  initLanguageNavigation(hero);
 </script>

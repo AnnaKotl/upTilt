@@ -184,15 +184,11 @@ test('knowledge search keeps the query when returning from a lesson', async ({
   page,
 }) => {
   await page.goto('en/knowledge/');
-  const search = page.getByRole('button', { name: 'Search' });
-  await search.click();
+  const search = page.getByRole('button', { name: 'Search', exact: true });
+  await expect(search).toHaveCount(0);
   const query = page.getByRole('searchbox');
   await query.fill('flight physics');
   await expect(page.locator('.topic-row:visible')).toHaveCount(topics.length);
-  await page.locator('.search-shade').click({ position: { x: 400, y: 180 } });
-  await expect(query).toBeHidden();
-  await search.click();
-  await expect(query).toHaveValue('flight physics');
   await query.press('Enter');
   await expect(page).toHaveURL(/knowledge\/search\/\?q=flight\+physics/);
   await page
@@ -206,12 +202,45 @@ test('knowledge search keeps the query when returning from a lesson', async ({
   await page.goBack();
   await expect(page.locator('.search-query')).toContainText('flight physics');
   await search.click();
+  await page.locator('.search-shade').click({ position: { x: 400, y: 180 } });
+  await expect(query).toBeHidden();
+  await search.click();
+  await expect(query).toHaveValue('flight physics');
   await page.getByRole('button', { name: 'Clear search' }).click();
   await expect(query).toHaveValue('');
   await expect(query).toBeFocused();
   await query.press('Escape');
   await page.locator('.crumbs .plain-back').click();
   await expect(page).toHaveURL(/knowledge\/$/);
+});
+
+test('the tenth direction opens from the index and its lessons are searchable', async ({
+  page,
+}) => {
+  await page.goto('uk/');
+  const book = page.locator('.book-trigger');
+  await book.hover();
+  await expect(book).toHaveAttribute('aria-expanded', 'true');
+  await book.focus();
+  await page.locator('.core-port[href$="/testing/"]').click();
+  await expect(page.locator('main h1')).toHaveText('Тестування й діагностика');
+  await page
+    .locator('.crumbs')
+    .getByRole('link', { name: 'База знань', exact: true })
+    .click();
+  await page.getByRole('link', { name: /Тестування й діагностика/ }).click();
+  await page.getByRole('link', { name: 'Як читати журнал за часом' }).click();
+  await expect(page.locator('main h1')).toHaveText('Як читати журнал за часом');
+  await page.locator('[data-language]').click();
+  await expect(page.locator('main h1')).toHaveText(
+    'Reading a log by timestamp',
+  );
+  await page.locator('.crumbs a[href$="/en/knowledge/"]').click();
+  await page.getByRole('searchbox').fill('timestamp');
+  await page.getByRole('button', { name: 'Submit search' }).click();
+  await expect(
+    page.locator('.search-results a[href*="/testing/reading-a-log/"]').first(),
+  ).toBeVisible();
 });
 
 test('radio lessons keep their breadcrumb path when switching languages', async ({

@@ -1,7 +1,7 @@
 import { studyTitles } from './study-titles';
 import type { Topic } from './topics';
 
-type Bilingual = readonly [uk: string, en: string];
+export type Bilingual = readonly [uk: string, en: string];
 
 interface Lesson {
   id: string;
@@ -28,6 +28,39 @@ function lesson(
 }
 
 export const lessons: Record<Topic['id'], readonly Lesson[]> = {
+  testing: [
+    lesson(
+      'repeatable-check',
+      ['Як описати збій у симуляторі', 'Reporting a simulator bug'],
+      [
+        'Почни з очікуваного результату. Якщо в профілі лівому стіку призначено газ, рух угору має підняти індикатор газу. Запиши версію симулятора, назву профілю та спосіб підключення пульта. Відкрий меню вводу, зроби один рух і запиши назву індикатора, який відреагував.',
+        'Start with an expectation. If the profile maps the left stick to throttle, moving it up should raise the throttle bar. Record the simulator version, profile and controller connection. Open the input screen, make one movement and note which bar responds.',
+      ],
+      [
+        'Приклад запису після трьох спроб: «У профілі A щоразу рухається смуга тангажу, смуга газу стоїть». Повтори з іншою копією профілю, змінивши лише призначення осі. Додай обидва результати й знімок екрана. Це дає змогу перевірити припущення про профіль, навіть якщо причина ще невідома.',
+        'A note after three attempts might read “With profile A the pitch bar moves every time and the throttle bar stays still.” Repeat with a copy of the profile, changing only the axis assignment. Include both results and a screenshot so someone else can test the profile hypothesis.',
+      ],
+    ),
+    lesson(
+      'reading-a-log',
+      ['Як читати журнал за часом', 'Reading a log by timestamp'],
+      [
+        'Журнал зберігає послідовність вимірювань із позначками часу. Перед порівнянням двох ліній прочитай назви величин, одиниці й шкалу часу. У PX4 Flight Review можна переглядати графіки з одного запису. Для вправи підійде готовий навчальний лог.',
+        'A log records measurements against time. Before comparing two traces, read the signal names, units and time scale. PX4 Flight Review displays plots from a single recording. A sample log is enough for this exercise.',
+      ],
+      [
+        'Уяви запис вправи: таймер іде від 0 до 20 с, а значення однієї осі відсутні між 8 і 10 с. Познач цей інтервал як пропуск даних. Нуль був би виміряним значенням. За самим пропуском визначити положення стіка неможливо.',
+        'Imagine a practice recording lasting 20 seconds with no samples for one axis between seconds 8 and 10. Mark that interval as missing data. Zero would be a measured value. The gap alone cannot tell you where the stick was.',
+      ],
+      undefined,
+      {
+        reference: {
+          label: 'PX4 · Flight Reporting',
+          url: 'https://docs.px4.io/main/en/getting_started/flight_reporting',
+        },
+      },
+    ),
+  ],
   radio: [
     lesson(
       'waves',
@@ -363,45 +396,6 @@ export const lessons: Record<Topic['id'], readonly Lesson[]> = {
         'Make one short tilt in both modes and compare what happens to the virtual horizon when the stick returns to centre.',
       ],
     ),
-  ],
-};
-
-export const topicIntroductions: Record<Topic['id'], Bilingual> = {
-  radio: [
-    'Зв’язок починається з передавача й закінчується приймачем. Радіосигнал переносить інформацію, а характеристики хвилі можна описати фізичними величинами. Почни з одиниць і простих електричних кіл, а далі розглянь, як працюють хвилі та антени.',
-    'A radio link runs from a transmitter to a receiver. The signal carries information, and the wave itself has measurable physical properties. Start with units and simple circuits, then look at waves and antennas.',
-  ],
-  fundamentals: [
-    'Положення коптера змінюється під дією сил і моментів. Тяга зміщує апарат, а різниця тяги між двигунами може його повернути. Звідси можна перейти від стрілок на схемі до трьох осей обертання.',
-    'Forces change how a quad moves, and torques change how it rotates. Thrust moves the aircraft, while differences in thrust between motors can rotate it. That connects the arrows on a diagram to the three axes of rotation.',
-  ],
-  anatomy: [
-    'Механічні частини тримають конструкцію й створюють тягу. Електроніка читає команди та рух коптера, а відеосистема показує кадр із камери. Розклади модель на ці три групи, щоб простіше читати схему.',
-    'Mechanical parts support the structure and produce thrust. The electronics read commands and motion, while the video system shows the camera view. Grouping the parts by those jobs makes a diagram easier to read.',
-  ],
-  equipment: [
-    'Для польоту з видом від першої особи потрібні радіопульт і спосіб бачити відео. Пульт передає команди, а окуляри чи монітор показують кадр. У симуляторі роль пульта може виконувати сумісний USB-контролер.',
-    'Flying from a first-person view requires a way to send commands and see the video. The transmitter handles control, while goggles or a monitor show the picture. In a simulator, a compatible USB controller can serve as the transmitter.',
-  ],
-  video: [
-    'Відеоканал і канал керування виконують різні завдання. Відео передає кадри з борту. Керування передає команди на борт. Екранні показники допомагають читати стан системи, коли вони доступні.',
-    'The video link carries pictures from the aircraft. The control link carries commands to it. On-screen readings help you interpret the system’s state when that data is available.',
-  ],
-  power: [
-    'Батарея віддає енергію електроніці та двигунам. Під час польоту напруга змінюється і зі ступенем розряду, і з навантаженням. Тому одне миттєве число варто читати разом з іншими показниками.',
-    'The battery supplies energy to the electronics and motors. In flight, voltage changes with both the remaining charge and the load. Read an instantaneous voltage alongside the other battery indicators.',
-  ],
-  workbench: [
-    'Збірка починається з розуміння того, що має з’єднуватися механічно, а що електрично. На платі за електричний зв’язок відповідають доріжки й контакти, а паяні з’єднання приєднують деталі до кола.',
-    'Assembly starts with knowing which parts need a mechanical connection and which need an electrical one. Traces and pads carry connections on a board, and solder joints attach components to the circuit.',
-  ],
-  firmware: [
-    'У FPV-коптера й пульта окремі прошивки та інтерфейси. Betaflight працює з польотним контролером. EdgeTX на сумісному пульті перетворює рухи стіків і перемикачів на канали. Нижче можна порівняти, де саме це видно на екрані.',
-    'The quad and its transmitter run separate firmware and have different interfaces. Betaflight works with the flight controller. On a compatible transmitter, EdgeTX turns stick and switch movements into channels. Compare the screens below to see where each part fits.',
-  ],
-  simulators: [
-    'У симуляторі можна повторювати коротку вправу, одразу бачити реакцію моделі й почати спочатку після зіткнення. Обирай за тим, що хочеш потренувати: польоти в кімнатах, проходження воріт чи вільний політ.',
-    'A simulator lets you repeat a short exercise, see how the model responds and start again after a crash. Choose one around what you want to practise: indoor flying, following a course through gates or free flight.',
   ],
 };
 

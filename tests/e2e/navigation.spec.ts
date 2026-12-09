@@ -86,6 +86,13 @@ test.describe('touch navigation', () => {
         // past the hero, where there is room to discover it.
         if (dock) await expect(library).toBeVisible();
         else await expect(library).toBeHidden();
+        const heroSearch = rail.locator('[data-search-toggle]');
+        if (dock) await expect(heroSearch).toBeHidden();
+        else {
+          await heroSearch.tap();
+          await expect(rail.getByRole('searchbox')).toBeFocused();
+          await page.keyboard.press('Escape');
+        }
         const picker = rail.locator('[data-model-menu]');
         await picker.tap();
         const frame = rail.locator('[data-aircraft-option="seven"]');
@@ -118,11 +125,14 @@ test.describe('touch navigation', () => {
           await expect(
             rail.getByRole('button', { name: 'Search' }),
           ).toBeInViewport();
+          await search.tap();
+          await expect(page.getByRole('searchbox')).toBeFocused();
+          await page.keyboard.press('Escape');
+          await expect(search).toHaveAttribute('aria-expanded', 'false');
+        } else {
+          await expect(rail.locator('[data-search-toggle]')).toBeHidden();
+          await expect(page.getByRole('searchbox')).toBeInViewport();
         }
-        await search.tap();
-        await expect(page.getByRole('searchbox')).toBeFocused();
-        await page.keyboard.press('Escape');
-        await expect(search).toHaveAttribute('aria-expanded', 'false');
         if (dock) {
           await page.goto('en/knowledge/video/osd/');
           await expect(rail.locator('[data-library]')).toBeHidden();
@@ -201,7 +211,7 @@ test.describe('portrait hero', () => {
       // The title runs the same reveal as the desktop scene.
       await expect(page.locator('.hero-type h1')).toContainText('irst');
       const ports = page.locator('.core-port');
-      await expect(ports).toHaveCount(9);
+      await expect(ports).toHaveCount(10);
       const book = page.locator('.book-trigger');
       await expect(book).toHaveAttribute('aria-expanded', 'false');
       await book.tap();

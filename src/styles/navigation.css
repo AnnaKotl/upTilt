@@ -326,6 +326,12 @@
     width: 0;
     height: 100%;
   }
+  .edge-rail [data-home] {
+    order: 1;
+  }
+  .edge-rail :is([data-index-trigger], .library-search) {
+    order: 2;
+  }
   .edge-rail [data-tour] {
     display: none;
   }

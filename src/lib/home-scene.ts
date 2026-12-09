@@ -1,6 +1,7 @@
 import { heroTiming } from '../data/hero-timing';
 import { currentAircraft } from './aircraft';
-import { initHomeLanguage, initPresentation } from './home-controls';
+import { initHomeLanguage } from './home-language';
+import { initPresentation } from './home-controls';
 import { mountSeasonFloor } from './season-floor';
 
 function refreshPosters() {

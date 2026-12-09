@@ -1,0 +1,142 @@
+.library-search {
+  width: var(--rail-size);
+  position: relative;
+}
+.library-search .edge-tab {
+  z-index: 1;
+}
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  .library-search[data-open] .edge-tab > .action-label {
+    grid-template-columns: 0fr;
+    margin-inline-start: 0;
+    opacity: 0;
+  }
+}
+.search-shade {
+  position: fixed;
+  inset: 0;
+  background: rgb(10 13 18 / 0.23);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.22s,
+    visibility 0.22s;
+}
+[data-theme='light'] .search-shade {
+  background: rgb(24 33 42 / 0.13);
+}
+.library-search[data-open] .search-shade {
+  opacity: 1;
+  visibility: visible;
+}
+.library-search form {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 0.5rem);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: 45px;
+  width: min(21rem, calc(100vw - 4.5rem));
+  padding-inline: 0.65rem 0.25rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  opacity: 0;
+  visibility: hidden;
+  clip-path: inset(0 98% 0 0 round 0.6rem);
+  transition:
+    opacity var(--ui-motion),
+    clip-path var(--ui-motion),
+    visibility 0s 200ms;
+}
+.library-search[data-open] form {
+  opacity: 1;
+  visibility: visible;
+  clip-path: inset(0 round 0.6rem);
+  transition-delay: 0s;
+}
+.library-search form:focus-within {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.library-search input {
+  min-width: 0;
+  flex: 1;
+  padding: 0.35rem;
+  background: transparent;
+  color: var(--ink);
+}
+.library-search input:focus-visible {
+  outline: none;
+}
+.library-search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.library-search form button {
+  color: var(--muted);
+  min-width: 2.15rem;
+  min-height: 2.4rem;
+  justify-items: center;
+  align-content: center;
+}
+.library-search form button:not([hidden]) {
+  display: grid;
+}
+.library-search form button:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .library-search {
+    width: 100%;
+  }
+  .library-search form {
+    position: fixed;
+    inset: max(0.75rem, env(safe-area-inset-top)) 0.75rem auto;
+    width: auto;
+  }
+  [data-home-search],
+  [data-index-search] form .index-submit:not([hidden]) {
+    display: none;
+  }
+  [data-index-search] .search-shade {
+    z-index: 19;
+  }
+  [data-index-search] form {
+    z-index: 21;
+  }
+  [data-index-search] {
+    position: static;
+  }
+}
+@media (min-width: 761px) {
+  [data-index-trigger] {
+    display: none;
+  }
+  [data-index-search] {
+    width: min(100%, 21rem);
+    margin-block: 0.6rem clamp(0.8rem, 3vh, 2rem);
+  }
+  [data-index-search] form {
+    position: static;
+    width: 100%;
+    opacity: 1;
+    visibility: visible;
+    clip-path: none;
+    border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+  }
+  [data-index-search] form:focus-within {
+    border-color: var(--accent);
+  }
+  [data-index-search] form .index-submit {
+    color: var(--accent);
+    min-width: var(--tap);
+  }
+  .index-submit svg {
+    width: 1.2rem;
+  }
+  [data-index-search] input::placeholder {
+    color: var(--muted);
+  }
+}

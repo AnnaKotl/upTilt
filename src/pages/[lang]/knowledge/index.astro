@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../../layouts/SiteLayout.astro';
+import KnowledgeSearch from '../../../components/knowledge/KnowledgeSearch.astro';
 import KnowledgeCore from '../../../components/knowledge/KnowledgeCore.astro';
 import Icon from '../../../components/ui/Icon.vue';
 import { locales, t, pageUrl, type Locale } from '../../../lib/i18n';
@@ -16,7 +17,7 @@ const locale = Astro.params.lang as Locale;
   path="knowledge"
   description={t(locale).coreText}
 >
-  <section class="reading-page">
+  <section class="reading-page knowledge-index">
     <div class="knowledge-heading">
       <a
         class="plain-back"
@@ -28,6 +29,7 @@ const locale = Astro.params.lang as Locale;
       </a>
       <h1>{t(locale).knowledge}</h1>
     </div>
+    <KnowledgeSearch {locale} index />
     <KnowledgeCore locale={locale} />
   </section>
 </SiteLayout>

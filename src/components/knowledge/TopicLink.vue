@@ -30,6 +30,7 @@ defineProps<{
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
   gap: clamp(0.7rem, 2vw, 1.35rem);
+  transition: color var(--ui-motion);
   padding-block: var(--topic-padding, 0.8rem);
 }
 .topic-row:is(:hover, :focus-visible) {
@@ -37,6 +38,12 @@ defineProps<{
 }
 .topic-row strong {
   font: 700 clamp(1.17rem, 2vw, 1.48rem)/1.18 var(--font-display);
+}
+.topic-row .link-arrow {
+  color: var(--accent);
+}
+.topic-row:is(:hover, :focus-visible) .link-arrow {
+  color: color-mix(in srgb, var(--accent) 65%, var(--ink));
 }
 .topic-row small {
   display: block;
