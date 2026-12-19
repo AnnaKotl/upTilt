@@ -71,7 +71,7 @@ const text = t(locale);
   {!path && <KnowledgeSearch {locale} home />}
   {path === 'knowledge' && <SearchToggle {locale} dockOnly />}
   {path.startsWith('knowledge/') && <KnowledgeSearch {locale} />}
-  {path.startsWith('knowledge/radio') && (
+  {path.startsWith('knowledge/') && path !== 'knowledge/search' && (
     <button
       type="button"
       class="edge-tab contents-trigger"
@@ -82,7 +82,7 @@ const text = t(locale);
       disabled
     >
       <Icon name="classify" />
-      <ActionLabel text={locale === 'uk' ? 'Зміст' : 'Contents'} />
+      <ActionLabel text={text.contents} />
     </button>
   )}
   {!path && (

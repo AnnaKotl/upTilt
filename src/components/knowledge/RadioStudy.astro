@@ -1,0 +1,43 @@
+---
+import type { Locale } from '../../lib/i18n';
+import type { Lesson } from '../../data/lessons';
+import FrequencyGraph from './FrequencyGraph.vue';
+import RadioDiagram from './RadioDiagram.vue';
+import DipoleStudy from './DipoleStudy.vue';
+import WavelengthDiagram from './WavelengthDiagram.astro';
+
+interface Props {
+  locale: Locale;
+  note?: Lesson;
+  question?: string;
+}
+const { locale, note, question } = Astro.props;
+const current = note?.id ?? 'intro';
+const uk = locale === 'uk';
+const i = uk ? 0 : 1;
+---
+
+{['intro', 'channels', 'surroundings'].includes(current) && (
+  <RadioDiagram {locale} lesson={current} client:load />
+)}
+{!note && (
+  <section class="reading-note chapter-concept">
+    <h2 class="section-title">{question}</h2>
+    <p>
+      {uk
+        ? 'Частота — кількість повних коливань за секунду. Скільки їх на графіку?'
+        : 'Frequency counts complete cycles per second. How many do you see?'}
+    </p>
+    <FrequencyGraph {locale} client:visible />
+    <small class="font-mono text-xs leading-6 text-muted">
+      {uk
+        ? '1 Гц — одне коливання за секунду. 1 МГц — мільйон.'
+        : '1 Hz means one cycle per second. 1 MHz means one million.'}
+    </small>
+  </section>
+)}
+{current === 'frequency' && <FrequencyGraph {locale} client:load />}
+{current === 'antennas' && <DipoleStudy {locale} client:load />}
+{note?.detail?.figure === 'wavelength' && note.detail.caption && (
+  <WavelengthDiagram caption={note.detail.caption[i]} />
+)}

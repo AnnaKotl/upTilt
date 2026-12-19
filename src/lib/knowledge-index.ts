@@ -1,4 +1,5 @@
-import { radioTerms, environments } from '../data/radio-study';
+import { glossaries } from '../data/glossaries';
+import { environments } from '../data/radio-study';
 import { searchWords } from './search-term';
 import type { CustomRecord } from 'pagefind';
 import { topicIntroductions } from '../data/topic-introductions';
@@ -72,15 +73,14 @@ export function knowledgeRecords(): CustomRecord[] {
           { alias: node.title[1 - i] },
         );
       }
-      if (topic.id === 'radio') {
-        for (const term of radioTerms)
-          add(
-            root,
-            term.id + ' · ' + term.name[i],
-            [category],
-            [term.definition[i], term.name[1 - i]],
-            { anchor: 'term-' + term.id, alias: term.name[1 - i] },
-          );
+      for (const term of glossaries[topic.id]) {
+        add(
+          root,
+          [term.code, term.name[i]].filter(Boolean).join(' · '),
+          [category],
+          [term.definition[i], term.name[1 - i]],
+          { anchor: 'term-' + term.id, alias: term.name[1 - i] },
+        );
       }
       if (topic.id === 'simulators') {
         for (const section of simulatorSections) {

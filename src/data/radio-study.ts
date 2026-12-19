@@ -193,3 +193,24 @@ export const signalNotes = {
     lesson: 'waves/reflection',
   },
 } as const;
+
+const radioReferences: Record<string, { label: string; url: string }[]> = {
+  intro: [
+    radioSources.waves,
+    radioSources.concrete,
+    radioSources.hill,
+    radioSources.terminology,
+  ],
+  surroundings: [radioSources.concrete, radioSources.hill],
+  channels: [radioSources.terminology],
+  reflection: [radioSources.concrete, radioSources.reflection],
+  antennas: [radioSources.antennas],
+  electricity: [radioSources.electricity],
+};
+
+export function radioReferencesFor(
+  id: string,
+  reference?: { label: string; url: string },
+) {
+  return radioReferences[id] ?? [reference ?? radioSources.waves];
+}

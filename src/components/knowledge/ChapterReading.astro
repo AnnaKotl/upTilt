@@ -1,0 +1,113 @@
+---
+import { pageUrl, t, type Locale } from '../../lib/i18n';
+import type { Topic } from '../../data/topics';
+import type { Lesson } from '../../data/lessons';
+import { chapterEntries } from '../../lib/chapters';
+import { glossaries } from '../../data/glossaries';
+import { topicIntroductions } from '../../data/topic-introductions';
+import KnowledgeCrumbs from './KnowledgeCrumbs.astro';
+import ChapterContents from './ChapterContents.astro';
+import ChapterGlossary from './ChapterGlossary.astro';
+import LinkArrow from '../ui/LinkArrow.vue';
+import '../../styles/knowledge.css';
+import '../../styles/chapter.css';
+
+interface Props {
+  locale: Locale;
+  topic: Topic;
+  trail?: { title: string; path: string }[];
+  note?: Lesson;
+  sources?: { label: string; url: string }[];
+  first?: string;
+}
+const { locale, topic, note, sources, first } = Astro.props;
+const text = t(locale);
+const i = locale === 'uk' ? 0 : 1;
+const root = 'knowledge/' + topic.id;
+const trail = [
+  { title: topic.title[locale], path: root },
+  ...(Astro.props.trail ?? []),
+];
+const current = note?.id ?? 'intro';
+const entries = chapterEntries(topic.id);
+const next = note
+  ? entries[entries.findIndex((row) => row.lesson.id === current) + 1]
+  : first
+    ? entries.find((row) => row.lesson.id === first)
+    : entries[0];
+const related = entries.find((row) => row.lesson.id === note?.detail?.related);
+const references = sources ?? [note?.detail?.reference ?? topic.source];
+---
+
+<div class="reading-page chapter">
+  <article class="min-w-0">
+    <KnowledgeCrumbs {locale} {trail} />
+    <h1>{note?.title[i] ?? topic.title[locale]}</h1>
+    <div class="reading-note lesson-body">
+      {(note?.paragraphs ?? [topicIntroductions[topic.id]]).map((p) => (
+        <p>{p[i]}</p>
+      ))}
+    </div>
+    <slot />
+    {related && (
+      <div class="mb-5 text-sm text-muted">
+        {text.related} ·{' '}
+        <a class="text-accent" href={pageUrl(locale, related.path)}>
+          {related.lesson.title[i]}
+        </a>
+      </div>
+    )}
+    {next && (
+      <a
+        class="inline-flex min-h-11 items-center gap-2 font-mono text-sm text-accent"
+        aria-label={text.next + ' · ' + next.lesson.title[i]}
+        href={pageUrl(locale, next.path)}
+      >
+        {next.lesson.title[i]}
+        <LinkArrow />
+      </a>
+    )}
+    {!note && (
+      <ChapterGlossary {locale} {entries} terms={glossaries[topic.id]} />
+    )}
+    <footer
+      class="mt-12 flex flex-wrap items-center justify-end gap-x-5 gap-y-2 font-mono text-xs text-muted"
+      data-references
+    >
+      {note && (
+        <button
+          data-mark
+          disabled
+          aria-label={text.markViewed}
+          data-done={text.markViewed}
+          data-undo={text.markOpened}
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="m7 12 3 3 7-7" />
+          </svg>
+        </button>
+      )}
+      {references.map((source) => (
+        <a
+          class="inline-flex min-h-11 items-center gap-1"
+          href={source.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {source.label}
+          <LinkArrow external />
+        </a>
+      ))}
+    </footer>
+  </article>
+  <ChapterContents {locale} {root} {current} {entries} />
+</div>

@@ -158,7 +158,14 @@ test.describe('touch navigation', () => {
         if (dock) {
           await page.goto('en/knowledge/video/osd/');
           await expect(rail.locator('[data-library]')).toBeHidden();
-          await expect(rail.locator('.edge-tab:visible')).toHaveCount(4);
+          await expect(rail.locator('.edge-tab:visible')).toHaveCount(5);
+          await rail.getByRole('button', { name: 'Contents' }).tap();
+          const contents = page.getByRole('dialog');
+          await expect(contents.locator('[aria-current]')).toHaveText(
+            'Reading an OSD',
+          );
+          await contents.getByRole('button', { name: 'Close' }).tap();
+          await expect(contents).not.toBeVisible();
           await page.locator('main a[href$="/en/knowledge/"]').first().tap();
           await expect(page).toHaveURL(/en\/knowledge\/$/);
         }

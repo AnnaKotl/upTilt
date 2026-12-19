@@ -1,13 +1,13 @@
 ---
 import type { Locale } from '../../lib/i18n';
 import { pageUrl } from '../../lib/i18n';
-import type { Lesson } from '../../data/lessons';
+import type { ChapterEntry } from '../../lib/chapters';
 import Icon from '../ui/Icon.vue';
 interface Props {
   locale: Locale;
   root: string;
   current: string;
-  entries: readonly { lesson: Lesson; path: string; parent?: string }[];
+  entries: readonly ChapterEntry[];
 }
 const { locale, root, entries, current } = Astro.props;
 const uk = locale === 'uk';

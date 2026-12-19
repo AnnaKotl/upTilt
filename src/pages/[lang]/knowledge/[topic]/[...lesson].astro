@@ -1,14 +1,11 @@
 ---
-import RadioReading from '../../../../components/knowledge/RadioReading.astro';
-import LinkArrow from '../../../../components/ui/LinkArrow.vue';
+import ChapterReading from '../../../../components/knowledge/ChapterReading.astro';
+import RadioStudy from '../../../../components/knowledge/RadioStudy.astro';
+import { radioReferencesFor } from '../../../../data/radio-study';
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
-import KnowledgeCrumbs from '../../../../components/knowledge/KnowledgeCrumbs.astro';
-import WavelengthDiagram from '../../../../components/knowledge/WavelengthDiagram.astro';
-import LessonLinks from '../../../../components/knowledge/LessonLinks.astro';
 import { lessons, lessonTrails } from '../../../../data/lessons';
 import { topics } from '../../../../data/topics';
 import { locales, type Locale } from '../../../../lib/i18n';
-import '../../../../styles/knowledge.css';
 
 export function getStaticPaths() {
   return locales.flatMap((lang) =>
@@ -29,22 +26,19 @@ const locale = Astro.params.lang as Locale;
 const { topic, trail } = Astro.props;
 const language = locale === 'uk' ? 0 : 1;
 const note = trail.at(-1)!;
-const reference = note.detail?.reference ?? topic.source;
+
 const root = 'knowledge/' + topic.id;
 const path = root + '/' + Astro.params.lesson;
-const crumbs = [
-  { title: topic.title[locale], path: root },
-  ...trail.map(({ title }, i) => ({
-    title: title[language],
-    path:
-      root +
-      '/' +
-      trail
-        .slice(0, i + 1)
-        .map(({ id }) => id)
-        .join('/'),
-  })),
-];
+const crumbs = trail.map(({ title }, i) => ({
+  title: title[language],
+  path:
+    root +
+    '/' +
+    trail
+      .slice(0, i + 1)
+      .map(({ id }) => id)
+      .join('/'),
+}));
 ---
 
 <SiteLayout
@@ -53,54 +47,17 @@ const crumbs = [
   path={path}
   description={note.paragraphs[0][language]}
 >
-  {topic.id === 'radio' ? (
-    <RadioReading {locale} trail={crumbs} note={note} />
-  ) : (
-    <article class="reading-page">
-      <KnowledgeCrumbs locale={locale} trail={crumbs} />
-      <h1>{note.title[language]}</h1>
-      <div class="reading-note lesson-body">
-        {note.paragraphs.map((paragraph) => (
-          <p>{paragraph[language]}</p>
-        ))}
-      </div>
-      {note.detail?.figure === 'wavelength' && note.detail.caption && (
-        <WavelengthDiagram caption={note.detail.caption[language]} />
-      )}
-      {note.detail?.related && (
-        <section class="reading-note">
-          <h2 class="section-title">
-            {locale === 'uk' ? 'Пов’язана тема' : 'Related topic'}
-          </h2>
-          <LessonLinks
-            {locale}
-            path={root}
-            items={lessons[topic.id].filter(
-              (item) => item.id === note.detail?.related,
-            )}
-          />
-        </section>
-      )}
-      {note.children?.length && (
-        <section class="reading-note">
-          <h2 class="section-title">
-            {locale === 'uk' ? 'Далі в цій темі' : 'Explore this topic'}
-          </h2>
-          <LessonLinks locale={locale} path={path} items={note.children} />
-        </section>
-      )}
-      <aside class="reference-line">
-        <a href={reference.url}>
-          {note.detail?.reference
-            ? locale === 'uk'
-              ? 'Джерело'
-              : 'Reference'
-            : locale === 'uk'
-              ? 'Матеріали напряму'
-              : 'Section reference'}{' '}
-          · {reference.label} <LinkArrow external />
-        </a>
-      </aside>
-    </article>
-  )}
+  <ChapterReading
+    {locale}
+    {topic}
+    {note}
+    trail={crumbs}
+    sources={
+      topic.id === 'radio'
+        ? radioReferencesFor(note.id, note.detail?.reference)
+        : undefined
+    }
+  >
+    {topic.id === 'radio' && <RadioStudy {locale} {note} />}
+  </ChapterReading>
 </SiteLayout>
