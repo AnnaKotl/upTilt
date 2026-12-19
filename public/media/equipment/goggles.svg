@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-56 -46 112 86" preserveAspectRatio="none" stroke="var(--outline, #18191b)" fill="var(--sheet, #f6f7f9)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+  <style>
+    .fine { stroke-width: 1; fill: none }
+    .guide { stroke-width: .85; stroke-dasharray: 6 3 1 3; opacity: .48; fill: none }
+    .blade { stroke-width: 2.3 }
+    .detail { fill: var(--detail, #dce0e6) }
+    .contact { fill: var(--outline, #18191b) }
+  </style>
+  <g>
+    <path d="M-50-15H50M-51 20H50M0-42V33M-43-22V31M43-22V31" class="guide"/>
+    <path d="M-31-14l-6-18m68 18 6-18M-31-14v-5h8v5m46 0v-5h8v5"/>
+    <path d="M-41-9l6-6h70l6 6 2 24-7 6H12L3 12h-6l-9 9h-24l-7-6Z"/>
+    <path d="M-41-7l6 3h70l6-3M-33 0h66v12H13L5 6H-5l-8 6h-20Z" class="fine"/>
+    <path d="M-28 4h14m28 0h14m-56 4h9m38 0h9M-7-9H7" class="fine"/>
+    <circle r="3" cy="-32" cx="37" class="contact"/>
+  </g>
+</svg>

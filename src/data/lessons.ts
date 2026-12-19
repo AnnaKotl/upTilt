@@ -3,7 +3,7 @@ import type { Topic } from './topics';
 
 export type Bilingual = readonly [uk: string, en: string];
 
-interface Lesson {
+export interface Lesson {
   id: string;
   title: Bilingual;
   paragraphs: readonly Bilingual[];
@@ -62,6 +62,31 @@ export const lessons: Record<Topic['id'], readonly Lesson[]> = {
     ),
   ],
   radio: [
+    lesson(
+      'channels',
+      ['Керування й відео', 'Control and video'],
+      [
+        'Пульт передає команди на коптер, а відеопередавач коптера надсилає зображення до окулярів.',
+        'The controller sends commands to the drone. The drone’s video transmitter sends images to the goggles.',
+      ],
+      [
+        'На тренуванні в залі зображення на мить розсипалось. Чи пропустив коптер команду? За самим відео цього визначити не можна. Потрібні окремі дані про канал керування.',
+        'During indoor practice the picture broke up briefly. Did the drone miss a command? Video alone cannot tell us. We need separate evidence about the control link.',
+      ],
+    ),
+    lesson(
+      'surroundings',
+      ['Середовище й сигнал', 'Environment and signal'],
+      [
+        'Відстань між пілотом і коптером однакова. Як зміниться сигнал, коли на його шляху з’явиться бетонна стіна?',
+        'The distance from pilot to drone stays the same. How does a concrete wall affect the signal?',
+      ],
+      [
+        'Частина енергії хвилі відбивається, частина поглинається матеріалом. Товщина стіни, арматура й частота впливають на те, скільки енергії проходить крізь стіну.',
+        'Some wave energy reflects and some is absorbed. Wall thickness, reinforcement and frequency affect how much energy passes through.',
+      ],
+    ),
+
     lesson(
       'waves',
       ['Радіохвилі', 'Radio waves'],

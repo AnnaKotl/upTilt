@@ -1,0 +1,132 @@
+---
+import { pageUrl, type Locale } from '../../lib/i18n';
+import { radioTerms } from '../../data/radio-study';
+import { lessons } from '../../data/lessons';
+import Icon from '../ui/Icon.vue';
+import LinkArrow from '../ui/LinkArrow.vue';
+const { locale } = Astro.props as { locale: Locale };
+const uk = locale === 'uk';
+const i = uk ? 0 : 1;
+---
+
+<section
+  class="reading-note relative rounded-xl border border-line px-4 pt-5 pb-3 sm:px-7 sm:pt-6 sm:pb-4"
+  aria-label={uk ? 'Словничок' : 'Glossary'}
+  data-glossary
+>
+  <span
+    class="absolute -top-3 left-5 bg-surface px-2 text-accent sm:left-7"
+    aria-hidden="true"
+  >
+    <Icon name="book" />
+  </span>
+  {radioTerms.map((term) => (
+    <details id={'term-' + term.id} class="scroll-mt-24 py-1">
+      <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-semibold sm:gap-3 sm:text-base">
+        <b class="w-9 shrink-0 font-mono sm:w-11 font-medium text-accent">
+          {term.id}
+        </b>
+        {term.name[i]}
+        {uk && (
+          <span class="hidden font-mono text-xs font-normal text-muted sm:inline">
+            {term.name[1]}
+          </span>
+        )}
+        <span aria-hidden="true" class="ml-auto text-muted">
+          +
+        </span>
+      </summary>
+      <div class="term-body">
+        <div class="min-h-0 overflow-y-clip sm:ml-14">
+          {uk && (
+            <small class="block mb-1 font-mono text-xs text-muted sm:hidden">
+              {term.name[1]}
+            </small>
+          )}
+          <p>{term.definition[i]}</p>
+          <a
+            class="mb-3 inline-flex min-h-11 items-center gap-2 font-mono text-sm text-accent"
+            href={pageUrl(locale, 'knowledge/radio/' + term.lesson)}
+          >
+            {lessons.radio.find((item) => item.id === term.lesson)?.title[i]}
+            <LinkArrow />
+          </a>
+        </div>
+      </div>
+    </details>
+  ))}
+</section>
+<script>
+  import { closeAfterMotion } from '../../lib/reveal';
+  for (const entry of document.querySelectorAll<HTMLDetailsElement>(
+    '[data-glossary] details',
+  )) {
+    entry.querySelector('summary')!.onclick = (event) => {
+      if (!entry.open) return;
+      event.preventDefault();
+      if (entry.hasAttribute('data-closing')) {
+        entry.removeAttribute('data-closing');
+        return;
+      }
+      closeAfterMotion(entry, entry.querySelector('.term-body')!, () => {
+        entry.open = false;
+      });
+    };
+  }
+  function openTerm() {
+    const entry = document.getElementById(location.hash.slice(1));
+    if (
+      entry instanceof HTMLDetailsElement &&
+      entry.closest('[data-glossary]')
+    ) {
+      entry.removeAttribute('data-closing');
+      entry.open = true;
+      entry.scrollIntoView({ block: 'center', behavior: 'auto' });
+    }
+  }
+  openTerm();
+  window.addEventListener('hashchange', openTerm);
+</script>
+<style>
+  [data-glossary] p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  summary span[aria-hidden] {
+    transition:
+      rotate var(--ui-motion),
+      color var(--ui-motion);
+  }
+  summary:is(:hover, :focus-visible) span[aria-hidden],
+  details[open]:not([data-closing]) summary span[aria-hidden] {
+    color: var(--accent);
+  }
+  details[open]:not([data-closing]) summary span[aria-hidden] {
+    rotate: 45deg;
+  }
+  details a:focus-visible {
+    outline-offset: 3px;
+  }
+  .term-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 280ms var(--ui-ease),
+      opacity var(--ui-motion);
+  }
+  details[open]:not([data-closing]) .term-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  @starting-style {
+    details[open]:not([data-closing]) .term-body {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

@@ -7,8 +7,8 @@ export const topicIntroductions: Record<Topic['id'], Bilingual> = {
     'Why does the simulator respond differently to a stick after an update? Record the test conditions, compare two runs and describe what changed. That gives a developer a report they can investigate.',
   ],
   radio: [
-    'Зв’язок починається з передавача й закінчується приймачем. Радіосигнал переносить інформацію, а характеристики хвилі можна описати фізичними величинами. Почни з одиниць і простих електричних кіл, а далі розглянь, як працюють хвилі та антени.',
-    'A radio link runs from a transmitter to a receiver. The signal carries information, and the wave itself has measurable physical properties. Start with units and simple circuits, then look at waves and antennas.',
+    'Пульт передає коптеру команди, а коптер надсилає відео в окуляри. Як зміниться сигнал, якщо між пілотом і коптером з’явиться стіна?',
+    'The controller sends commands to the drone. The drone sends video to the goggles. How does a wall between pilot and drone affect the signal?',
   ],
   fundamentals: [
     'Положення коптера змінюється під дією сил і моментів. Тяга зміщує апарат, а різниця тяги між двигунами може його повернути. Звідси можна перейти від стрілок на схемі до трьох осей обертання.',

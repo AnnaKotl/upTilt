@@ -1,0 +1,94 @@
+---
+import type { Locale } from '../../lib/i18n';
+import { pageUrl } from '../../lib/i18n';
+import type { Lesson } from '../../data/lessons';
+import Icon from '../ui/Icon.vue';
+interface Props {
+  locale: Locale;
+  root: string;
+  current: string;
+  entries: readonly { lesson: Lesson; path: string; parent?: string }[];
+}
+const { locale, root, entries, current } = Astro.props;
+const uk = locale === 'uk';
+const statuses = uk
+  ? ['Не розпочато', 'Відкрито', 'Переглянуто до кінця']
+  : ['Not started', 'Opened', 'Viewed to the end'];
+const heading = uk ? 'Зміст розділу' : 'Section contents';
+const rows = [
+  {
+    lesson: { id: 'intro', title: ['Вступ', 'Introduction'] },
+    path: root,
+    parent: undefined,
+  },
+  ...entries,
+];
+---
+
+<aside class="chapter-sidebar">
+  <nav
+    data-chapter
+    data-root={root}
+    data-statuses={JSON.stringify(statuses)}
+    aria-label={heading}
+  >
+    <div class="mb-3 flex items-center justify-between font-mono text-sm text-muted">
+      {heading}
+      <button data-dismiss aria-label={uk ? 'Закрити' : 'Close'}>
+        <Icon name="close" />
+      </button>
+    </div>
+    <ul>
+      {rows.map(({ lesson, path, parent }) => {
+        const id = lesson.id;
+        const title = lesson.title[uk ? 0 : 1];
+        const children = rows.filter((x) => x.parent === id);
+        const open =
+          current === id ||
+          children.some((child) => child.lesson.id === current);
+        const away =
+          !!parent &&
+          parent !== current &&
+          !rows.some(
+            (row) => row.parent === parent && row.lesson.id === current,
+          );
+        return (
+          <li
+            class:list={['chapter-row', { nested: parent }]}
+            data-id={id}
+            data-parent={parent}
+            data-away={away || undefined}
+            inert={away}
+          >
+            <div>
+              <button class="chapter-state" aria-label={title}>
+                <span></span>
+              </button>
+              <a
+                href={pageUrl(locale, path)}
+                aria-current={current === id ? 'page' : undefined}
+              >
+                {title}
+              </a>
+              {children.length > 0 && (
+                <button
+                  data-branch
+                  aria-expanded={open}
+                  aria-label={(uk ? 'Підтеми' : 'Subtopics') + ' · ' + title}
+                >
+                  <Icon name="next" />
+                </button>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+    <span role="tooltip" class="chapter-tip" data-away inert></span>
+  </nav>
+</aside>
+<dialog id="chapter-contents" aria-label={heading}></dialog>
+<script>
+  import { initContents } from '../../lib/chapter-contents';
+  initContents();
+</script>

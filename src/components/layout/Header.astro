@@ -71,6 +71,20 @@ const text = t(locale);
   {!path && <KnowledgeSearch {locale} home />}
   {path === 'knowledge' && <SearchToggle {locale} dockOnly />}
   {path.startsWith('knowledge/') && <KnowledgeSearch {locale} />}
+  {path.startsWith('knowledge/radio') && (
+    <button
+      type="button"
+      class="edge-tab contents-trigger"
+      data-contents
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls="chapter-contents"
+      disabled
+    >
+      <Icon name="classify" />
+      <ActionLabel text={locale === 'uk' ? 'Зміст' : 'Contents'} />
+    </button>
+  )}
   {!path && (
     <button
       type="button"
@@ -104,23 +118,27 @@ const text = t(locale);
   import { setAway } from '../../lib/reveal';
   const hero = document.querySelector('#hero');
   const library = document.querySelector<HTMLElement>('[data-library]');
-  const author = document.querySelector<HTMLElement>('[data-author]');
+  const author = hero
+    ? document.querySelector<HTMLElement>('[data-author]')
+    : null;
   const top = document.querySelector<HTMLElement>('[data-top]');
   const dock = matchMedia('(max-width: 760px)');
   dock.addEventListener('change', () => update());
   const radioChapter = document.querySelector('#radio');
+  const glossary = document.querySelector('[data-glossary]');
   let credited = false;
   function update() {
     if (!top) return;
+    const atEnd =
+      scrollY + innerHeight >= document.documentElement.scrollHeight - 8;
+    // On a phone the floating arrow would intercept the glossary toggles.
     setAway(
       top,
-      window.scrollY < (hero?.clientHeight ?? window.innerHeight) * 0.75,
+      glossary && dock.matches
+        ? !atEnd
+        : window.scrollY < (hero?.clientHeight ?? window.innerHeight) * 0.75,
     );
-    // The last chapter ends on jammed static, so offer the way back by name.
-    top.toggleAttribute(
-      'data-open',
-      scrollY + innerHeight >= document.documentElement.scrollHeight - 8,
-    );
+    top.toggleAttribute('data-open', atEnd);
     if (hero && library)
       setAway(
         library,
@@ -138,10 +156,11 @@ const text = t(locale);
   top?.addEventListener('click', (event) => {
     event.preventDefault();
     // Skip intermediate flight poses when returning to the introduction.
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo({ top: 0, behavior: hero ? 'instant' : 'auto' });
     document.getElementById('main')?.focus({ preventScroll: true });
   });
   update();
+  if (glossary) new ResizeObserver(update).observe(glossary);
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   window.addEventListener('pageshow', update);

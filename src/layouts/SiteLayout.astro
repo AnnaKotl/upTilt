@@ -116,13 +116,18 @@ const tags = pageTags(
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    {!path && (
-      <footer class="author-credit">
+    {(!path || knowledge) && (
+      <footer class={knowledge ? 'knowledge-credit' : 'author-credit'}>
         <a
           class="edge-tab author-tab"
           data-author
-          data-away
-          inert
+          data-away={!knowledge || undefined}
+          inert={!knowledge}
+          aria-label={
+            locale === 'uk'
+              ? 'Репозиторій upTilt на GitHub'
+              : 'upTilt repository on GitHub'
+          }
           href="https://github.com/AnnaKotl/upTilt"
           target="_blank"
           rel="noopener noreferrer"
@@ -130,7 +135,7 @@ const tags = pageTags(
           <Icon name="github" />
           <ActionLabel
             text={locale === 'uk' ? 'Репозиторій' : 'Repository'}
-            compact={text.author}
+            compact={knowledge ? 'GitHub' : text.author}
           />
         </a>
       </footer>

@@ -1,4 +1,5 @@
 ---
+import RadioReading from '../../../../components/knowledge/RadioReading.astro';
 import LinkArrow from '../../../../components/ui/LinkArrow.vue';
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
 import KnowledgeCrumbs from '../../../../components/knowledge/KnowledgeCrumbs.astro';
@@ -52,50 +53,54 @@ const crumbs = [
   path={path}
   description={note.paragraphs[0][language]}
 >
-  <article class="reading-page">
-    <KnowledgeCrumbs locale={locale} trail={crumbs} />
-    <h1>{note.title[language]}</h1>
-    <div class="reading-note lesson-body">
-      {note.paragraphs.map((paragraph) => (
-        <p>{paragraph[language]}</p>
-      ))}
-    </div>
-    {note.detail?.figure === 'wavelength' && note.detail.caption && (
-      <WavelengthDiagram caption={note.detail.caption[language]} />
-    )}
-    {note.detail?.related && (
-      <section class="reading-note">
-        <h2 class="section-title">
-          {locale === 'uk' ? 'Пов’язана тема' : 'Related topic'}
-        </h2>
-        <LessonLinks
-          {locale}
-          path={root}
-          items={lessons[topic.id].filter(
-            (item) => item.id === note.detail?.related,
-          )}
-        />
-      </section>
-    )}
-    {note.children?.length && (
-      <section class="reading-note">
-        <h2 class="section-title">
-          {locale === 'uk' ? 'Далі в цій темі' : 'Explore this topic'}
-        </h2>
-        <LessonLinks locale={locale} path={path} items={note.children} />
-      </section>
-    )}
-    <aside class="reference-line">
-      <a href={reference.url}>
-        {note.detail?.reference
-          ? locale === 'uk'
-            ? 'Джерело'
-            : 'Reference'
-          : locale === 'uk'
-            ? 'Матеріали напряму'
-            : 'Section reference'}{' '}
-        · {reference.label} <LinkArrow external />
-      </a>
-    </aside>
-  </article>
+  {topic.id === 'radio' ? (
+    <RadioReading {locale} trail={crumbs} note={note} />
+  ) : (
+    <article class="reading-page">
+      <KnowledgeCrumbs locale={locale} trail={crumbs} />
+      <h1>{note.title[language]}</h1>
+      <div class="reading-note lesson-body">
+        {note.paragraphs.map((paragraph) => (
+          <p>{paragraph[language]}</p>
+        ))}
+      </div>
+      {note.detail?.figure === 'wavelength' && note.detail.caption && (
+        <WavelengthDiagram caption={note.detail.caption[language]} />
+      )}
+      {note.detail?.related && (
+        <section class="reading-note">
+          <h2 class="section-title">
+            {locale === 'uk' ? 'Пов’язана тема' : 'Related topic'}
+          </h2>
+          <LessonLinks
+            {locale}
+            path={root}
+            items={lessons[topic.id].filter(
+              (item) => item.id === note.detail?.related,
+            )}
+          />
+        </section>
+      )}
+      {note.children?.length && (
+        <section class="reading-note">
+          <h2 class="section-title">
+            {locale === 'uk' ? 'Далі в цій темі' : 'Explore this topic'}
+          </h2>
+          <LessonLinks locale={locale} path={path} items={note.children} />
+        </section>
+      )}
+      <aside class="reference-line">
+        <a href={reference.url}>
+          {note.detail?.reference
+            ? locale === 'uk'
+              ? 'Джерело'
+              : 'Reference'
+            : locale === 'uk'
+              ? 'Матеріали напряму'
+              : 'Section reference'}{' '}
+          · {reference.label} <LinkArrow external />
+        </a>
+      </aside>
+    </article>
+  )}
 </SiteLayout>

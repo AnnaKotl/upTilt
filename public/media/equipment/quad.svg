@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -46 220 96" preserveAspectRatio="none" stroke="var(--outline, #18191b)" fill="var(--sheet, #f6f7f9)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+  <style>
+    .fine { stroke-width: 1; fill: none }
+    .guide { stroke-width: .85; stroke-dasharray: 6 3 1 3; opacity: .48; fill: none }
+    .blade { stroke-width: 2.3 }
+    .detail { fill: var(--detail, #dce0e6) }
+    .contact { fill: var(--outline, #18191b) }
+  </style>
+  <g transform="rotate(-6)">
+    <path class="guide" d="M-101-14H101M-104 20H104M0-42V49M-70-8V42M70-8V42M-70 34H70M-50-39V0M50-39V0M-87 30 75-24M87 30-75-24"/>
+    <g transform="translate(-48 -13)">
+    <path d="M-7-2v10q7 4 14 0V-2Z"/><ellipse rx="7" ry="2.6" cy="-2"/>
+    <path d="M-7 3q7 4 14 0M0-3V-9" class="fine"/>
+    <g transform="translate(0 -9) scale(1 .34)">
+      <ellipse rx="34" ry="34" class="guide"/>
+      <path transform="rotate(20)" d="M0-1Q13-6 32-1L30 2 12 3 0 1Z" class="blade"/><path transform="rotate(140)" d="M0-1Q13-6 32-1L30 2 12 3 0 1Z" class="blade"/><path transform="rotate(260)" d="M0-1Q13-6 32-1L30 2 12 3 0 1Z" class="blade"/>
+      <circle r="3.5"/>
+    </g>
+  </g><g transform="translate(48 -13)">
+    <path d="M-7-2v10q7 4 14 0V-2Z"/><ellipse rx="7" ry="2.6" cy="-2"/>
+    <path d="M-7 3q7 4 14 0M0-3V-9" class="fine"/>
+    <g transform="translate(0 -9) scale(1 .34)">
+      <ellipse rx="34" ry="34" class="guide"/>
+      <path transform="rotate(-14)" d="M0-1Q13-6 32-1L30 2 12 3 0 1Z" class="blade"/><path transform="rotate(106)" d="M0-1Q13-6 32-1L30 2 12 3 0 1Z" class="blade"/><path transform="rotate(226)" d="M0-1Q13-6 32-1L30 2 12 3 0 1Z" class="blade"/>
+      <circle r="3.5"/>
+    </g>
+  </g>
+    <path d="M-51-9l10-1 49 16 60 12 3 6-63-12Z M51-9l-10-1-49 16-60 12-3 6 63-12Z"/>
+    <path d="M-19-3l7-10h24l7 10v16l-6 5h-26l-6-5Z"/>
+    <path d="M-19-3h38m-38 13h38M-13-3l3-8h20l3 8M-15 13v9h6M15 13v9H9" class="fine"/>
+    <path d="M-10 0H10V17H-10Z"/><circle cy="8.5" r="6.5"/><circle cy="8.5" r="3.6" class="fine"/>
+    <path d="M-8-13l-7-14m-6 1 12-2"/>
+    <circle r="2.7" cx="-15" cy="-27" class="contact"/>
+    <g transform="translate(-70 14)">
+    <path d="M-7-2v10q7 4 14 0V-2Z"/><ellipse rx="7" ry="2.6" cy="-2"/>
+    <path d="M-7 3q7 4 14 0M0-3V-9" class="fine"/>
+    <g transform="translate(0 -9) scale(1 .34)">
+      <ellipse rx="34" ry="34" class="guide"/>
+      <path transform="rotate(-12)" d="M0-1Q13-6 32-1L30 2 12 3 0 1Z" class="blade"/><path transform="rotate(108)" d="M0-1Q13-6 32-1L30 2 12 3 0 1Z" class="blade"/><path transform="rotate(228)" d="M0-1Q13-6 32-1L30 2 12 3 0 1Z" class="blade"/>
+      <circle r="3.5"/>
+    </g>
+  </g><g transform="translate(70 14)">
+    <path d="M-7-2v10q7 4 14 0V-2Z"/><ellipse rx="7" ry="2.6" cy="-2"/>
+    <path d="M-7 3q7 4 14 0M0-3V-9" class="fine"/>
+    <g transform="translate(0 -9) scale(1 .34)">
+      <ellipse rx="34" ry="34" class="guide"/>
+      <path transform="rotate(12)" d="M0-1Q13-6 32-1L30 2 12 3 0 1Z" class="blade"/><path transform="rotate(132)" d="M0-1Q13-6 32-1L30 2 12 3 0 1Z" class="blade"/><path transform="rotate(252)" d="M0-1Q13-6 32-1L30 2 12 3 0 1Z" class="blade"/>
+      <circle r="3.5"/>
+    </g>
+  </g>
+  </g>
+</svg>

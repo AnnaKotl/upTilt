@@ -228,10 +228,12 @@
   :root {
     --nav-content-start: 5rem;
   }
-  .edge-rail {
+  .edge-rail,
+  .knowledge-credit .author-tab {
     --rail-size: 4rem;
   }
-  .edge-tab:not(.model-row, .author-tab) {
+  .edge-tab:not(.model-row, .author-tab),
+  .knowledge-credit .author-tab {
     width: var(--rail-size);
     height: auto;
     min-height: 3.6rem;

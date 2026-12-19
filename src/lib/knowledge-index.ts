@@ -1,3 +1,4 @@
+import { radioTerms, environments } from '../data/radio-study';
 import { searchWords } from './search-term';
 import type { CustomRecord } from 'pagefind';
 import { topicIntroductions } from '../data/topic-introductions';
@@ -52,6 +53,9 @@ export function knowledgeRecords(): CustomRecord[] {
           topicIntroductions[topic.id][i],
           topic.question[locale],
           topic.note[locale],
+          ...(topic.id === 'radio'
+            ? environments.map((item) => item.note[i])
+            : []),
         ],
         { alias: topic.title[locale === 'uk' ? 'en' : 'uk'] },
       );
@@ -67,6 +71,16 @@ export function knowledgeRecords(): CustomRecord[] {
           ],
           { alias: node.title[1 - i] },
         );
+      }
+      if (topic.id === 'radio') {
+        for (const term of radioTerms)
+          add(
+            root,
+            term.id + ' · ' + term.name[i],
+            [category],
+            [term.definition[i], term.name[1 - i]],
+            { anchor: 'term-' + term.id, alias: term.name[1 - i] },
+          );
       }
       if (topic.id === 'simulators') {
         for (const section of simulatorSections) {
