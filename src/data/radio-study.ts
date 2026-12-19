@@ -1,4 +1,4 @@
-import type { Bilingual } from './lessons';
+import type { Bilingual } from './chapter';
 
 export const radioTerms = [
   {

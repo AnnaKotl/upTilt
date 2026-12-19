@@ -15,7 +15,10 @@ Open the printed local URL with `/upTilt/uk/` or `/upTilt/en/`.
 | `npm run test:e2e`     | Chromium and WebKit browser flows against the build |
 | `npm run format:check` | Consistent source formatting                        |
 
-Before the first browser test run: `npx playwright install chromium webkit`.
+Run `npx playwright install chromium webkit` before the first browser test.
+Run `npm run verify:quick` to build and check local knowledge links. Run
+`npm run test:e2e` against that build. Playwright starts and stops its own
+preview on port 4394, independently of the development server.
 
 ## Conventions
 
@@ -29,7 +32,8 @@ stylesheet and scene constraints, and how to verify a change.
 - `src/layouts`: document shell, metadata, preferences bootstrap.
 - `src/components`: layout, UI, preferences, knowledge navigation and lazy 3D scene.
 - `src/lib`: typed localization, URL and preference helpers.
-- `src/data`: structured category records shared across pages.
+- `src/data/topics.ts` supplies the lightweight topic list for the homepage and search.
+- `src/data/chapters/` contains bilingual introductions, lessons and glossary entries per topic. See [Adding knowledge content](docs/engineering-conventions.md#adding-knowledge-content).
 - `src/styles`: `global.css` is the Tailwind entry point with the theme tokens, the base rules and the edge rail, loaded everywhere. `knowledge.css` and `flight-story.css` are imported by the pages that use them, so a page carries only its own section.
 - `tests/unit`, `tests/e2e`: behavior checks at the appropriate level.
 

@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { glossaries } from '../../src/data/glossaries';
+import { content } from '../../src/data/chapters';
 import { topics } from '../../src/data/topics';
-import { chapterEntries } from '../../src/lib/chapters';
+import { chapters } from '../../src/lib/chapters';
 import { knowledgeRecords } from '../../src/lib/knowledge-index';
 import { locales, pageUrl } from '../../src/lib/i18n';
 
+const chapterEntries = (id: string) =>
+  chapters.find((chapter) => chapter.topic.id === id)!.entries;
 const indexed = new Set(knowledgeRecords().map((record) => record.url));
 
 describe('chapter links', () => {
@@ -15,7 +17,7 @@ describe('chapter links', () => {
       const keys = new Set(entries.map((row) => row.lesson.id));
       expect(keys.size).toBe(entries.length);
       expect(keys.has('intro')).toBe(false);
-      const terms = glossaries[id];
+      const terms = content[id].terms;
       expect(terms.length).toBeGreaterThan(0);
       expect(new Set(terms.map((term) => term.id)).size).toBe(terms.length);
       for (const locale of locales) {

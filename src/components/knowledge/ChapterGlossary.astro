@@ -1,21 +1,14 @@
 ---
 import { pageUrl, t, type Locale } from '../../lib/i18n';
-import type { Term } from '../../data/glossaries';
-import type { ChapterEntry } from '../../lib/chapters';
+import type { Chapter } from '../../lib/chapters';
 import Icon from '../ui/Icon.vue';
 import LinkArrow from '../ui/LinkArrow.vue';
 interface Props {
   locale: Locale;
-  terms: readonly Term[];
-  entries: readonly ChapterEntry[];
+  rows: Chapter['terms'];
 }
-const { locale, terms, entries } = Astro.props;
-const withCodes = terms.some((term) => term.code);
-const rows = terms.map((term) => {
-  const target = entries.find((entry) => entry.lesson.id === term.lesson);
-  if (!target) throw new Error('Missing glossary lesson: ' + term.lesson);
-  return { term, target };
-});
+const { locale, rows } = Astro.props;
+const withCodes = rows.some(({ term }) => term.code);
 const uk = locale === 'uk';
 const i = uk ? 0 : 1;
 ---

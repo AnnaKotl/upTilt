@@ -2,6 +2,7 @@
 import type { Locale } from '../../lib/i18n';
 import { pageUrl } from '../../lib/i18n';
 import type { ChapterEntry } from '../../lib/chapters';
+import { activeBranches, visibleBranches } from '../../lib/chapter-tree';
 import Icon from '../ui/Icon.vue';
 interface Props {
   locale: Locale;
@@ -20,9 +21,14 @@ const rows = [
     lesson: { id: 'intro', title: ['Вступ', 'Introduction'] },
     path: root,
     parent: undefined,
+    depth: 0,
   },
   ...entries,
 ];
+const branches = rows.map(({ lesson, parent }) => ({ id: lesson.id, parent }));
+const parents = new Set(branches.map(({ parent }) => parent));
+const expanded = activeBranches(branches, current);
+const visible = visibleBranches(branches, expanded);
 ---
 
 <aside class="chapter-sidebar">
@@ -40,22 +46,15 @@ const rows = [
       <Icon name="close" />
     </button>
     <ul>
-      {rows.map(({ lesson, path, parent }) => {
+      {rows.map(({ lesson, path, parent, depth }) => {
         const id = lesson.id;
         const title = lesson.title[uk ? 0 : 1];
-        const children = rows.filter((x) => x.parent === id);
-        const open =
-          current === id ||
-          children.some((child) => child.lesson.id === current);
-        const away =
-          !!parent &&
-          parent !== current &&
-          !rows.some(
-            (row) => row.parent === parent && row.lesson.id === current,
-          );
+        const open = expanded.has(id);
+        const away = !visible.has(id);
         return (
           <li
             class:list={['chapter-row', { nested: parent }]}
+            style={depth > 1 ? `--level: ${depth}` : undefined}
             data-id={id}
             data-parent={parent}
             data-away={away || undefined}
@@ -71,7 +70,7 @@ const rows = [
               >
                 {title}
               </a>
-              {children.length > 0 && (
+              {parents.has(id) && (
                 <button
                   data-branch
                   aria-expanded={open}

@@ -47,11 +47,14 @@
 .chapter-row:last-child > div::before {
   bottom: 50%;
 }
+.nested {
+  --indent: min(calc(var(--level, 1) * 23px), 34%);
+}
 .nested > div::after {
   left: 16px;
   top: 0;
   bottom: 50%;
-  width: 23px;
+  width: var(--indent);
   border-bottom: 1px solid var(--line);
   border-bottom-left-radius: 14px;
 }
@@ -61,7 +64,7 @@
 .nested + .nested > div::after {
   border: 0;
   border-left: 1px solid var(--line);
-  left: 39px;
+  left: calc(16px + var(--indent));
   bottom: 50%;
   border-radius: 0;
 }
@@ -135,7 +138,7 @@
   position: relative;
 }
 .nested .chapter-state {
-  margin-left: 23px;
+  margin-left: var(--indent);
 }
 .chapter-state span {
   display: grid;

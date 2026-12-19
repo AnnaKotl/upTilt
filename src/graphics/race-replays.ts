@@ -2,6 +2,7 @@ import * as T from 'three';
 import { gateCrossing, gateExitEnd, gatePoint } from '../data/flight-path';
 import {
   laps,
+  lapSegments as segments,
   lapPoint,
   ringDiameter,
   type LapBend,
@@ -27,7 +28,6 @@ export function raceReplays(scene: T.Scene, gate: T.Group) {
   const swarm = new T.Group();
   swarm.name = 'Previous laps';
   scene.add(swarm);
-  const segments = 120;
   const sides = 5;
   const runs = laps.map(({ color, lightColor }, i) => {
     const ink = new T.MeshBasicMaterial({

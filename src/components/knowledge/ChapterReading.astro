@@ -1,10 +1,6 @@
 ---
 import { pageUrl, t, type Locale } from '../../lib/i18n';
-import type { Topic } from '../../data/topics';
-import type { Lesson } from '../../data/lessons';
-import { chapterEntries } from '../../lib/chapters';
-import { glossaries } from '../../data/glossaries';
-import { topicIntroductions } from '../../data/topic-introductions';
+import type { Chapter, ChapterEntry } from '../../lib/chapters';
 import KnowledgeCrumbs from './KnowledgeCrumbs.astro';
 import ChapterContents from './ChapterContents.astro';
 import ChapterGlossary from './ChapterGlossary.astro';
@@ -14,29 +10,24 @@ import '../../styles/chapter.css';
 
 interface Props {
   locale: Locale;
-  topic: Topic;
-  trail?: { title: string; path: string }[];
-  note?: Lesson;
-  sources?: { label: string; url: string }[];
-  first?: string;
+  chapter: Chapter;
+  entry?: ChapterEntry;
 }
-const { locale, topic, note, sources, first } = Astro.props;
+const { locale, chapter, entry } = Astro.props;
+const { topic, root, entries, first, terms } = chapter;
+const note = entry?.lesson;
 const text = t(locale);
 const i = locale === 'uk' ? 0 : 1;
-const root = 'knowledge/' + topic.id;
 const trail = [
   { title: topic.title[locale], path: root },
-  ...(Astro.props.trail ?? []),
+  ...(entry?.trail ?? []).map(({ title, path }) => ({ title: title[i], path })),
 ];
 const current = note?.id ?? 'intro';
-const entries = chapterEntries(topic.id);
-const next = note
-  ? entries[entries.findIndex((row) => row.lesson.id === current) + 1]
-  : first
-    ? entries.find((row) => row.lesson.id === first)
-    : entries[0];
-const related = entries.find((row) => row.lesson.id === note?.detail?.related);
-const references = sources ?? [note?.detail?.reference ?? topic.source];
+const next = entry ? entries[entry.position + 1] : first;
+const related = note?.detail?.related
+  ? chapter.byId.get(note.detail.related)
+  : undefined;
+const references = entry?.sources ?? chapter.sources;
 ---
 
 <div class="reading-page chapter">
@@ -44,7 +35,7 @@ const references = sources ?? [note?.detail?.reference ?? topic.source];
     <KnowledgeCrumbs {locale} {trail} />
     <h1>{note?.title[i] ?? topic.title[locale]}</h1>
     <div class="reading-note lesson-body">
-      {(note?.paragraphs ?? [topicIntroductions[topic.id]]).map((p) => (
+      {(note?.paragraphs ?? [chapter.intro]).map((p) => (
         <p>{p[i]}</p>
       ))}
     </div>
@@ -67,9 +58,7 @@ const references = sources ?? [note?.detail?.reference ?? topic.source];
         <LinkArrow />
       </a>
     )}
-    {!note && (
-      <ChapterGlossary {locale} {entries} terms={glossaries[topic.id]} />
-    )}
+    {!note && <ChapterGlossary {locale} rows={terms} />}
     <footer
       class="mt-12 flex flex-wrap items-center justify-end gap-x-5 gap-y-2 font-mono text-xs text-muted"
       data-references

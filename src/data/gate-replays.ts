@@ -87,11 +87,13 @@ export function lapPoint(
   ];
 }
 
+export const lapSegments = 120;
+
 export function sampleLap(index: number, width: number, edit?: LapBend) {
   let length = 0;
   let previous = lapPoint(index, 0, width);
-  return Array.from({ length: 121 }, (_, i) => {
-    const fraction = i / 120;
+  return Array.from({ length: lapSegments + 1 }, (_, i) => {
+    const fraction = i / lapSegments;
     const point = lapPoint(index, fraction, width, edit);
     length += Math.hypot(...point.map((value, axis) => value - previous[axis]));
     previous = point;

@@ -57,6 +57,36 @@ The deployment job publishes the verified build after the suite passes.
   afterward. For scroll scenes, include a direct chapter link, fast scrolling,
   reversal and a pause at a transition.
 
+## Adding knowledge content
+
+1. For an existing topic, edit its module in `src/data/chapters/`. Use
+   `lesson()` from `src/data/chapter.ts` for an explanation and an example.
+   Supply both languages. Nest lessons through `children` in reading order.
+   Use `first` for an introduction that points to a specific lesson.
+2. Keep lesson IDs unique within a topic. A lesson ID also identifies local
+   progress across languages. The introduction reserves `intro`. Glossary
+   targets and related lessons use IDs. Keep term IDs stable for deep links.
+3. A lesson normally gets its address from the tree. When moving published
+   material, preserve its previous relative address with `publishedPath`.
+   Every prefix needs a real page. For example, radio reflection keeps
+   `waves/reflection` under the surroundings branch. Breadcrumbs and search
+   use the public address. The contents and next link use reading order.
+4. For a new topic, add its lightweight entry in `src/data/topics.ts`,
+   register its module in `src/data/chapters/index.ts` and place its port
+   in `src/lib/book-circuit.ts` for both layouts. Keep the full chapter
+   registry on the build side. The homepage book only needs the topic list.
+5. Use `ChapterStudy.astro` to mount a new illustration or interactive
+   block. Keep its data and visual components local to that subject.
+   Index extra searchable content in `src/lib/knowledge-index.ts`. Ordinary
+   lessons already receive both locale routes, contents and search records
+   from `src/lib/chapters.ts`.
+
+Run `npm run verify:quick` to check the model, build and verify local links,
+anchors and alternate languages. Run `npm run check:links` to repeat the
+last check against an existing build. The checker parses static HTML and
+does not visit external sites. Playwright owns its preview on port 4394.
+Browser tests cover hydration, interaction and navigation.
+
 ## Stylesheet rules
 
 `global.css` carries tokens, the reset and the edge rail, and loads on every
@@ -148,10 +178,11 @@ per item, or two notes overlap.
 
 What already works, and must not be broken by accident:
 
-- The homepage ships 5 KB of JavaScript before the scene loads; a knowledge
-  page ships 1 KB and hydrates nothing. Three.js is 180 KB gzipped and is
-  imported only after the gate in `index.astro` passes.
-- Stylesheets are per section, so a lesson carries 14 KB and the homepage 26.
+- `src/lib/home-scene.ts` gates the homepage 3D import. The knowledge base
+  stays independent of Three.js. Plain lessons render as static HTML with
+  small browser helpers. Search and interactive figures hydrate Vue islands.
+- Keep stylesheets per section. Check generated output after changing the
+  import graph. Measure current bytes before quoting bundle sizes.
 - Every image below the fold is `loading="lazy"`; the hero poster is eager
   with `fetchpriority="high"`.
 
@@ -168,6 +199,10 @@ Rules for new work:
   the preload set. The budget is a ratchet, not a target. The Playwright
   WebKit build does not expose layout-shift entries, so the current CLS
   readings come from Chromium.
+
+Gate readouts and pointer selection use the pure functions in
+`src/lib/gate-measurements.ts`. The SVG, station slider and WebGL replay
+share `lapSegments` from `src/data/gate-replays.ts`.
 
 ## Verification
 

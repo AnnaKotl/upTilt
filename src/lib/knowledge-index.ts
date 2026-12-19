@@ -1,22 +1,17 @@
-import { glossaries } from '../data/glossaries';
+import { chapters } from './chapters';
 import { environments } from '../data/radio-study';
 import { searchWords } from './search-term';
 import type { CustomRecord } from 'pagefind';
-import { topicIntroductions } from '../data/topic-introductions';
-import { lessonTrails, lessons } from '../data/lessons';
-import { topics } from '../data/topics';
 import { firmwareMedia, inavNote } from '../data/firmware-media';
 import { simulators, accessLabels } from '../data/simulators';
 import { simulatorExercises } from '../data/simulator-exercises';
-import { simulatorSections } from '../data/simulator-sections';
 import { locales, pageUrl } from './i18n';
 
 export function knowledgeRecords(): CustomRecord[] {
   const records: CustomRecord[] = [];
   for (const locale of locales) {
     const i = locale === 'uk' ? 0 : 1;
-    for (const topic of topics) {
-      const root = 'knowledge/' + topic.id;
+    for (const { topic, root, intro, terms, entries } of chapters) {
       const category = topic.title[locale];
       function add(
         path: string,
@@ -51,7 +46,7 @@ export function knowledgeRecords(): CustomRecord[] {
         [],
         [
           topic.summary[locale],
-          topicIntroductions[topic.id][i],
+          intro[i],
           topic.question[locale],
           topic.note[locale],
           ...(topic.id === 'radio'
@@ -60,20 +55,50 @@ export function knowledgeRecords(): CustomRecord[] {
         ],
         { alias: topic.title[locale === 'uk' ? 'en' : 'uk'] },
       );
-      for (const trail of lessonTrails(lessons[topic.id])) {
-        const node = trail.at(-1)!;
+      for (const { lesson: node, path, trail } of entries) {
+        const ancestors = [
+          category,
+          ...trail.slice(0, -1).map((n) => n.title[i]),
+        ];
         add(
-          root + '/' + trail.map((n) => n.id).join('/'),
+          path,
           node.title[i],
-          [category, ...trail.slice(0, -1).map((n) => n.title[i])],
+          ancestors,
           [
             ...node.paragraphs.map((p) => p[i]),
             node.detail?.caption?.[i] ?? '',
           ],
           { alias: node.title[1 - i] },
         );
+        if (node.block === 'catalog') {
+          for (const item of simulators)
+            add(
+              path,
+              item.name,
+              [...ancestors, node.title[i]],
+              [
+                item.description[locale],
+                item.platforms.join(' / '),
+                accessLabels[item.access][locale],
+                ...item.previews.map((p) => p.caption[locale]),
+              ],
+              { anchor: item.id },
+            );
+        } else if (node.block === 'practice') {
+          for (const item of simulatorExercises)
+            add(
+              path,
+              item.title[i],
+              [...ancestors, node.title[i]],
+              [item.text[i], item.check[i]],
+              {
+                anchor: item.id,
+                alias: item.title[1 - i],
+              },
+            );
+        }
       }
-      for (const term of glossaries[topic.id]) {
+      for (const { term } of terms) {
         add(
           root,
           [term.code, term.name[i]].filter(Boolean).join(' · '),
@@ -81,37 +106,6 @@ export function knowledgeRecords(): CustomRecord[] {
           [term.definition[i], term.name[1 - i]],
           { anchor: 'term-' + term.id, alias: term.name[1 - i] },
         );
-      }
-      if (topic.id === 'simulators') {
-        for (const section of simulatorSections) {
-          const path = root + '/' + section.id,
-            title = section.title[i],
-            trail = [category, title];
-          add(path, title, [category], [section.intro[i]], {
-            alias: section.title[1 - i],
-          });
-          if (section.id === 'catalog') {
-            for (const item of simulators)
-              add(
-                path,
-                item.name,
-                trail,
-                [
-                  item.description[locale],
-                  item.platforms.join(' / '),
-                  accessLabels[item.access][locale],
-                  ...item.previews.map((p) => p.caption[locale]),
-                ],
-                { anchor: item.id },
-              );
-          } else {
-            for (const item of simulatorExercises)
-              add(path, item.title[i], trail, [item.text[i], item.check[i]], {
-                anchor: item.id,
-                alias: item.title[1 - i],
-              });
-          }
-        }
       }
       if (topic.id === 'firmware') {
         add(root, inavNote.title[locale], [category], [inavNote.text[locale]], {

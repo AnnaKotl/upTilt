@@ -1,4 +1,10 @@
 <script setup lang="ts">
+import {
+  lapVelocity,
+  measurePath,
+  measureApproach,
+  nearestStation,
+} from '../../lib/gate-measurements';
 import { topics } from '../../data/topics';
 import TopicLink from '../knowledge/TopicLink.vue';
 import TermNote from '../ui/TermNote.vue';
@@ -14,6 +20,7 @@ import {
 } from '../../data/flight-path';
 import {
   laps,
+  lapSegments,
   bendWeight,
   type LapBend,
   lapPoint,
@@ -69,7 +76,8 @@ function commitBend(index: number) {
     }),
   );
 }
-const step = ref(75);
+const studyStep = Math.round(lapSegments * 0.625);
+const step = ref(studyStep);
 const progress = ref(-1);
 const elapsed = ref(0);
 const survey = ref(0);
@@ -138,10 +146,12 @@ onMounted(() => {
     if (live.value && phase === 'replays') {
       // Follow one airborne aircraft through its pass, then pick up the next.
       selected.value = index;
-      step.value = Math.round(120 * Math.min(1, age / laps[index].duration));
+      step.value = Math.round(
+        lapSegments * Math.min(1, age / laps[index].duration),
+      );
       needsStudyStation = true;
     } else if (studying.value && needsStudyStation) {
-      step.value = 75;
+      step.value = studyStep;
       needsStudyStation = false;
     }
     const el = live.value ? stage.value! : surface.value!;
@@ -210,8 +220,9 @@ const paths = computed(() =>
   ),
 );
 const primaryPath = computed(() =>
-  Array.from({ length: 121 }, (_, i) => {
-    const progress = gateApproach + ((gateParked - gateApproach) * i) / 120;
+  Array.from({ length: lapSegments + 1 }, (_, i) => {
+    const progress =
+      gateApproach + ((gateParked - gateApproach) * i) / lapSegments;
     const [x, y] = gatePoint(progress, width.value);
     return (
       ((0.5 + x / width.value) * size.value.x).toFixed(1) +
@@ -220,49 +231,30 @@ const primaryPath = computed(() =>
     );
   }).join(' '),
 );
-const velocity = computed(() => {
-  const i = selected.value,
-    t = active.value.fraction;
-  const lo = Math.max(0, t - 0.001),
-    hi = Math.min(1, t + 0.001);
-  const a = lapPoint(i, lo, width.value, bends.value[i]),
-    b = lapPoint(i, hi, width.value, bends.value[i]);
-  const dt = (hi - lo) * laps[i].duration;
-  const [x, y, z] = a.map((value, axis) => (b[axis] - value) / dt);
-  return { x, y, speed: Math.hypot(x, y, z) };
-});
-// All three components and the path length use the same centreline diameter.
-const displacement = computed(() => {
-  const from = primary.value
-    ? gatePoint(gateApproach, width.value)
-    : tracks.value[selected.value][0].point;
-  const to = primary.value
-    ? gatePoint(progress.value, width.value)
-    : active.value.point;
-  const unit = primary.value ? ringDiameter(width.value) : 1;
-  return to.map((v, i) => (v - from[i]) / unit);
-});
-const distance = computed(() => Math.hypot(...displacement.value));
-const directness = computed(() => {
-  if (!primary.value)
-    return active.value.length ? distance.value / active.value.length : 0;
-  const end = progress.value;
-  let previous = gatePoint(gateApproach, width.value);
-  let length = 0;
-  for (let i = 1; i <= 32; i++) {
-    const point = gatePoint(
-      gateApproach + ((end - gateApproach) * i) / 32,
-      width.value,
-    );
-    length += Math.hypot(...point.map((v, axis) => v - previous[axis]));
-    previous = point;
-  }
-  return length ? (distance.value * ringDiameter(width.value)) / length : 0;
-});
+const velocity = computed(() =>
+  lapVelocity(
+    selected.value,
+    active.value.fraction,
+    width.value,
+    bends.value[selected.value],
+  ),
+);
+const measurement = computed(() =>
+  primary.value
+    ? measureApproach(progress.value, width.value)
+    : measurePath(
+        tracks.value[selected.value][0].point,
+        active.value.point,
+        active.value.length,
+      ),
+);
+const displacement = computed(() => measurement.value.displacement);
+const distance = computed(() => measurement.value.distance);
+const directness = computed(() => measurement.value.directness);
 const arrow = computed(() => {
   const track = tracks.value[selected.value];
   // Follow the plotted stations over the next interval, including tight bends.
-  const end = Math.min(120, step.value + 5);
+  const end = Math.min(lapSegments, step.value + 5);
   const points = track.slice(Math.max(0, end - 5), end + 1);
   return {
     points: points.map(({ x, y }) => `${x},${y}`).join(' '),
@@ -310,32 +302,13 @@ function probe(event: PointerEvent) {
       );
     return;
   }
-  let best = 24;
-  let lap = selected.value,
-    station = step.value;
-  for (const [i, track] of tracks.value.entries()) {
-    for (let j = 1; j < track.length; j++) {
-      const a = track[j - 1],
-        b = track[j],
-        dx = b.x - a.x,
-        dy = b.y - a.y;
-      const u = Math.max(
-        0,
-        Math.min(
-          1,
-          ((x - a.x) * dx + (y - a.y) * dy) / (dx * dx + dy * dy || 1),
-        ),
-      );
-      const distance =
-        Math.hypot(a.x + u * dx - x, a.y + u * dy - y) -
-        (i === selected.value ? 2.5 : 0);
-      if (distance < best) {
-        best = distance;
-        lap = i;
-        station = u < 0.5 ? j - 1 : j;
-      }
-    }
-  }
+  const { lap, station } = nearestStation(
+    tracks.value,
+    x,
+    y,
+    selected.value,
+    step.value,
+  );
   selected.value = lap;
   step.value = station;
 }
@@ -343,8 +316,8 @@ function startDrag(event: PointerEvent) {
   if (!event.isPrimary || event.button !== 0 || !studying.value || drag.value)
     return;
   probe(event);
-  const side = step.value < 60 ? 0 : 1;
-  const weight = bendWeight(step.value / 120);
+  const side = step.value < lapSegments / 2 ? 0 : 1;
+  const weight = bendWeight(step.value / lapSegments);
   if (weight < 0.045) return;
   drag.value = {
     id: event.pointerId,
@@ -367,7 +340,7 @@ function endDrag(event: PointerEvent) {
   if (drag.value?.id === event.pointerId) finishDrag();
 }
 function nudge(amount: number) {
-  const side = step.value < 60 ? 0 : 1;
+  const side = step.value < lapSegments / 2 ? 0 : 1;
   updateBend(selected.value, side, bends.value[selected.value][side] + amount);
   commitBend(selected.value);
 }
@@ -678,7 +651,7 @@ function nudge(amount: number) {
             v-if="studying"
             type="range"
             min="0"
-            max="120"
+            :max="lapSegments"
             v-model.number="step"
             :aria-label="uk ? 'Час від початку прольоту' : 'Time since launch'"
             :aria-valuetext="fmt(time) + (uk ? ' с' : ' s')"

@@ -1,0 +1,64 @@
+---
+import type { Locale } from '../../lib/i18n';
+import type { Topic } from '../../data/topics';
+import type { Lesson } from '../../data/chapter';
+import RadioStudy from './RadioStudy.astro';
+import MediaGallery from './MediaGallery.astro';
+import SimulatorComparison from './SimulatorComparison.astro';
+import SimulatorExercises from './SimulatorExercises.astro';
+import LinkArrow from '../ui/LinkArrow.vue';
+import { firmwareMedia, inavNote } from '../../data/firmware-media';
+import { simulators } from '../../data/simulators';
+
+interface Props {
+  locale: Locale;
+  topic: Topic;
+  note?: Lesson;
+}
+const { locale, topic, note } = Astro.props;
+const uk = locale === 'uk';
+---
+
+{topic.id === 'radio' ? (
+  <RadioStudy {locale} {note} question={topic.question[locale]} />
+) : (
+  !note && (
+    <section class="reading-note chapter-concept">
+      <h2 class="section-title">{topic.question[locale]}</h2>
+      <p>{topic.note[locale]}</p>
+    </section>
+  )
+)}
+{!note && topic.id === 'firmware' && (
+  <>
+    <MediaGallery
+      locale={locale}
+      title={uk ? 'Інтерфейси' : 'Interfaces'}
+      items={firmwareMedia}
+    />
+    <section class="reading-note" id={inavNote.id}>
+      <h2 class="section-title">{inavNote.title[locale]}</h2>
+      <p>{inavNote.text[locale]}</p>
+      <a
+        class="inline-link"
+        href={inavNote.url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        INAV Configurator <LinkArrow external />
+      </a>
+    </section>
+  </>
+)}
+
+{note?.block === 'catalog' && (
+  <>
+    <SimulatorComparison {locale} />
+    <MediaGallery
+      locale={locale}
+      items={simulators}
+      title={uk ? 'Віртуальні середовища' : 'Virtual environments'}
+    />
+  </>
+)}
+{note?.block === 'practice' && <SimulatorExercises {locale} />}
