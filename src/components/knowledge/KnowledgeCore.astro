@@ -10,8 +10,8 @@ const { locale } = Astro.props;
 
 <div class="library-list">
   <ul>
-    {topics.map((topic) => (
-      <li data-topic-row>
+    {topics.map((topic, index) => (
+      <li data-topic-row style={`--step: ${index + 2}`}>
         <TopicLink topic={topic} locale={locale} />
       </li>
     ))}

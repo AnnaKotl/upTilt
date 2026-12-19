@@ -25,6 +25,7 @@ onMounted(() => (ready.value = true));
         />
         <path d="M125 110H315" stroke="var(--muted)" stroke-dasharray="4 5" />
         <g
+          data-instrument
           class="transition-transform duration-500"
           style="transform-origin: 125px 110px"
           :class="{ 'rotate-90': turned }"

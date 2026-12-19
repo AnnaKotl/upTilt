@@ -1,0 +1,63 @@
+<!-- Choose the pace before the first paint. Links and history stay native. -->
+<script is:inline>
+  (() => {
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    if (!motion.matches) return;
+    const root = document.documentElement;
+    const activation = window.navigation?.activation;
+    const traversal =
+      performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    const back =
+      traversal &&
+      (!activation?.from || activation.from.index > activation.entry.index);
+    const previous = document.referrer && new URL(document.referrer);
+    const up =
+      previous &&
+      previous.origin === location.origin &&
+      previous.pathname !== location.pathname &&
+      previous.pathname.startsWith(location.pathname);
+    const quick = back || (!traversal && up) || location.hash;
+    root.dataset.reading = quick ? 'resume' : 'enter';
+
+    // Restored documents keep their scroll position and completed animations.
+    window.addEventListener('pageshow', (event) => {
+      if (!event.persisted) return;
+      root.dataset.reading = document.activeViewTransition
+        ? 'restored'
+        : 'resume';
+    });
+
+    if (quick || !window.IntersectionObserver) return;
+    document.addEventListener('DOMContentLoaded', () => {
+      // Let server-rendered illustrations through even if hydration fails.
+      const pending = document.querySelectorAll(
+        'astro-island[ssr] [data-layered]',
+      );
+      if (pending.length)
+        window.setTimeout(() => {
+          for (const figure of pending) figure.removeAttribute('data-layered');
+        }, 2500);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            observer.unobserve(entry.target);
+            entry.target.setAttribute('data-reveal', 'shown');
+          }
+        },
+        { rootMargin: '0px 0px 48px' },
+      );
+      const blocks = document.querySelectorAll(
+        '.reading-page :is([data-topic-row], figure, .chapter > article > :is(section, a, footer), .gallery-grid > article, .exercise-list > li, .sim-compare > a)',
+      );
+      const below = Array.from(blocks).filter(
+        (block) => block.getBoundingClientRect().top >= innerHeight,
+      );
+      for (const block of below) {
+        block.setAttribute('data-reveal', 'waiting');
+        observer.observe(block);
+      }
+    });
+  })();
+</script>

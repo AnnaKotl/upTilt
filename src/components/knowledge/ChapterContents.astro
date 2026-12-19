@@ -32,12 +32,13 @@ const rows = [
     data-statuses={JSON.stringify(statuses)}
     aria-label={heading}
   >
-    <div class="mb-3 flex items-center justify-between font-mono text-sm text-muted">
-      {heading}
-      <button data-dismiss aria-label={uk ? 'Закрити' : 'Close'}>
-        <Icon name="close" />
-      </button>
-    </div>
+    <button
+      class="ml-auto text-muted"
+      data-dismiss
+      aria-label={uk ? 'Закрити' : 'Close'}
+    >
+      <Icon name="close" />
+    </button>
     <ul>
       {rows.map(({ lesson, path, parent }) => {
         const id = lesson.id;

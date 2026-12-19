@@ -1,3 +1,5 @@
+@import './knowledge-motion.css';
+
 /* Knowledge base. Imported by its own pages, not globally. One selector once. */
 
 /* ---------------------------------------------------------------- page shell */

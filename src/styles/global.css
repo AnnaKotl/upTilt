@@ -173,9 +173,6 @@ body {
   outline-color: transparent;
 }
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
   .edge-rail {
     view-transition-name: navigation-rail;
   }

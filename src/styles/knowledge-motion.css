@@ -1,0 +1,109 @@
+/* Only opacity and clipping change. The reading position and hit areas stay put. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reading='resume'] .reading-page {
+    animation: reading-resume 200ms var(--ui-ease);
+  }
+
+  [data-reading='enter'] .reading-page {
+    --appear: reading-in;
+    --trace: reading-trace;
+    --beat: 38ms;
+  }
+  .reading-page [data-reveal] {
+    --beat: 0ms;
+  }
+  [data-reading='enter']
+    .reading-page
+    [data-reveal='waiting']:not(:focus-within) {
+    --appear: none;
+    --trace: none;
+    opacity: 0;
+  }
+  .reading-page
+    :where(
+      .knowledge-heading,
+      .search-toggle,
+      [data-topic-row],
+      .crumbs,
+      .crumbs + h1,
+      .chapter-sidebar,
+      .chapter > article > :is(div, section, a, footer),
+      figure,
+      .gallery-grid > article,
+      .exercise-list > li,
+      .sim-compare > a,
+      .search-results > li
+    ) {
+    animation: 420ms var(--ui-ease) calc(var(--step, 0) * var(--beat, 0ms))
+      backwards var(--appear, none);
+  }
+  .reading-page :is(.search-toggle, .crumbs + h1) {
+    --step: 1;
+  }
+  .reading-page :is(.lesson-body, .chapter-sidebar) {
+    --step: 2;
+  }
+  .reading-page :is(figure, .chapter > article > section) {
+    --step: 3;
+  }
+  .reading-page
+    :is(
+      .chapter > article > a,
+      [data-glossary],
+      [data-references],
+      .gallery-grid > article,
+      .exercise-list > li,
+      .sim-compare > a
+    ) {
+    --step: 4;
+  }
+
+  /* Keep the animated layer around the signal as its individual frames change. */
+  .reading-page .terrain:has(> div) {
+    animation: 440ms var(--ui-ease) backwards var(--appear, none);
+  }
+  .reading-page [data-instrument] {
+    animation: 460ms var(--ui-ease) 300ms backwards var(--appear, none);
+  }
+  /* Terrain masks arrive on mount. Keep the foreground clock in sync on slow loads. */
+  .reading-page
+    astro-island[ssr]
+    [data-layered]
+    :is([data-instrument], figcaption) {
+    animation-play-state: paused;
+  }
+  .reading-page [data-trace] {
+    animation: 620ms ease-in-out 260ms backwards var(--trace, none);
+  }
+  .reading-page figcaption {
+    animation: 380ms var(--ui-ease) 360ms backwards var(--appear, none);
+  }
+  /* Finish without removing the animation, so blur never replays it. */
+  .reading-page :focus-within,
+  .reading-page
+    figure:focus-within
+    :is([data-instrument], [data-trace], figcaption) {
+    --beat: 0ms;
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+
+  @keyframes reading-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes reading-resume {
+    from {
+      opacity: 0.6;
+    }
+  }
+  @keyframes reading-trace {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}

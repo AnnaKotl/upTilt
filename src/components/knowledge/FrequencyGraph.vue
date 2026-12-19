@@ -88,16 +88,18 @@ const paths = [wave(2), wave(4)];
         stroke="var(--line)"
         stroke-dasharray="3 4"
       />
-      <path
-        v-for="(d, i) in paths"
-        :key="i"
-        :d="d"
-        stroke="currentColor"
-        stroke-width="2"
-        fill="none"
-        :opacity="frame === i ? 1 : 0"
-        style="transition: opacity 0.55s"
-      />
+      <g data-trace>
+        <path
+          v-for="(d, i) in paths"
+          :key="i"
+          :d="d"
+          stroke="currentColor"
+          stroke-width="2"
+          fill="none"
+          :opacity="frame === i ? 1 : 0"
+          style="transition: opacity 0.55s"
+        />
+      </g>
       <g fill="var(--muted)" class="font-mono" font-size="12">
         <text x="8" y="110">0</text>
         <text x="208" text-anchor="middle" y="110">

@@ -32,7 +32,12 @@ onMounted(() => {
 });
 </script>
 <template>
-  <figure :aria-label="environment.name[language]" ref="surface" class="my-6">
+  <figure
+    :aria-label="environment.name[language]"
+    ref="surface"
+    data-layered
+    class="my-6"
+  >
     <div class="landscape text-accent relative isolate">
       <div class="terrain absolute inset-0" aria-hidden="true">
         <div
@@ -46,9 +51,11 @@ onMounted(() => {
           }"
         ></div>
       </div>
-      <Transition name="signal">
-        <SignalPath :key="frame" :signal :running />
-      </Transition>
+      <div class="absolute inset-0" data-instrument>
+        <Transition name="signal">
+          <SignalPath :key="frame" :signal :running />
+        </Transition>
+      </div>
       <RadioNotes :locale :signal @inspect="inspecting = $event" />
     </div>
     <figcaption

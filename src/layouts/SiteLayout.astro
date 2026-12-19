@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import KnowledgeMotion from '../components/knowledge/KnowledgeMotion.astro';
 import { seasonPreview } from '../lib/preferences';
 import ActionLabel from '../components/ui/ActionLabel.vue';
 import Icon from '../components/ui/Icon.vue';
@@ -53,6 +54,14 @@ const tags = pageTags(
 >
   <head>
     <meta charset="UTF-8" />
+    <!-- Opt in before the browser checks the incoming document. -->
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <meta
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover"
@@ -102,6 +111,7 @@ const tags = pageTags(
         /* Preferences are optional. */
       }
     </script>
+    {knowledge && <KnowledgeMotion />}
     <slot name="head" />
   </head>
   <body class="min-h-screen bg-surface font-sans text-ink antialiased">
