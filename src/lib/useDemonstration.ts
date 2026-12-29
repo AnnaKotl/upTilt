@@ -1,6 +1,10 @@
 import { computed, onBeforeUnmount, onMounted, ref, watchEffect } from 'vue';
 
-export function useDemonstration(count: number, interval: number) {
+export function useDemonstration(
+  count: number,
+  interval: number,
+  mode: 'hover' | 'manual' = 'hover',
+) {
   const frame = ref(0);
   const surface = ref<HTMLElement>();
   const visible = ref(false);
@@ -38,8 +42,21 @@ export function useDemonstration(count: number, interval: number) {
       if (event.pointerType !== 'touch')
         hovering.value = event.type === 'pointerenter';
     };
-    element.addEventListener('pointerenter', hover);
-    element.addEventListener('pointerleave', hover);
+    const manual = () => {
+      inspecting.value = true;
+    };
+    const startDrag = (event: PointerEvent) => {
+      if ((event.target as Element).closest('input, [data-drag]')) manual();
+    };
+    if (mode === 'hover') {
+      element.addEventListener('pointerenter', hover);
+      element.addEventListener('pointerleave', hover);
+    } else {
+      element.addEventListener('pointerdown', startDrag);
+      element.addEventListener('click', manual);
+      element.addEventListener('input', manual);
+      element.addEventListener('focusin', manual);
+    }
     observer.observe(element);
     preference();
     visibility();
@@ -47,6 +64,10 @@ export function useDemonstration(count: number, interval: number) {
     document.addEventListener('visibilitychange', visibility);
     dispose = () => {
       observer.disconnect();
+      element.removeEventListener('pointerdown', startDrag);
+      element.removeEventListener('click', manual);
+      element.removeEventListener('input', manual);
+      element.removeEventListener('focusin', manual);
       element.removeEventListener('pointerenter', hover);
       element.removeEventListener('pointerleave', hover);
       motion.removeEventListener('change', preference);

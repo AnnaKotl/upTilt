@@ -60,33 +60,67 @@ export function initReadingProgress(
   window.addEventListener('storage', (event) => {
     if (event.key === null || event.key.startsWith(prefix)) refresh();
   });
+  const end = document.querySelector<HTMLElement>('[data-references]')!;
+  let manual = false;
+  let timer = 0;
+  let fromTop = !location.hash && scrollY === 0;
+  function cancel() {
+    window.clearTimeout(timer);
+    timer = 0;
+  }
+  function atEnd() {
+    return (
+      fromTop &&
+      !manual &&
+      !document.hidden &&
+      !drawer.open &&
+      current.dataset.state === '1' &&
+      end.getBoundingClientRect().bottom <=
+        innerHeight - (media.matches ? 56 : 0) + 1
+    );
+  }
+  function check() {
+    if (!atEnd()) return cancel();
+    if (timer) return;
+    // Short lessons can fit entirely on screen. Allow time to read before counting them.
+    timer = window.setTimeout(
+      () => {
+        timer = 0;
+        if (atEnd()) record(2);
+      },
+      scrollY === 0 ? 4500 : 1200,
+    );
+  }
   if (mark) {
     mark.disabled = false;
-    mark.onclick = () => record(current.dataset.state === '2' ? 1 : 2);
+    mark.onclick = () => {
+      manual = true;
+      cancel();
+      record(current.dataset.state === '2' ? 1 : 2);
+    };
   }
-  const end = document.querySelector<HTMLElement>('[data-references]')!;
-  let previous = scrollY;
-  // A glossary deep link can land at the bottom without reading the page.
-  let fromTop = !location.hash && !scrollY;
+  // Following a search or glossary link can skip the whole article.
   window.addEventListener('hashchange', () => {
-    if (location.hash === '#glossary' || location.hash.startsWith('#term-'))
-      fromTop = false;
+    fromTop = !location.hash && scrollY === 0;
+    check();
   });
   window.addEventListener(
     'scroll',
     () => {
       if (scrollY === 0) fromTop = true;
-      if (
-        !drawer.open &&
-        current.dataset.state !== '2' &&
-        fromTop &&
-        scrollY > previous &&
-        end.getBoundingClientRect().bottom <=
-          innerHeight - (media.matches ? 56 : 0)
-      )
-        record(2);
-      previous = scrollY;
+      check();
     },
     { passive: true },
   );
+  document.addEventListener('visibilitychange', check);
+  window.addEventListener('resize', check);
+  window.addEventListener('pagehide', cancel);
+  window.addEventListener('pageshow', check);
+  drawer.addEventListener('close', check);
+  new ResizeObserver(check).observe(end.parentElement!);
+  new MutationObserver(check).observe(drawer, {
+    attributes: true,
+    attributeFilter: ['open'],
+  });
+  check();
 }

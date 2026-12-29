@@ -49,7 +49,7 @@
         { rootMargin: '0px 0px 48px' },
       );
       const blocks = document.querySelectorAll(
-        '.reading-page :is([data-topic-row], figure, .chapter > article > :is(section, a, footer), .gallery-grid > article, .exercise-list > li, .sim-compare > a)',
+        '.reading-page :is([data-topic-row], figure, .chapter > article > :is(section, a, footer), .gallery-grid > article, .exercise-list > li)',
       );
       const below = Array.from(blocks).filter(
         (block) => block.getBoundingClientRect().top >= innerHeight,

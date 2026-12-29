@@ -135,6 +135,7 @@ const labels = [
         :class="i === layer ? 'text-accent' : 'text-muted'"
       >
         <path
+          class="leader"
           :d="
             'M' +
             x +

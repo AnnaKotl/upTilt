@@ -1,14 +1,29 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { useDemonstration } from '../../../lib/useDemonstration';
+import { ref, computed, watch } from 'vue';
 import type { Locale } from '../../../lib/i18n';
 import { controls, controlGroups } from '../../../data/transmitter-map';
 const { locale } = defineProps<{ locale: Locale }>();
 const i = locale === 'uk' ? 0 : 1;
-const chosen = ref('SH');
+const tour = ['SH', 'SF', 'S1', 'LS', 'SYS', 'MDL'];
+const chosen = ref(tour[0]);
+const { surface, frame, inspecting } = useDemonstration(
+  tour.length,
+  6000,
+  'manual',
+);
+watch(frame, (index) => {
+  if (!inspecting.value) chosen.value = tour[index];
+});
 const selected = computed(() => controls.find((c) => c.id === chosen.value)!);
 </script>
 <template>
-  <figure class="my-5" aria-label="RadioMaster TX16S MK3" data-transmitter>
+  <figure
+    ref="surface"
+    class="my-5"
+    aria-label="RadioMaster TX16S MK3"
+    data-transmitter
+  >
     <div class="grid items-center gap-x-6 xl:grid-cols-[1.1fr_1fr]">
       <svg
         data-instrument
@@ -132,7 +147,10 @@ const selected = computed(() => controls.find((c) => c.id === chosen.value)!);
         </fieldset>
       </div>
     </div>
-    <figcaption aria-live="polite" class="text-muted mt-4 min-h-24 leading-7">
+    <figcaption
+      :aria-live="inspecting ? 'polite' : 'off'"
+      class="text-muted mt-4 min-h-24 leading-7"
+    >
       <b class="text-accent mr-2 font-mono">{{ chosen }}</b>{{
         selected.note[i]
       }}

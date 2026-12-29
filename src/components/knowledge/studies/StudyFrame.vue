@@ -3,17 +3,17 @@ import { useDemonstration } from '../../../lib/useDemonstration';
 import { watch } from 'vue';
 const { sequence, title, interpolate } = defineProps<{
   title: string;
-  sequence?: number[];
+  sequence: number[];
   interpolate?: boolean;
 }>();
 const value = defineModel<number>({ required: true });
 const { surface, frame, inspecting, running } = useDemonstration(
-  sequence?.length ?? 1,
-  5000,
+  sequence.length,
+  4400,
+  'manual',
 );
-inspecting.value = !sequence;
 watch(frame, (n, _, cleanup) => {
-  if (!sequence) return;
+  if (!running.value) return;
   const next = sequence[n];
   if (!interpolate) {
     value.value = next;
@@ -23,7 +23,7 @@ watch(frame, (n, _, cleanup) => {
   const from = value.value;
   let handle = 0;
   function tick(now: number) {
-    if (!running.value || surface.value?.matches(':hover')) return;
+    if (!running.value) return;
     const t = Math.min(1, Math.max(0, (now - start) / 850));
     value.value = Math.round(from + (next - from) * t * t * (3 - 2 * t));
     if (t < 1) handle = requestAnimationFrame(tick);
@@ -34,14 +34,7 @@ watch(frame, (n, _, cleanup) => {
 </script>
 
 <template>
-  <figure
-    ref="surface"
-    data-study
-    :aria-label="title"
-    class="my-7"
-    @pointerdown="inspecting = true"
-    @focusin="inspecting = true"
-  >
+  <figure ref="surface" data-study :aria-label="title" class="my-7">
     <div class="drawing relative" data-instrument><slot /></div>
     <div
       class="settings flex flex-wrap items-center justify-center gap-x-5 gap-y-1 py-2 font-mono text-sm"
@@ -52,11 +45,32 @@ watch(frame, (n, _, cleanup) => {
       class="text-muted mt-2 text-sm leading-6 sm:text-base"
       :aria-live="inspecting ? 'polite' : 'off'"
     >
-      <slot name="caption" />
+      <span :key="interpolate ? 0 : value" class="study-caption block"
+        ><slot name="caption"
+      /></span>
     </figcaption>
   </figure>
 </template>
 <style>
+@media (prefers-reduced-motion: no-preference) {
+  .study-caption {
+    animation: study-caption-in 350ms var(--ui-ease);
+  }
+  @keyframes study-caption-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+[data-study] .leader {
+  stroke: var(--muted);
+  stroke-width: 1.35;
+  stroke-dasharray: 4 6;
+  opacity: 0.75;
+}
 [data-study] .drawing {
   max-width: 46rem;
   margin-inline: auto;
@@ -78,8 +92,8 @@ watch(frame, (n, _, cleanup) => {
 }
 [data-study] :is(.stroke-change, .moving) {
   transition:
-    color var(--ui-motion),
-    opacity var(--ui-motion),
+    color 470ms var(--ui-ease),
+    opacity 470ms var(--ui-ease),
     transform 480ms var(--ui-ease);
 }
 [data-study] .settings :is(label, button) {

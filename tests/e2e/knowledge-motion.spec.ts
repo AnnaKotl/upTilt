@@ -61,3 +61,52 @@ test('the graph draws on first view and reduced motion exposes the whole curve',
   await expect(curve).toHaveCSS('clip-path', 'none');
   await expect(page.locator('[data-glossary]')).toHaveCSS('opacity', '1');
 });
+
+test('the anatomy tour runs under the pointer and holds a manual choice', async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('uk/knowledge/anatomy/');
+  const study = page.locator('[data-study]');
+  const current = study.locator('button[aria-pressed="true"]');
+  await study.hover();
+  await expect(current).toHaveText('Плата');
+  await page.clock.fastForward(5000);
+  await expect(current).toHaveText('Мотори й пропелери');
+  await study.getByRole('button', { name: 'Камера' }).click();
+  await page.mouse.move(10, 10);
+  await page.clock.fastForward(5000);
+  await expect(current).toHaveText('Камера');
+});
+
+test('intro progress distinguishes a glossary jump, viewing the end and manual undo', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('uk/knowledge/anatomy/#glossary');
+  const intro = page.locator('[data-id="intro"]');
+  const mark = page.locator('[data-mark]');
+  await expect(mark).toBeInViewport();
+  await expect(intro).toHaveAttribute('data-state', '1');
+  await expect(page.locator('[data-id="frame"]')).toHaveAttribute(
+    'data-state',
+    '0',
+  );
+  await page.evaluate(async () => {
+    const atTop = new Promise<void>((resolve) =>
+      window.addEventListener('scroll', () => resolve(), { once: true }),
+    );
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    await atTop;
+  });
+  await expect(page.locator('h1')).toBeInViewport();
+  await mark.scrollIntoViewIfNeeded();
+  await expect(mark).toHaveAttribute('aria-pressed', 'true');
+  await expect(intro).toHaveAttribute('data-state', '2');
+  await expect(page.locator('[data-total]')).toHaveText('1');
+  await mark.click();
+  await expect(intro).toHaveAttribute('data-state', '1');
+  await page.goto('en/knowledge/anatomy/');
+  await expect(intro).toHaveAttribute('data-state', '1');
+});

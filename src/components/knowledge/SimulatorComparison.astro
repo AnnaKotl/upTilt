@@ -1,136 +1,138 @@
 ---
-import { simulators, accessLabels } from '../../data/simulators';
+import { simulators, goals, accessLabels } from '../../data/simulators';
 import type { Locale } from '../../lib/i18n';
-import Icon from '../ui/Icon.vue';
+import InfoNote from '../ui/InfoNote.astro';
 const { locale } = Astro.props as { locale: Locale };
 const uk = locale === 'uk';
 const platforms = [...new Set(simulators.flatMap((item) => item.platforms))];
 ---
 
-<section class="reading-note" data-comparison>
-  <h2 class="section-title">
-    {uk ? 'Порівняння версій для ПК' : 'Desktop editions'}
-  </h2>
-  <details class="comparison-filter" hidden>
-    <summary
-      title={uk ? 'Фільтри' : 'Filters'}
-      aria-label={uk ? 'Фільтри' : 'Filters'}
+<section class="reading-note" data-comparison id="finder">
+  <div class="flex items-center justify-between gap-2">
+    <h2 class="section-title mb-0!">
+      {uk ? 'Підбір для ПК' : 'Desktop editions'}
+    </h2>
+    <InfoNote
+      id="rating-note"
+      label={
+        uk ? 'Як читати оцінки й вимоги' : 'About ratings and requirements'
+      }
     >
-      <Icon name="filter" />
-    </summary>
-    <label>
-      <span id="filter-platform">{uk ? 'Платформа' : 'Platform'}</span>
-      <select data-platform aria-labelledby="filter-platform">
-        <option value="">{uk ? 'Усі' : 'All'}</option>
-        {platforms.map((p) => (
-          <option>{p}</option>
-        ))}
-      </select>
-    </label>
-    <label>
-      <span id="filter-access">{uk ? 'Доступ' : 'Access'}</span>
-      <select data-access aria-labelledby="filter-access">
-        <option value="">{uk ? 'Усі' : 'All'}</option>
-        {Object.entries(accessLabels).map(([value, label]) => (
-          <option value={value}>{label[locale]}</option>
-        ))}
-      </select>
-    </label>
-  </details>
-  <div class="sim-compare">
-    {simulators.map((item) => (
-      <a
-        href={'#' + item.id}
-        data-platforms={item.platforms.join(' ')}
-        data-access={item.access}
-      >
-        <strong>{item.name} ↘</strong>
-        <span>{item.platforms.join(' / ')}</span>
-        <small>{accessLabels[item.access][locale]}</small>
-      </a>
-    ))}
+      {uk
+        ? 'Дані на 29.12.2026. Steam показує частку позитивних відгуків за попередні 30 днів, itch.io — загальну оцінку. У дужках — кількість відгуків за відповідний період. Оцінки стосуються гри загалом. Функції й фізику описано за даними розробників. Перед купівлею звір вимоги до системи й пульта.'
+        : 'Data checked on 29 Dec 2026. Steam shows the share of positive reviews over the previous 30 days. The itch.io rating is all-time. Brackets show the number of reviews in each period. Ratings refer to the whole game. Features and physics follow developer descriptions. Check system and controller requirements before purchase.'}
+    </InfoNote>
   </div>
-  <p role="status" hidden data-none>
+  <form hidden aria-label={uk ? 'Фільтри' : 'Filters'}>
+    <div class="grid gap-x-5 gap-y-2 sm:grid-cols-3">
+      <label>
+        {uk ? 'Операційна система' : 'Operating system'}
+        <select name="platform">
+          <option value="">{uk ? 'Усі ОС' : 'All systems'}</option>
+          {platforms.map((p) => (
+            <option>{p}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        {uk ? 'Мета' : 'Goal'}
+        <select name="goal">
+          <option value="">{uk ? 'Усі варіанти' : 'All goals'}</option>
+          {Object.entries(goals).map(([value, name]) => (
+            <option value={value}>{name[uk ? 0 : 1]}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        {uk ? 'Доступ' : 'Access'}
+        <select name="access">
+          <option value="">{uk ? 'Усі варіанти' : 'All options'}</option>
+          {Object.entries(accessLabels).map(([value, label]) => (
+            <option value={value}>{label[locale]}</option>
+          ))}
+        </select>
+      </label>
+    </div>
+    <div class="flex items-center justify-between gap-3 text-muted font-mono text-xs mt-2">
+      <span role="status" aria-live="polite">
+        {uk ? 'Знайдено' : 'Matches'} <span data-count></span> /{' '}
+        {simulators.length}
+      </span>
+      <button
+        type="reset"
+        class="min-h-11 cursor-pointer hover:text-accent disabled:opacity-40 disabled:cursor-default transition-colors"
+      >
+        {uk ? 'Скинути фільтри' : 'Clear filters'}
+      </button>
+    </div>
+  </form>
+  <p hidden data-none>
     {uk
-      ? 'Для цих умов немає симуляторів.'
-      : 'No simulators match these filters.'}
-  </p>
-  <p class="reference-line">
-    {uk
-      ? 'Платформи та умови доступу звірено 29.12.2026. Офіційна сторінка є в кожній картці.'
-      : 'Platforms and access checked on 29 December 2026. Each entry links to its official listing.'}
+      ? 'Збігів немає. Зміни одну з умов.'
+      : 'No matches. Try changing one filter.'}
   </p>
 </section>
 <script>
   const comparison = document.querySelector<HTMLElement>('[data-comparison]');
   if (comparison) {
-    const filters = comparison.querySelector('details')!;
-    const platform =
-      filters.querySelector<HTMLSelectElement>('[data-platform]')!;
-    const access = filters.querySelector<HTMLSelectElement>('[data-access]')!;
-    const entries =
-      comparison.querySelectorAll<HTMLAnchorElement>('.sim-compare a');
-    const none = comparison.querySelector<HTMLElement>('[data-none]')!;
+    const filters = comparison.querySelector('form')!;
+    const clear = filters.querySelector('button')!;
     const gallery = document.querySelector<HTMLElement>('.knowledge-gallery')!;
+    const cards = gallery.querySelectorAll<HTMLElement>('[data-platforms]');
+    const count = filters.querySelector('[data-count]')!;
+    const none = comparison.querySelector<HTMLElement>('[data-none]')!;
     function update() {
+      const data = new FormData(filters);
+      const platform = String(data.get('platform'));
+      const goal = String(data.get('goal'));
+      const access = String(data.get('access'));
       let visible = 0;
-      for (const entry of entries) {
+      for (const card of cards) {
         const match =
-          (!platform.value ||
-            entry.dataset.platforms!.split(' ').includes(platform.value)) &&
-          (!access.value || entry.dataset.access === access.value);
-        entry.hidden = !match;
-        const card = document.getElementById(entry.hash.slice(1))!;
+          (!platform ||
+            card.dataset.platforms!.split(' ').includes(platform)) &&
+          (!goal || card.dataset.goals!.split(' ').includes(goal)) &&
+          (!access || card.dataset.access === access);
         card.hidden = !match;
         if (match) visible++;
-        else {
-          // A hidden card must not keep playing audio in the background.
-          const player = card.querySelector('iframe');
-          if (player) player.dispatchEvent(new Event('dismiss-preview'));
-        }
+        else
+          card
+            .querySelector('iframe')
+            ?.dispatchEvent(new Event('dismiss-preview'));
       }
+      clear.disabled = !(platform || goal || access);
       none.hidden = visible > 0;
+      count.textContent = String(visible);
       gallery.hidden = !visible;
     }
     filters.hidden = false;
     filters.addEventListener('change', update);
+    // The browser restores the selects after dispatching reset.
+    filters.addEventListener('reset', () => requestAnimationFrame(update));
     window.addEventListener('pageshow', update);
+    update();
   }
 </script>
 <style>
-  .comparison-filter {
-    margin-block: 0.75rem;
-    color: var(--muted);
-  }
-  .comparison-filter summary {
+  label {
     display: grid;
-    place-items: center;
-    list-style: none;
-    border: 1px solid var(--line);
-    width: 44px;
-    height: 44px;
-    border-radius: 0.5rem;
+    min-width: 0;
+    gap: 0.25rem;
+    color: var(--muted);
+    font: 0.8rem/1.5 var(--font-mono);
+  }
+  select {
+    width: 100%;
+    min-width: 0;
     cursor: pointer;
-  }
-  .comparison-filter summary::-webkit-details-marker {
-    display: none;
-  }
-  .comparison-filter summary svg {
-    width: 1.15rem;
-  }
-  .comparison-filter[open] summary {
-    color: var(--accent);
-  }
-  .comparison-filter label {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font: 0.82rem var(--font-mono);
-    margin: 0.65rem 1rem 0.25rem 0;
-  }
-  .comparison-filter select {
-    background: var(--panel);
+    background: var(--surface);
     color: var(--ink);
-    padding: 0.5rem;
+    min-height: var(--tap);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+  }
+  select:hover,
+  select:focus-visible {
+    border-color: var(--accent);
   }
 </style>

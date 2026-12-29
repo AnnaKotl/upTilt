@@ -5,14 +5,15 @@ const betaflightDocs = 'https://betaflight.com/docs/wiki/app';
 const edgetxAssets =
   'https://raw.githubusercontent.com/EdgeTX/edgetx-user-manual/2.12/.gitbook/assets/';
 
-export const firmwareMedia: MediaEntry[] = [
+export const firmwareMedia: (MediaEntry & { lesson: string })[] = [
   {
+    lesson: 'betaflight',
     id: 'betaflight-app',
     name: 'Betaflight App',
     featured: true,
     description: {
-      uk: 'Вітальна вкладка та Firmware Flasher у версії 2026.6.2. Для старішої встановленої прошивки звір сумісність у документації перед завантаженням застосунку.',
-      en: 'Welcome and Firmware Flasher in version 2026.6.2. Check the documentation for compatibility if your flight controller runs an older firmware release.',
+      uk: 'Вітальна вкладка та Firmware Flasher у версії 2026.6.2. Починаючи з 2026.6.1, Setup показує орієнтацію й стан плати, а калібрування перенесено до Sensors. Для старішої встановленої прошивки звір сумісність у документації перед завантаженням застосунку.',
+      en: 'Welcome and Firmware Flasher in version 2026.6.2. Since 2026.6.1, Setup shows orientation and board status, while calibration lives under Sensors. Check the documentation for compatibility if your flight controller runs an older firmware release.',
     },
     links: [
       {
@@ -22,10 +23,6 @@ export const firmwareMedia: MediaEntry[] = [
       {
         label: { uk: 'Застосунок для ПК', en: 'Desktop downloads' },
         url: 'https://downloads.betaflight.com/',
-      },
-      {
-        label: { uk: 'Документація', en: 'Documentation' },
-        url: betaflightDocs,
       },
     ],
     previews: [
@@ -47,6 +44,7 @@ export const firmwareMedia: MediaEntry[] = [
     ],
   },
   {
+    lesson: 'edgetx',
     id: 'edgetx-interface',
     name: 'EdgeTX',
     featured: true,
@@ -57,10 +55,6 @@ export const firmwareMedia: MediaEntry[] = [
     links: [
       { label: 'EdgeTX Buddy', url: 'https://buddy.edgetx.org/' },
       { label: 'EdgeTX Companion', url: 'https://edgetx.org/getedgetx/' },
-      {
-        label: { uk: 'Документація', en: 'Documentation' },
-        url: 'https://manual.edgetx.org/color-radios/model-settings',
-      },
     ],
     previews: [
       {

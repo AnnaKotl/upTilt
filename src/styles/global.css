@@ -164,7 +164,7 @@ body {
 :where(a, button:enabled, summary):is(:hover, :focus-visible) {
   color: var(--accent-hover);
 }
-:where(.search-results a h2, .sim-compare a strong, .gallery-frame button svg) {
+:where(.search-results a h2, .gallery-frame button svg) {
   transition:
     color var(--ui-motion),
     opacity var(--ui-motion);

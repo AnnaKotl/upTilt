@@ -28,8 +28,27 @@ const related = note?.detail?.related
   ? chapter.byId.get(note.detail.related)
   : undefined;
 const references = entry?.sources ?? chapter.sources;
+const moved =
+  !entry &&
+  (
+    {
+      simulators: { finder: 'catalog' },
+      equipment: { radios: 'radios' },
+      firmware: {
+        'betaflight-app': 'betaflight',
+        'edgetx-interface': 'edgetx',
+        inav: 'versions-and-backups',
+      },
+    } as Record<string, Record<string, string>>
+  )[topic.id];
 ---
 
+{moved && <script is:inline define:vars={{ moved }}>
+  const fragment = location.hash.slice(1);
+  if (Object.hasOwn(moved, fragment)) {
+    location.replace(moved[fragment] + '/' + location.search + location.hash);
+  }
+</script>}
 <div class="reading-page chapter">
   <article class="min-w-0">
     <KnowledgeCrumbs {locale} {trail} />
@@ -40,67 +59,70 @@ const references = entry?.sources ?? chapter.sources;
       ))}
     </div>
     <slot />
-    {!note && chapter.bridge && (
-      <div class="my-5 text-sm text-muted">
-        {text.related} ·{' '}
+    <div class="flex flex-wrap items-center gap-x-7 gap-y-1">
+      {next && (
         <a
-          class="text-accent underline decoration-dotted underline-offset-4"
-          href={pageUrl(locale, 'knowledge/' + chapter.bridge.topic)}
+          class="inline-flex min-h-11 items-center gap-2 font-mono text-sm text-accent"
+          aria-label={text.next + ' · ' + next.lesson.title[i]}
+          href={pageUrl(locale, next.path)}
         >
-          {chapter.bridge.label[i]}
+          {next.lesson.title[i]}
+          <LinkArrow />
         </a>
-      </div>
-    )}
-    {related && (
-      <div class="mb-5 text-sm text-muted">
-        {text.related} ·{' '}
-        <a class="text-accent" href={pageUrl(locale, related.path)}>
-          {related.lesson.title[i]}
-        </a>
-      </div>
-    )}
-    {next && (
-      <a
-        class="inline-flex min-h-11 items-center gap-2 font-mono text-sm text-accent"
-        aria-label={text.next + ' · ' + next.lesson.title[i]}
-        href={pageUrl(locale, next.path)}
-      >
-        {next.lesson.title[i]}
-        <LinkArrow />
-      </a>
-    )}
+      )}
+      {!note && chapter.bridge && (
+        <div class="text-sm text-muted">
+          <span class="sr-only">{text.related} </span>
+          <a
+            class="inline-flex items-center min-h-11 hover:text-accent underline decoration-dotted underline-offset-4"
+            href={pageUrl(
+              locale,
+              ['knowledge', chapter.bridge.topic, chapter.bridge.lesson]
+                .filter(Boolean)
+                .join('/'),
+            )}
+          >
+            {chapter.bridge.label[i]}
+          </a>
+        </div>
+      )}
+      {related && (
+        <div class="text-sm text-muted">
+          <span class="sr-only">{text.related} </span>
+          <a class="text-accent" href={pageUrl(locale, related.path)}>
+            {related.lesson.title[i]}
+          </a>
+        </div>
+      )}
+    </div>
     {!note && <ChapterGlossary {locale} rows={terms} />}
     <footer
       class="mt-12 flex flex-wrap items-center justify-end gap-x-5 gap-y-2 font-mono text-xs text-muted"
+      aria-label={
+        locale === 'uk' ? 'Джерела й прогрес' : 'Sources and progress'
+      }
       data-references
     >
-      <span class="w-full text-right text-ink">
-        {locale === 'uk'
-          ? 'Джерела й додаткові матеріали'
-          : 'Sources and further reading'}
-      </span>
-      {note && (
-        <button
-          data-mark
-          disabled
-          aria-label={text.markViewed}
-          data-done={text.markViewed}
-          data-undo={text.markOpened}
+      <button
+        data-mark
+        disabled
+        aria-label={text.markViewed}
+        data-done={text.markViewed}
+        data-undo={text.markOpened}
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
         >
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="9" />
-            <path d="m7 12 3 3 7-7" />
-          </svg>
-        </button>
-      )}
+          <circle cx="12" cy="12" r="9" />
+          <path d="m7 12 3 3 7-7" />
+        </svg>
+      </button>
       {references.map((source) => (
         <a
           class="inline-flex min-h-11 items-center gap-1"

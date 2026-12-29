@@ -135,7 +135,7 @@ const notes = uk
               'px)',
           }"
         >
-          <path d="M0 -65V-6m-5 -9 5 9 5 -9" stroke-width="2.5" />
+          <path d="M0 -65V-6" class="leader" />
           <circle r="4" fill="var(--surface)" />
         </g>
       </g>

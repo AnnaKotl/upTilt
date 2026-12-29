@@ -1,50 +1,33 @@
 ---
 import type { Locale } from '../../lib/i18n';
-import {
-  menuGuide,
-  radios,
-  edgeManual,
-  transmitterGuide,
-} from '../../data/transmitter';
+import { menuGuide, radios, edgeManual } from '../../data/transmitter';
 import TransmitterMap from './studies/TransmitterMap.vue';
+import InfoNote from '../ui/InfoNote.astro';
 import LinkArrow from '../ui/LinkArrow.vue';
-const { locale, map = false } = Astro.props as {
+const { locale, section } = Astro.props as {
   locale: Locale;
-  map?: boolean;
+  section: string;
 };
 const uk = locale === 'uk';
 ---
 
-{map ? (
+{section === 'controls' ? (
   <section class="reading-note" id="tx16s">
-    <h2 class="section-title">RadioMaster TX16S MK3</h2>
-    <p>
-      {uk
-        ? 'Обери позначку на пульті або в переліку. На схемі штатного MK3 задні тумблери та бічні повзунки винесено до країв. Призначення для гри й голосових підказок наведені як приклади. Реальну дію визначає твій профіль.'
-        : 'Select a control on the radio or in the list. This diagram brings the rear switches and side sliders of a stock MK3 out to the edges. Game bindings and voice prompts are examples. Check the active model for actual assignments.'}
-    </p>
+    <div class="flex items-center justify-between gap-2">
+      <h2 class="section-title mb-0!">RadioMaster TX16S MK3</h2>
+      <InfoNote
+        id="map-note"
+        label={uk ? 'Як читати схему пульта' : 'About the radio diagram'}
+      >
+        {uk
+          ? 'Задні тумблери й бічні повзунки показано по краях схеми. Призначення для гри й голосових підказок наведено як приклади. Дію кожної кнопки визначає активний профіль.'
+          : 'Rear switches and side sliders are shown along the edges. Game bindings and voice prompts are examples. Check your active profile for actual assignments.'}
+      </InfoNote>
+    </div>
     <TransmitterMap {locale} client:load />
-    <a
-      href={transmitterGuide}
-      class="inline-flex items-center gap-2 text-sm text-accent"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      RadioMaster · Quick Start Guide 1.8 (PDF) <LinkArrow external />
-    </a>
-    <h2 class="section-title mt-10!">
-      {uk ? 'Де шукати в EdgeTX' : 'Finding your way in EdgeTX'}
-    </h2>
-    <p>
-      {uk
-        ? 'Починай із головного екрана. SYS стосується пульта, MDL — вибраної моделі. Усередині меню короткі натискання можуть мати іншу дію. Назви вкладок залежать від версії EdgeTX.'
-        : 'Start at the home screen. SYS covers the radio and MDL covers the current model. Shortcuts can change inside a menu. Tab names vary by EdgeTX version.'}
-    </p>
-    <p>
-      {uk
-        ? 'Щоб перевірити саму кнопку, відкрий SYS → Hardware → Debug → Keys. Для стіків і ручок там є Analogs. Якщо рух тут видно, переходь до каналів у профілі.'
-        : 'For a physical key check, open SYS → Hardware → Debug → Keys. Use Analogs for sticks and dials. If the input registers here, move on to the model’s channels.'}
-    </p>
+  </section>
+) : section === 'menu' ? (
+  <section class="reading-note">
     <dl>
       {menuGuide.map((row) => (
         <div class="border-b border-line py-4">
@@ -65,14 +48,6 @@ const uk = locale === 'uk';
   </section>
 ) : (
   <section class="reading-note" id="radios">
-    <h2 class="section-title">
-      {uk ? 'Який саме RadioMaster?' : 'Which RadioMaster?'}
-    </h2>
-    <p>
-      {uk
-        ? 'Для симулятора через USB перевір підтримку джойстика. Для польоту звір протокол і діапазон радіомодуля з приймачем. ELRS означає ExpressLRS. Мультипротокольний 4-in-1 сам по собі не підтримує ELRS. Однаковий корпус може приховувати різні модулі.'
-        : 'For a USB simulator, check joystick support. For flight, match the radio module’s protocol and band to the receiver. ELRS means ExpressLRS. A 4-in-1 multiprotocol module on its own does not support ELRS. Identical cases can house different modules.'}
-    </p>
     <dl>
       {radios.map((item) => (
         <div class="grid gap-1 border-b border-line py-3 sm:grid-cols-[12rem_1fr]">

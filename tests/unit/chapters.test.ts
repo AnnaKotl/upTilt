@@ -45,3 +45,18 @@ describe('chapter links', () => {
     });
   });
 });
+
+it('indexes moved material under its lesson in both languages', () => {
+  for (const locale of locales) {
+    for (const path of [
+      'equipment/radios/',
+      'equipment/controls/menu/',
+      'simulators/catalog/#ufds',
+      'firmware/betaflight/#betaflight-app',
+      'firmware/edgetx/#edgetx-interface',
+      'firmware/versions-and-backups/#inav',
+    ]) {
+      expect(indexed.has(pageUrl(locale, 'knowledge') + path)).toBe(true);
+    }
+  }
+});

@@ -61,6 +61,7 @@ const volt = uk ? 'В' : 'V';
       </g>
       <g class="text-accent" data-trace>
         <path
+          class="leader"
           :d="
             'M' +
             (300 - count * 81 + 10) +

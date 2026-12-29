@@ -52,7 +52,7 @@ export function term(
 }
 
 export interface ChapterContent {
-  bridge?: { topic: Topic['id']; label: Bilingual };
+  bridge?: { topic: Topic['id']; lesson?: string; label: Bilingual };
   reading?: readonly Source[];
   intro: Bilingual;
   lessons: readonly Lesson[];

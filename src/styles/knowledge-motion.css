@@ -31,7 +31,6 @@
       figure,
       .gallery-grid > article,
       .exercise-list > li,
-      .sim-compare > a,
       .search-results > li
     ) {
     animation: 420ms var(--ui-ease) calc(var(--step, 0) * var(--beat, 0ms))
@@ -52,8 +51,7 @@
       [data-glossary],
       [data-references],
       .gallery-grid > article,
-      .exercise-list > li,
-      .sim-compare > a
+      .exercise-list > li
     ) {
     --step: 4;
   }

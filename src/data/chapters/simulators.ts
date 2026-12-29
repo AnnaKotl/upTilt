@@ -20,6 +20,17 @@ export const simulators: ChapterContent = {
     },
   ],
   lessons: [
+    {
+      id: 'catalog',
+      block: 'catalog',
+      title: ['Каталог симуляторів', 'Simulator catalog'],
+      paragraphs: [
+        [
+          'Обери свою операційну систему й те, що хочеш тренувати. Порівняй умови доступу та подивись, як виглядає політ у грі.',
+          'Choose your operating system and what you want to practise. Compare access options and preview the flying experience.',
+        ],
+      ],
+    },
     lesson(
       'first-laps',
       ['Перші кола', 'First laps'],
@@ -44,17 +55,6 @@ export const simulators: ChapterContent = {
         'Make one short tilt in both modes and compare what happens to the virtual horizon when the stick returns to centre.',
       ],
     ),
-    {
-      id: 'catalog',
-      block: 'catalog',
-      title: ['Каталог симуляторів', 'Simulator catalog'],
-      paragraphs: [
-        [
-          'Порівняй віртуальні середовища та переглянь кадри з кожної гри.',
-          'Compare virtual environments and explore previews from each game.',
-        ],
-      ],
-    },
     {
       id: 'practice',
       block: 'practice',

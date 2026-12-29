@@ -1,12 +1,11 @@
 import { controls } from '../data/transmitter-map';
 import { menuGuide, radios } from '../data/transmitter';
-import { choices, military, goals } from '../data/simulator-guide';
 import { chapters } from './chapters';
 import { environments } from '../data/radio-study';
 import { searchWords } from './search-term';
 import type { CustomRecord } from 'pagefind';
 import { firmwareMedia, inavNote } from '../data/firmware-media';
-import { simulators, accessLabels } from '../data/simulators';
+import { simulators, accessLabels, goals } from '../data/simulators';
 import { simulatorExercises } from '../data/simulator-exercises';
 import { locales, pageUrl } from './i18n';
 
@@ -58,39 +57,19 @@ export function knowledgeRecords(): CustomRecord[] {
         ],
         { alias: topic.title[locale === 'uk' ? 'en' : 'uk'] },
       );
-      if (topic.id === 'equipment')
-        add(
-          root,
-          i === 0 ? 'Який саме RadioMaster?' : 'Which RadioMaster?',
-          [category],
-          radios.map((r) => r.name + ' ' + r[locale]),
-          { anchor: 'radios' },
-        );
-      if (topic.id === 'simulators')
-        add(
-          root,
-          i === 0
-            ? 'Який симулятор спробувати?'
-            : 'Which simulator should I try?',
-          [category],
-          [
-            ...Object.values(goals).map((g) => g[i]),
-            ...[...choices, military].map((c) => c.name + ' ' + c.note[i]),
-          ],
-          { anchor: 'finder' },
-        );
       for (const { lesson: node, path, trail } of entries) {
-        if (topic.id === 'equipment' && node.id === 'controls')
-          add(
-            path,
-            'RadioMaster TX16S MK3 · EdgeTX',
-            [category, node.title[i]],
-            [
+        const extra: string[] = [];
+        if (topic.id === 'equipment') {
+          if (node.id === 'radios')
+            extra.push(...radios.map((r) => r.name + ' ' + r[locale]));
+          if (node.id === 'controls')
+            extra.push(
+              'RadioMaster TX16S MK3',
               ...controls.map((c) => c.id + ' ' + c.note[i]),
-              ...menuGuide.map((m) => m.title + ' ' + m.note[i]),
-            ],
-            { anchor: 'tx16s' },
-          );
+            );
+          if (node.id === 'menu')
+            extra.push(...menuGuide.map((m) => m.title + ' ' + m.note[i]));
+        }
         const ancestors = [
           category,
           ...trail.slice(0, -1).map((n) => n.title[i]),
@@ -100,11 +79,38 @@ export function knowledgeRecords(): CustomRecord[] {
           node.title[i],
           ancestors,
           [
+            ...extra,
             ...node.paragraphs.map((p) => p[i]),
             node.detail?.caption?.[i] ?? '',
           ],
           { alias: node.title[1 - i] },
         );
+        if (topic.id === 'firmware') {
+          const context = [...ancestors, node.title[i]];
+          if (node.id === 'versions-and-backups')
+            add(
+              path,
+              inavNote.title[locale],
+              context,
+              [inavNote.text[locale]],
+              {
+                anchor: inavNote.id,
+              },
+            );
+          for (const item of firmwareMedia.filter(
+            (media) => media.lesson === node.id,
+          ))
+            add(
+              path,
+              item.name,
+              context,
+              [
+                item.description[locale],
+                ...item.previews.map((p) => p.caption[locale]),
+              ],
+              { anchor: item.id },
+            );
+        }
         if (node.block === 'catalog') {
           for (const item of simulators)
             add(
@@ -113,6 +119,7 @@ export function knowledgeRecords(): CustomRecord[] {
               [...ancestors, node.title[i]],
               [
                 item.description[locale],
+                ...item.goals.map((goal) => goals[goal][i]),
                 item.platforms.join(' / '),
                 accessLabels[item.access][locale],
                 ...item.previews.map((p) => p.caption[locale]),
@@ -141,22 +148,6 @@ export function knowledgeRecords(): CustomRecord[] {
           [term.definition[i], term.name[1 - i]],
           { anchor: 'term-' + term.id, alias: term.name[1 - i] },
         );
-      }
-      if (topic.id === 'firmware') {
-        add(root, inavNote.title[locale], [category], [inavNote.text[locale]], {
-          anchor: inavNote.id,
-        });
-        for (const item of firmwareMedia)
-          add(
-            root,
-            item.name,
-            [category],
-            [
-              item.description[locale],
-              ...item.previews.map((p) => p.caption[locale]),
-            ],
-            { anchor: item.id },
-          );
       }
     }
   }

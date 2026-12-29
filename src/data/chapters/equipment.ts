@@ -1,5 +1,5 @@
 import { lesson, term, type ChapterContent } from '../chapter';
-import { edgeManual } from '../transmitter';
+import { edgeManual, transmitterGuide } from '../transmitter';
 import { studyTitles } from '../study-titles';
 
 export const equipment: ChapterContent = {
@@ -9,17 +9,10 @@ export const equipment: ChapterContent = {
   ],
   bridge: {
     topic: 'firmware',
+    lesson: 'edgetx',
     label: ['Що зберігає профіль EdgeTX', 'What an EdgeTX profile stores'],
   },
   reading: [
-    {
-      label: 'MULTI · Protocols',
-      url: 'https://www.multi-module.org/basics/supported-protocols',
-    },
-    {
-      label: 'ExpressLRS',
-      url: 'https://www.expresslrs.org/quick-start/getting-started/',
-    },
     {
       label: 'EdgeTX · USB Joystick',
       url: edgeManual + 'model-settings/model-setup/usb-joystick',
@@ -33,7 +26,38 @@ export const equipment: ChapterContent = {
       url: 'https://radiomasterrc.com/products/tx16s-mk3-radio-controller',
     },
   ],
+  referencesFor(id, reference) {
+    if (id === 'radios')
+      return [
+        {
+          label: 'MULTI · Protocols',
+          url: 'https://www.multi-module.org/basics/supported-protocols',
+        },
+        {
+          label: 'ExpressLRS',
+          url: 'https://www.expresslrs.org/quick-start/getting-started/',
+        },
+      ];
+    if (id === 'controls')
+      return [
+        {
+          label: 'RadioMaster · Quick Start Guide 1.8 (PDF)',
+          url: transmitterGuide,
+        },
+      ];
+    return [reference ?? { label: 'EdgeTX', url: edgeManual }];
+  },
   lessons: [
+    {
+      id: 'radios',
+      title: ['Порівняння пультів RadioMaster', 'Comparing RadioMaster radios'],
+      paragraphs: [
+        [
+          'Для симулятора через USB перевір підтримку джойстика. Для польоту звір протокол і діапазон радіомодуля з приймачем. ELRS означає ExpressLRS. Мультипротокольний 4-in-1 сам по собі не підтримує ELRS. Однаковий корпус може приховувати різні модулі.',
+          'For a USB simulator, check joystick support. For flight, match the radio module’s protocol and band to the receiver. ELRS means ExpressLRS. A 4-in-1 multiprotocol module on its own does not support ELRS. Identical cases can house different modules.',
+        ],
+      ],
+    },
     lesson(
       'sticks',
       studyTitles['equipment/sticks'],
@@ -54,16 +78,32 @@ export const equipment: ChapterContent = {
         'A stick moves through a continuous range. A switch usually has a small number of fixed positions. The display and indicators show transmitter status or the current selection.',
       ],
       [
-        'Почни з пари SF та SH. Обидва мають по два стани, але після відпускання поводяться по-різному.',
-        'Start with SF and SH. Both have two states, but they behave differently when you let go.',
+        'Обери SF і SH на схемі або в переліку. Обидва мають по два стани. Який із них повертається назад, коли його відпускаєш?',
+        'Select SF and SH on the diagram or in the list. Both have two states. Which one springs back when you let go?',
       ],
       {
-        detail: {
-          reference: {
-            label: 'EdgeTX · User Interface',
-            url: edgeManual + 'user-interface',
-          },
-        },
+        children: [
+          lesson(
+            'menu',
+            ['Меню EdgeTX', 'EdgeTX menus'],
+            [
+              'Починай із головного екрана. SYS стосується пульта, MDL — вибраної моделі. Усередині меню короткі натискання можуть мати іншу дію. Назви вкладок залежать від версії EdgeTX.',
+              'Start at the home screen. SYS covers the radio and MDL covers the current model. Shortcuts can change inside a menu. Tab names vary by EdgeTX version.',
+            ],
+            [
+              'Щоб перевірити саму кнопку, відкрий SYS → Hardware → Debug → Keys. Для стіків і ручок там є Analogs. Якщо рух тут видно, переходь до каналів у профілі.',
+              'For a physical key check, open SYS → Hardware → Debug → Keys. Use Analogs for sticks and dials. If the input registers here, move on to the model’s channels.',
+            ],
+            {
+              detail: {
+                reference: {
+                  label: 'EdgeTX · User Interface',
+                  url: edgeManual + 'user-interface',
+                },
+              },
+            },
+          ),
+        ],
       },
     ),
   ],
@@ -79,7 +119,7 @@ export const equipment: ChapterContent = {
     ),
     term(
       'rf-module',
-      'controls',
+      'radios',
       ['Радіомодуль', 'RF module'],
       [
         'Частина пульта, що передає команди приймачу по радіо. Для прямого USB-з’єднання з грою цей канал не потрібен.',
@@ -88,7 +128,7 @@ export const equipment: ChapterContent = {
     ),
     term(
       'ELRS',
-      'controls',
+      'radios',
       ['Система радіокерування', 'ExpressLRS'],
       [
         'Відкрита система радіокерування. Модуль пульта та приймач мають підтримувати сумісні версії ExpressLRS і спільний діапазон.',
@@ -125,7 +165,7 @@ export const equipment: ChapterContent = {
     ),
     term(
       'channel',
-      'controls',
+      'menu',
       ['Канал керування', 'Control channel'],
       [
         'Окреме числове значення на виході профілю, наприклад команда крену.',
@@ -143,7 +183,7 @@ export const equipment: ChapterContent = {
     ),
     term(
       'mix',
-      'controls',
+      'menu',
       ['Мікшування', 'Mixing'],
       [
         'Правила, за якими пульт перетворює входи на значення каналів.',

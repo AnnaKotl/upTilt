@@ -22,6 +22,21 @@ export const firmware: ChapterContent = {
       url: 'https://manual.edgetx.org/color-radios/model-settings',
     },
   ],
+  referencesFor(id) {
+    if (id === 'edgetx')
+      return [
+        {
+          label: 'EdgeTX · Model Settings',
+          url: 'https://manual.edgetx.org/color-radios/model-settings',
+        },
+      ];
+    return [
+      {
+        label: 'Betaflight · Documentation',
+        url: 'https://betaflight.com/docs/wiki/app',
+      },
+    ];
+  },
   lessons: [
     lesson(
       'betaflight',
@@ -31,8 +46,8 @@ export const firmware: ChapterContent = {
         'Betaflight Firmware runs on the flight controller. Betaflight App reads and edits its settings, shows the board’s status and has a separate Firmware Flasher tab. The project offers a web app and downloads for supported platforms.',
       ],
       [
-        'У версії App 2026.6.1 і новіших Setup показує орієнтацію та стан плати, а калібрування винесено до Sensors. На зібраному коптері спочатку зніми пропелери, звір модель плати й збережи наявну конфігурацію перед змінами.',
-        'In App 2026.6.1 and later, Setup shows orientation and board status, while calibration lives under Sensors. On an assembled quad, remove the props, identify the board and save its current configuration before making changes.',
+        'Перш ніж під’єднувати зібраний коптер, зніми пропелери. Перед змінами звір модель плати й збережи поточні налаштування.',
+        'Remove the props before connecting an assembled quad. Check the board model and save the current configuration before making changes.',
       ],
     ),
     lesson(

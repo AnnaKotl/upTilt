@@ -1,4 +1,6 @@
 ---
+import { accessLabels, goals, type Simulator } from '../../data/simulators';
+import InfoNote from '../ui/InfoNote.astro';
 import Icon from '../ui/Icon.vue';
 import type { Locale } from '../../lib/i18n';
 import type { MediaEntry } from '../../data/knowledge-media';
@@ -6,7 +8,7 @@ import type { MediaEntry } from '../../data/knowledge-media';
 interface Props {
   title: string;
   locale: Locale;
-  items: MediaEntry[];
+  items: (MediaEntry | Simulator)[];
 }
 
 const { title, locale, items } = Astro.props;
@@ -16,72 +18,114 @@ const mediaUrl = (image: string) =>
 ---
 
 <section class="reading-note knowledge-gallery">
-  <h2 class="section-title">{title}</h2>
+  <h2 class="sr-only">{title}</h2>
   <div class="gallery-grid">
-    {items.map(({ id, name, description, links, previews, featured }) => (
-      <article
-        id={id}
-        class:list={['gallery-entry', { 'gallery-featured': featured }]}
-      >
-        <h3>{name}</h3>
-        <p>{description[locale]}</p>
-        <div class="gallery-previews">
-          {previews.map(({ image, caption, url, youtube, contained }) => (
-            <figure>
-              <div
-                class:list={['gallery-frame', { 'gallery-contain': contained }]}
-                data-video={youtube}
+    {items.map((item) => {
+      const { id, name, description, links, previews, featured } = item;
+      const sim = 'platforms' in item ? item : null;
+      return (
+        <article
+          id={id}
+          data-platforms={sim?.platforms.join(' ')}
+          data-access={sim?.access}
+          data-goals={sim?.goals.join(' ')}
+          class:list={['gallery-entry', { 'gallery-featured': featured }]}
+        >
+          {sim ? (
+            <h3>{name}</h3>
+          ) : (
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="mt-0!">{name}</h3>
+              <InfoNote
+                id={id + '-note'}
+                label={
+                  (locale === 'uk'
+                    ? 'Версія та джерело'
+                    : 'Version and source') +
+                  ' · ' +
+                  name
+                }
               >
-                <a
-                  href={contained ? mediaUrl(image) : url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img
-                    src={mediaUrl(image)}
-                    alt={name + ' · ' + caption[locale]}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-                {youtube && (
-                  <button
-                    type="button"
-                    data-play-video
-                    hidden
-                    aria-label={play + ' · ' + name + ' · ' + caption[locale]}
+                {description[locale]}
+              </InfoNote>
+            </div>
+          )}
+          {sim && (
+            <div class="text-xs font-mono text-muted leading-5 mt-2">
+              {sim.platforms.join(' / ')} · {accessLabels[sim.access][locale]} ·{' '}
+              {sim.goals
+                .map((goal) => goals[goal][locale === 'uk' ? 0 : 1])
+                .join(' / ')}
+            </div>
+          )}
+          {sim && <p>{description[locale]}</p>}
+          {previews.length > 0 && (
+            <div class="gallery-previews">
+              {previews.map(({ image, caption, url, youtube, contained }) => (
+                <figure>
+                  <div
+                    class:list={[
+                      'gallery-frame',
+                      { 'gallery-contain': contained },
+                    ]}
+                    data-video={youtube}
                   >
-                    <Icon name="play" />
-                  </button>
-                )}
-              </div>
-              <figcaption>
-                <a href={url} target="_blank" rel="noopener noreferrer">
-                  {caption[locale]}
-                </a>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-        <ul class="gallery-links">
-          {links.map(({ label, url }) => {
-            const text = typeof label === 'string' ? label : label[locale];
-            return (
-              <li>
-                <a
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={name + ' · ' + text}
-                >
-                  {text}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </article>
-    ))}
+                    <a
+                      href={contained ? mediaUrl(image) : url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <img
+                        src={mediaUrl(image)}
+                        alt={name + ' · ' + caption[locale]}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </a>
+                    {youtube && (
+                      <button
+                        type="button"
+                        data-play-video
+                        hidden
+                        aria-label={
+                          play + ' · ' + name + ' · ' + caption[locale]
+                        }
+                      >
+                        <Icon name="play" />
+                      </button>
+                    )}
+                  </div>
+                  {contained && (
+                    <figcaption>
+                      <a href={url} target="_blank" rel="noopener noreferrer">
+                        {caption[locale]}
+                      </a>
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          )}
+          <ul class="gallery-links">
+            {links.map(({ label, url }) => {
+              const text = typeof label === 'string' ? label : label[locale];
+              return (
+                <li>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={name + ' · ' + text}
+                  >
+                    {text}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </article>
+      );
+    })}
   </div>
 </section>
 

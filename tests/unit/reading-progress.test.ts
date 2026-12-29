@@ -4,10 +4,11 @@ import { initReadingProgress } from '../../src/lib/reading-progress';
 afterEach(() => {
   document.body.replaceChildren();
   localStorage.clear();
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
-it('preserves existing progress keys and synchronizes only the active chapter', () => {
+function render() {
   document.body.innerHTML = `
     <nav data-root="knowledge/radio" data-statuses='["New","Opened","Viewed"]'>
       <span data-total></span><span data-fill></span>
@@ -20,13 +21,17 @@ it('preserves existing progress keys and synchronizes only the active chapter', 
   const row = document.querySelector('li')!;
   const mark = document.querySelector<HTMLButtonElement>('[data-mark]')!;
   const key = 'uptilt:reading:knowledge/radio:waves';
-  localStorage.setItem(key, '2');
   initReadingProgress(
     document.querySelector('nav')!,
     [row],
     document.querySelector('dialog')!,
     matchMedia('(max-width: 760px)'),
   );
+  return { key, row, mark };
+}
+it('preserves existing progress keys and synchronizes only the active chapter', () => {
+  localStorage.setItem('uptilt:reading:knowledge/radio:waves', '2');
+  const { key, row, mark } = render();
   expect(mark.getAttribute('aria-pressed')).toBe('true');
   const count = document.querySelector('[data-total]')!;
   expect(count.textContent).toBe('1');
@@ -47,4 +52,24 @@ it('preserves existing progress keys and synchronizes only the active chapter', 
   expect(row.querySelector('button')!.getAttribute('aria-label')).toBe(
     'Waves · Opened',
   );
+});
+
+it('counts a short visible lesson after a pause and respects manual undo', () => {
+  vi.useFakeTimers();
+  const { row, mark } = render();
+  expect(row.dataset.state).toBe('1');
+  vi.advanceTimersByTime(5000);
+  expect(row.dataset.state).toBe('2');
+  mark.click();
+  window.dispatchEvent(new Event('resize'));
+  vi.advanceTimersByTime(5000);
+  expect(row.dataset.state).toBe('1');
+});
+it('does not complete a direct glossary visit', () => {
+  vi.useFakeTimers();
+  history.replaceState(null, '', '#term-wave');
+  const { row } = render();
+  vi.advanceTimersByTime(5000);
+  expect(row.dataset.state).toBe('1');
+  history.replaceState(null, '', location.pathname);
 });

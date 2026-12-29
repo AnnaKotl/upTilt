@@ -5,10 +5,7 @@ export const studyTitles = {
     'Контролер і регулятори обертів',
     'Flight controller and ESCs',
   ],
-  'equipment/controls': [
-    'TX16S MK3 · кнопки й меню',
-    'TX16S MK3 controls and menus',
-  ],
+  'equipment/controls': ['TX16S MK3 · органи керування', 'TX16S MK3 controls'],
   'equipment/sticks': ['Стіки й осі', 'Sticks and axes'],
   'video/osd': ['Що показує OSD', 'Reading an OSD'],
   'video/video-path': ['Шлях зображення', 'The video path'],

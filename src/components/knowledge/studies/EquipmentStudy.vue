@@ -8,8 +8,17 @@ const uk = locale === 'uk';
 const names = uk
   ? ['Рискання', 'Газ', 'Крен', 'Тангаж']
   : ['Yaw', 'Throttle', 'Roll', 'Pitch'];
-const axes = ref([0, -60, 50, 0]);
-const active = ref(2);
+const axes = ref([0, -60, 0, 0]);
+const active = ref(1);
+const step = ref(0);
+function showAxis(position: number) {
+  step.value = position % 400;
+  const axis = Math.min(3, Math.floor(position / 100));
+  active.value = [1, 0, 2, 3][axis];
+  const amount = Math.round(Math.sin((Math.PI * (position % 100)) / 100) * 65);
+  axes.value = [0, -60, 0, 0];
+  axes.value[active.value] += amount;
+}
 const side = computed(() => Math.floor(active.value / 2));
 function move(e: PointerEvent, i: number) {
   const el = e.currentTarget as HTMLElement;
@@ -23,7 +32,10 @@ function move(e: PointerEvent, i: number) {
 </script>
 <template>
   <StudyFrame
-    v-model="active"
+    :model-value="step"
+    @update:model-value="showAxis"
+    :sequence="[400, 50, 100, 150, 200, 250, 300, 350]"
+    interpolate
     :title="uk ? 'Монітор Mode 2' : 'Mode 2 monitor'"
   >
     <div class="mx-auto flex max-w-lg justify-between gap-5">
@@ -40,6 +52,7 @@ function move(e: PointerEvent, i: number) {
           }}
         </div>
         <div
+          data-drag
           class="cursor-crosshair touch-none select-none"
           aria-hidden="true"
           @pointerdown.prevent="move($event, i)"
@@ -72,7 +85,10 @@ function move(e: PointerEvent, i: number) {
               </g>
               <circle r="59" opacity=".2" />
               <circle r="39" opacity=".2" />
-              <g :class="side === i / 2 ? 'text-accent' : 'text-muted'">
+              <g
+                class="stroke-change"
+                :class="side === i / 2 ? 'text-accent' : 'text-muted'"
+              >
                 <path
                   :d="'M0 0L' + axes[i] * 0.8 + ' ' + -axes[i + 1] * 0.8"
                   stroke-width="9"

@@ -363,6 +363,11 @@ test('firmware and simulator galleries keep previews on-page and open sources in
   await expect(
     page.getByRole('heading', { name: 'Прошивка', exact: true }),
   ).toBeVisible();
+  await expect(page.locator('.gallery-entry')).toHaveCount(0);
+  await page
+    .locator('article a[href$="/firmware/betaflight/"]')
+    .first()
+    .click();
   await expect(
     page.getByRole('img', { name: /Betaflight App.*Firmware Flasher/ }),
   ).toBeVisible();
@@ -373,10 +378,20 @@ test('firmware and simulator galleries keep previews on-page and open sources in
   const source = await external;
   await expect(source).toHaveURL('https://app.betaflight.com/');
   await source.close();
-  await expect(page).toHaveURL(/\/uk\/knowledge\/firmware\/$/);
+  await expect(page).toHaveURL(/\/uk\/knowledge\/firmware\/betaflight\/$/);
 
   await page.goto('uk/knowledge/simulators/');
-  await page.getByRole('link', { name: 'Каталог симуляторів' }).click();
+  await expect(page.locator('[data-comparison]')).toHaveCount(0);
+  await page.locator('article a[href$="/simulators/catalog/"]').first().click();
+  await expect(page.locator('#rating-note')).toBeHidden();
+  await page.getByRole('button', { name: 'Як читати оцінки й вимоги' }).click();
+  await expect(page.locator('#rating-note')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#rating-note')).toBeHidden();
+  await expect(page.locator('#liftoff figcaption')).toHaveCount(0);
+  await expect(page.locator('#liftoff .gallery-links')).toContainText(
+    /Steam · \d+% \(\d+\)/,
+  );
   await expect(
     page.getByRole('heading', { name: 'FPV Freerider' }),
   ).toBeVisible();
@@ -386,12 +401,19 @@ test('firmware and simulator galleries keep previews on-page and open sources in
     'src',
     /youtube-nocookie\.com\/embed\/FUo5vAgkB3g/,
   );
-  await page.getByLabel('Фільтри', { exact: true }).click();
-  await page.getByLabel('Платформа').selectOption('Linux');
+  await page.getByLabel('Операційна система').selectOption('Linux');
   await expect(page.locator('#uncrashed')).toBeHidden();
   await expect(page.locator('.gallery-frame iframe')).toHaveCount(0);
-  await page.getByLabel('Доступ', { exact: true }).selectOption('free');
+  await page
+    .getByRole('combobox', { name: 'Доступ', exact: true })
+    .selectOption('free');
   await expect(page.locator('.gallery-entry:visible')).toHaveCount(1);
+  await page
+    .getByRole('combobox', { name: 'Мета', exact: true })
+    .selectOption('indoor');
+  await expect(page.locator('[data-none]')).toBeVisible();
+  await page.getByRole('button', { name: 'Скинути фільтри' }).click();
+  await expect(page.locator('.gallery-entry:visible')).toHaveCount(7);
   await page.locator('.crumbs .plain-back').click();
   await page.getByRole('link', { name: 'Вправи в симуляторі' }).click();
   await expect(page.locator('#practice li')).toHaveCount(8);

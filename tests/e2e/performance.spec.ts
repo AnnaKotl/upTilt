@@ -113,7 +113,7 @@ test('late display faces still render the hero, telemetry and reading headings',
     .evaluate((chapter) => chapter.scrollIntoView({ behavior: 'instant' }));
   expect(await renderedFaces('.hud-speed')).toContain('Press Start 2P');
 
-  await page.goto('uk/knowledge/firmware/');
+  await page.goto('uk/knowledge/firmware/betaflight/');
   await page.evaluate(() => document.fonts.ready);
   expect(await renderedFaces('h1')).toContain('Press Start 2P');
   expect(await renderedFaces('.gallery-entry h3')).toContain('Play');

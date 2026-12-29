@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.vue';
+const { label, id } = Astro.props as { label: string; id: string };
+---
+
+<button
+  type="button"
+  popovertarget={id}
+  aria-label={label}
+  class="grid size-11 shrink-0 place-items-center cursor-pointer text-muted hover:text-accent focus-visible:text-accent transition-colors"
+>
+  <Icon name="info" />
+</button>
+<div
+  id={id}
+  popover="auto"
+  class="info-note bg-panel border border-line rounded-lg text-ink font-sans text-sm font-normal leading-6 shadow-lg p-4"
+>
+  <slot />
+</div>
+<style>
+  .info-note {
+    width: min(22rem, 100vw - 2rem);
+    max-height: min(70dvh, 26rem);
+    margin: auto;
+    opacity: 0;
+    transition:
+      opacity var(--ui-motion),
+      display var(--ui-motion) allow-discrete,
+      overlay var(--ui-motion) allow-discrete;
+  }
+  .info-note:popover-open {
+    opacity: 1;
+  }
+  @starting-style {
+    .info-note:popover-open {
+      opacity: 0;
+    }
+  }
+  @supports (position-area: bottom) {
+    .info-note {
+      margin: 0.25rem 0;
+      position-area: bottom span-left;
+      position-try-fallbacks:
+        flip-block,
+        flip-inline,
+        flip-block flip-inline;
+    }
+  }
+</style>

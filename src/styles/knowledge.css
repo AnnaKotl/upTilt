@@ -79,7 +79,6 @@
 
 /* Every block is this grid. It declares only --kb-col and --kb-gap. */
 .library-list ul,
-.sim-compare,
 .gallery-grid,
 .exercise-list {
   display: grid;
@@ -116,36 +115,12 @@
   color: var(--ink);
   line-height: 1.7;
 }
-.reference-line {
-  margin-block: 2rem;
-  font: var(--meta-font);
-  color: var(--muted);
-}
-
 /* -------------------------------------------------------------------- lists */
 
 .library-list ul {
   --kb-col: 24rem;
   --kb-gap: clamp(0.25rem, 1.4svh, 1rem) clamp(1rem, 4vw, 4rem);
   --topic-padding: clamp(0.35rem, 1.2svh, 0.8rem);
-}
-
-.sim-compare {
-  --kb-col: 14rem;
-  --kb-gap: 1rem 1.5rem;
-}
-.sim-compare a {
-  display: grid;
-  gap: 0.3rem;
-  padding-block: 0.75rem;
-}
-.sim-compare a:is(:hover, :focus-visible) strong {
-  color: var(--accent);
-}
-.sim-compare span,
-.sim-compare small {
-  color: var(--muted);
-  font: 0.8rem/1.6 var(--font-mono);
 }
 
 .exercise-list {
@@ -180,6 +155,12 @@
   --kb-col: 24rem;
   --kb-gap: clamp(1.7rem, 5vw, 4rem) clamp(1rem, 2.5vw, 2rem);
   margin-block-start: 1.5rem;
+}
+.knowledge-gallery {
+  margin-block-start: 1rem;
+}
+.reading-note:has(+ .knowledge-gallery) {
+  margin-block-end: 1rem;
 }
 .gallery-entry {
   min-width: 0;

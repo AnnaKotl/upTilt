@@ -33,6 +33,7 @@ function scrub(event: PointerEvent) {
   >
     <svg
       class="cursor-ew-resize touch-pan-y"
+      data-drag
       @pointerdown="scrub"
       @pointermove="scrub"
       viewBox="0 0 600 298"

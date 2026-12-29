@@ -1,7 +1,6 @@
 ---
 import RadioGuide from './RadioGuide.astro';
-import SimulatorFinder from './SimulatorFinder.vue';
-import { pageUrl, type Locale } from '../../lib/i18n';
+import type { Locale } from '../../lib/i18n';
 import type { Topic } from '../../data/topics';
 import type { Lesson } from '../../data/chapter';
 import RadioStudy from './RadioStudy.astro';
@@ -29,6 +28,10 @@ interface Props {
 }
 const { locale, topic, note } = Astro.props;
 const uk = locale === 'uk';
+const screens =
+  topic.id === 'firmware'
+    ? firmwareMedia.filter((item) => item.lesson === note?.id)
+    : [];
 ---
 
 {!note && topic.id === 'simulators' && <SimulatorStudy {locale} client:load />}
@@ -50,44 +53,31 @@ const uk = locale === 'uk';
     </section>
   )
 )}
-{topic.id === 'equipment' && !note && (
-  <>
+{topic.id === 'equipment' &&
+  note &&
+  ['controls', 'menu', 'radios'].includes(note.id) && (
+    <RadioGuide {locale} section={note.id} />
+  )}
+{screens.length > 0 && (
+  <MediaGallery
+    {locale}
+    title={uk ? 'Інтерфейс' : 'Interface'}
+    items={screens}
+  />
+)}
+{topic.id === 'firmware' && note?.id === 'versions-and-backups' && (
+  <section class="reading-note" id={inavNote.id}>
+    <h2 class="section-title">{inavNote.title[locale]}</h2>
+    <p>{inavNote.text[locale]}</p>
     <a
-      class="inline-flex items-center gap-2 text-accent min-h-11"
-      href={pageUrl(locale, 'knowledge/equipment/controls') + '#tx16s'}
+      class="inline-link"
+      href={inavNote.url}
+      target="_blank"
+      rel="noopener noreferrer"
     >
-      {uk ? 'Карта кнопок і меню TX16S MK3' : 'TX16S MK3 controls and menus'}{' '}
-      <LinkArrow />
+      INAV Configurator <LinkArrow external />
     </a>
-    <RadioGuide {locale} />
-  </>
-)}
-{topic.id === 'equipment' && note?.id === 'controls' && (
-  <RadioGuide {locale} map />
-)}
-{topic.id === 'simulators' && !note && (
-  <SimulatorFinder {locale} client:visible />
-)}
-{!note && topic.id === 'firmware' && (
-  <>
-    <MediaGallery
-      locale={locale}
-      title={uk ? 'Інтерфейси' : 'Interfaces'}
-      items={firmwareMedia}
-    />
-    <section class="reading-note" id={inavNote.id}>
-      <h2 class="section-title">{inavNote.title[locale]}</h2>
-      <p>{inavNote.text[locale]}</p>
-      <a
-        class="inline-link"
-        href={inavNote.url}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        INAV Configurator <LinkArrow external />
-      </a>
-    </section>
-  </>
+  </section>
 )}
 
 {note?.block === 'catalog' && (
