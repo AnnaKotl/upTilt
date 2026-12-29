@@ -71,7 +71,8 @@ const text = t(locale);
   {!path && <KnowledgeSearch {locale} home />}
   {path === 'knowledge' && <SearchToggle {locale} dockOnly />}
   {path.startsWith('knowledge/') && <KnowledgeSearch {locale} />}
-  {path.startsWith('knowledge/') && path !== 'knowledge/search' && (
+  {(path === 'knowledge' ||
+    (path.startsWith('knowledge/') && path !== 'knowledge/search')) && (
     <button
       type="button"
       class="edge-tab contents-trigger"
@@ -81,8 +82,10 @@ const text = t(locale);
       aria-controls="chapter-contents"
       disabled
     >
-      <Icon name="classify" />
-      <ActionLabel text={text.contents} />
+      <Icon name={path === 'knowledge' ? 'pin' : 'classify'} />
+      <ActionLabel
+        text={path === 'knowledge' ? text.favorites : text.contents}
+      />
     </button>
   )}
   {!path && (

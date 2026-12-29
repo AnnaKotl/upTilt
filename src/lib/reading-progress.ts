@@ -1,3 +1,9 @@
+import {
+  readingPrefix,
+  readingState,
+  showState,
+  showProgress,
+} from './reading-state';
 export function initReadingProgress(
   nav: HTMLElement,
   rows: HTMLElement[],
@@ -9,16 +15,10 @@ export function initReadingProgress(
     .querySelector<HTMLElement>('[aria-current]')!
     .closest<HTMLElement>('li')!;
   const mark = document.querySelector<HTMLButtonElement>('[data-mark]');
-  const prefix = 'uptilt:reading:' + nav.dataset.root + ':';
+  const prefix = nav.dataset.root + ':';
   const key = (row: HTMLElement) => prefix + row.dataset.id;
   function display(row: HTMLElement, status: number) {
-    const button = row.querySelector<HTMLButtonElement>('.chapter-state')!;
-    row.dataset.state = String(status);
-    button.dataset.label = statuses[status];
-    button.setAttribute(
-      'aria-label',
-      row.querySelector('a')!.textContent + ' · ' + statuses[status],
-    );
+    showState(row, statuses, status);
     if (row === current && mark) {
       mark.setAttribute('aria-pressed', String(status === 2));
       mark.setAttribute(
@@ -28,27 +28,22 @@ export function initReadingProgress(
     }
   }
   function updateCount() {
-    const total = nav.querySelector('[data-total]');
-    const fill = nav.querySelector<HTMLElement>('[data-fill]');
-    if (!total || !fill) return;
-    const viewed = rows.filter((row) => row.dataset.state === '2').length;
-    total.textContent = String(viewed);
-    fill.style.scale = String(viewed / rows.length) + ' 1';
+    showProgress(
+      nav,
+      rows.filter((row) => row.dataset.state === '2').length,
+      rows.length,
+    );
   }
   function record(status: number) {
     display(current, status);
     updateCount();
     try {
-      localStorage.setItem(key(current), String(status));
+      localStorage.setItem(readingPrefix + key(current), String(status));
     } catch {}
   }
   function refresh() {
     for (const row of rows) {
-      let state = Number(row.dataset.state ?? 0);
-      try {
-        state = Number(localStorage.getItem(key(row)));
-      } catch {}
-      display(row, state === 2 ? 2 : state === 1 ? 1 : 0);
+      display(row, readingState(key(row), Number(row.dataset.state ?? 0)));
     }
     if (current.dataset.state === '0') record(1);
     else updateCount();
@@ -58,7 +53,8 @@ export function initReadingProgress(
     if (event.persisted) refresh();
   });
   window.addEventListener('storage', (event) => {
-    if (event.key === null || event.key.startsWith(prefix)) refresh();
+    if (event.key === null || event.key.startsWith(readingPrefix + prefix))
+      refresh();
   });
   // Optional reading and sources can extend far beyond the lesson itself.
   const end = document.querySelector<HTMLElement>(

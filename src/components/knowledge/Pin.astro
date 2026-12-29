@@ -1,17 +1,13 @@
 ---
 import Icon from '../ui/Icon.vue';
-import type { Locale } from '../../lib/i18n';
+import { t, type Locale } from '../../lib/i18n';
 const { id, locale, title } = Astro.props as {
   id: string;
   locale: Locale;
   title: string;
 };
-const add =
-  (locale === 'uk' ? 'Додати в обране' : 'Add to favourites') + ' · ' + title;
-const remove =
-  (locale === 'uk' ? 'Прибрати з обраного' : 'Remove from favourites') +
-  ' · ' +
-  title;
+const add = t(locale).addFavorite + ' · ' + title;
+const remove = t(locale).removeFavorite + ' · ' + title;
 ---
 
 <button
@@ -26,15 +22,12 @@ const remove =
 >
   <Icon name="pin" />
 </button>
-<script>
-  import { initFavorites } from '../../lib/favorites';
-  initFavorites();
-</script>
 <style>
   button[aria-pressed='true'] svg {
     fill: color-mix(in srgb, currentColor 38%, transparent);
   }
   button svg {
+    transition: fill var(--ui-motion);
     width: 19px;
     transform: rotate(35deg);
   }

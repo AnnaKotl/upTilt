@@ -26,6 +26,11 @@ for (const file of files) {
     root.querySelectorAll('a[href], link[hreflang]'),
     (el) => new URL(el.getAttribute('href'), address),
   );
+  // The favourites sidebar creates only saved links at runtime.
+  for (const list of root.querySelectorAll('[data-group] ul[data-items]')) {
+    for (const [, , href] of JSON.parse(list.getAttribute('data-items')))
+      links.push(new URL(href, address));
+  }
   const base = address.pathname.slice(0, -expected.length);
   pages.set(url, { address, base, anchors, links });
 }

@@ -1,16 +1,12 @@
-const prefix = 'uptilt:favorite:';
-const key = (id: string) => prefix + id;
-export function initFavorites() {
+export const favoritePrefix = 'uptilt:favorite:';
+
+export function initFavorites(
+  onChange?: (selected: ReadonlySet<string>) => void,
+) {
+  const selected = new Set<string>();
   const buttons = [
     ...document.querySelectorAll<HTMLButtonElement>('[data-pin]'),
   ];
-  const items = [...document.querySelectorAll<HTMLElement>('[data-favorite]')];
-  const list = document.querySelector<HTMLElement>('[data-favorites]');
-  const selected = new Set<string>();
-  const ids = new Set([
-    ...buttons.map((b) => b.dataset.pin!),
-    ...items.map((i) => i.dataset.favorite!),
-  ]);
   function render() {
     for (const button of buttons) {
       const active = selected.has(button.dataset.pin!);
@@ -20,36 +16,36 @@ export function initFavorites() {
       button.title = label;
       button.disabled = false;
     }
-    for (const item of items)
-      item.hidden = !selected.has(item.dataset.favorite!);
-    if (list) list.hidden = !selected.size;
+    onChange?.(selected);
   }
   function refresh() {
     try {
-      for (const id of ids) {
-        if (localStorage.getItem(key(id)) === '1') selected.add(id);
-        else selected.delete(id);
-      }
+      const keys = Object.keys(localStorage);
+      selected.clear();
+      for (const key of keys)
+        if (key.startsWith(favoritePrefix) && localStorage.getItem(key) === '1')
+          selected.add(key.slice(favoritePrefix.length));
     } catch {}
     render();
   }
-  for (const button of buttons) {
-    button.onclick = () => {
-      const id = button.dataset.pin!;
-      if (selected.has(id)) selected.delete(id);
-      else selected.add(id);
-      render();
-      try {
-        if (selected.has(id)) localStorage.setItem(key(id), '1');
-        else localStorage.removeItem(key(id));
-      } catch {}
-    };
+  function toggle(id: string) {
+    const adding = !selected.has(id);
+    if (adding) selected.add(id);
+    else selected.delete(id);
+    try {
+      if (adding) localStorage.setItem(favoritePrefix + id, '1');
+      else localStorage.removeItem(favoritePrefix + id);
+    } catch {}
+    render();
   }
+  for (const button of buttons)
+    button.onclick = () => toggle(button.dataset.pin!);
   refresh();
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) refresh();
   });
   window.addEventListener('storage', (e) => {
-    if (!e.key || e.key.startsWith(prefix)) refresh();
+    if (!e.key || e.key.startsWith(favoritePrefix)) refresh();
   });
+  return toggle;
 }

@@ -63,9 +63,10 @@ The deployment job publishes the verified build after the suite passes.
    `lesson()` from `src/data/chapter.ts` for an explanation and an example.
    Supply both languages. Nest lessons through `children` in reading order.
    Use `first` for an introduction that points to a specific lesson.
-2. Keep lesson IDs unique within a topic. A lesson ID also identifies local
-   progress across languages. The introduction reserves `intro`. Glossary
-   targets and related lessons use IDs. Keep term IDs stable for deep links.
+2. Keep lesson IDs stable and unique within a topic. The topic root and
+   lesson ID identify both reading progress and pins across languages.
+   The introduction reserves `intro`. Glossary targets and related lessons
+   use IDs. Keep term IDs stable for deep links.
 3. A lesson normally gets its address from the tree. When moving published
    material, preserve its previous relative address with `publishedPath`.
    Every prefix needs a real page. For example, radio reflection keeps
@@ -80,6 +81,13 @@ The deployment job publishes the verified build after the suite passes.
    Index extra searchable content in `src/lib/knowledge-index.ts`. Ordinary
    lessons already receive both locale routes, contents and search records
    from `src/lib/chapters.ts`.
+
+The chapter tree and favourites share `ReadingSidebar.astro`, mobile drawer
+behaviour and reading indicators. The index builds its localised link data
+from the chapter registry. Only pinned rows are created in the browser.
+Keep the link checker in sync with the saved row format in `Favorites.astro`.
+The order in `src/data/simulators.ts` controls both the catalog and its
+lesson tree. Link separate editions through their stable IDs in `compare`.
 
 Run `npm run verify:quick` to check the model, build and verify local links,
 anchors and alternate languages. Run `npm run check:links` to repeat the

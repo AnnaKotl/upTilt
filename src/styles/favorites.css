@@ -1,0 +1,95 @@
+[data-favorites]:not([data-ready])
+  :is([data-group], .chapter-row, [data-empty], [data-completion]) {
+  transition: none;
+}
+[data-favorites] :is([data-group], [data-group-body]) {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 280ms var(--ui-ease),
+    opacity var(--ui-motion);
+}
+[data-favorites] [data-group] > div,
+[data-group-body] > ul {
+  min-height: 0;
+  overflow: hidden;
+}
+[data-favorites] :is([data-group], [data-group-body])[data-away] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+[data-favorites] :is([data-empty], [data-completion]) {
+  transition:
+    opacity var(--ui-motion),
+    max-height 280ms var(--ui-ease),
+    margin var(--ui-motion);
+  max-height: 12rem;
+  overflow: hidden;
+}
+[data-favorites] :is([data-empty], [data-completion])[data-away] {
+  opacity: 0;
+  max-height: 0;
+  margin: 0;
+}
+@starting-style {
+  [data-favorites][data-ready] .chapter-row:not([data-away]) {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+@media (min-width: 761px) {
+  .knowledge-directory {
+    display: grid;
+    align-content: start;
+    min-width: 0;
+    row-gap: clamp(0.875rem, 2.4svh, 1.5rem);
+  }
+  :root:not([data-saved]) .knowledge-index .chapter-sidebar {
+    display: none;
+  }
+  [data-saved] .knowledge-index {
+    grid-template-columns: minmax(0, 1fr) clamp(13rem, 18vw, 16rem);
+    column-gap: clamp(1.5rem, 3vw, 3.5rem);
+    max-width: 90rem;
+    padding-inline-end: clamp(1.25rem, 3vw, 3.5rem);
+  }
+  .knowledge-index .chapter-sidebar {
+    padding-top: 0.6rem;
+  }
+}
+@media (max-width: 760px) {
+  :root:not([data-saved])
+    .edge-rail:has([data-index-trigger])
+    .contents-trigger {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  [data-saved] .library-list ul {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 1051px) and (max-width: 1320px) {
+  [data-saved] .library-list ul {
+    --topic-icon-size: 2.25rem;
+    column-gap: 1.25rem;
+  }
+}
+
+[data-favorites] .favorite-toggle {
+  display: flex;
+  justify-content: space-between;
+  text-align: start;
+  gap: 0.4rem;
+  width: 100%;
+  padding-inline: 0.5rem;
+  font: 0.79rem/1.4 var(--font-mono);
+}
+.favorite-toggle svg {
+  width: 1rem;
+  flex: none;
+  transition: transform var(--ui-motion);
+}
+.favorite-toggle[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}

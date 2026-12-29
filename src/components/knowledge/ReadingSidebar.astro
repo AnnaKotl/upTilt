@@ -1,0 +1,61 @@
+---
+import { t, type Locale } from '../../lib/i18n';
+import Icon from '../ui/Icon.vue';
+import '../../styles/reading-sidebar.css';
+interface Props {
+  locale: Locale;
+  heading: string;
+  root?: string;
+  count?: number;
+}
+const { locale, heading, root, count = 0 } = Astro.props;
+const statuses = t(locale).readingStates;
+---
+
+<aside class="chapter-sidebar">
+  <nav
+    data-sidebar
+    data-chapter={root ? true : undefined}
+    data-favorites={!root || undefined}
+    data-root={root}
+    data-statuses={JSON.stringify(statuses)}
+    aria-label={heading}
+  >
+    <div data-sidebar-heading class="flex items-center justify-end">
+      {!root && (
+        <h2
+          class="mr-auto flex items-center gap-2 pl-2 font-mono text-sm text-accent mb-2"
+          tabindex="-1"
+        >
+          <Icon name="pin" />
+          {heading}
+        </h2>
+      )}
+      <button
+        class="text-muted"
+        data-dismiss
+        aria-label={locale === 'uk' ? 'Закрити' : 'Close'}
+      >
+        <Icon name="close" />
+      </button>
+    </div>
+    <div
+      class="mb-2 flex items-center gap-3 pl-2 font-mono text-xs text-muted"
+      data-completion
+    >
+      <span class="h-0.5 flex-1 bg-line">
+        <span
+          data-fill
+          class="block h-full origin-left scale-x-0 bg-accent transition-transform"
+        ></span>
+      </span>
+      <span>
+        <span class="sr-only">{statuses[2]}</span> <span data-total>0</span> /{' '}
+        <span data-count>{count}</span>
+      </span>
+    </div>
+    <slot />
+    <span role="tooltip" class="chapter-tip" data-away inert></span>
+  </nav>
+</aside>
+<dialog id="chapter-contents" aria-label={heading}></dialog>

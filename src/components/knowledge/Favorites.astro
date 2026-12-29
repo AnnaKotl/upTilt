@@ -1,60 +1,59 @@
 ---
 import { chapters } from '../../lib/chapters';
-import { pageUrl, type Locale } from '../../lib/i18n';
+import { pageUrl, t, type Locale } from '../../lib/i18n';
+import ReadingSidebar from './ReadingSidebar.astro';
 import Icon from '../ui/Icon.vue';
+import Pin from './Pin.astro';
 const { locale } = Astro.props as { locale: Locale };
 const i = locale === 'uk' ? 0 : 1;
+const text = t(locale);
 ---
 
-<details hidden data-favorites class="my-4 border-y border-line text-sm">
-  <summary class="flex items-center cursor-pointer gap-2 py-3 text-accent">
-    <Icon name="pin" />
-    {i ? 'Favourites' : 'Обране'}
-    <span class="ml-auto">
-      <Icon name="next" />
-    </span>
-  </summary>
-  <ul class="grid gap-x-5 pb-3 sm:grid-cols-2">
-    {chapters.map(({ topic, root, entries }) =>
-      [
-        { id: 'intro', title: topic.title[locale], path: root },
-        ...entries.map((e) => ({
-          id: e.lesson.id,
-          title: e.lesson.title[i],
-          path: e.path,
-        })),
-      ].map(({ id, title, path }) => (
-        <li hidden data-favorite={root + ':' + id}>
-          <a
-            class="flex min-h-11 gap-2 flex-wrap items-baseline py-2 hover:text-accent"
-            href={pageUrl(locale, path)}
+<ReadingSidebar {locale} heading={text.favorites}>
+  <p data-empty data-away inert class="pl-2 text-sm text-muted">
+    {text.emptyFavorites}
+  </p>
+  {chapters.map(({ topic, root, entries }) => (
+    <section data-group={root} data-away inert>
+      <div>
+        <h3>
+          <button
+            type="button"
+            class="favorite-toggle"
+            aria-expanded="true"
+            aria-controls={'saved-' + topic.id}
           >
-            {title}
-            <small class="text-muted">
-              {id === 'intro'
-                ? i
-                  ? 'Introduction'
-                  : 'Вступ'
-                : topic.title[locale]}
-            </small>
-          </a>
-        </li>
-      )),
-    )}
-  </ul>
-</details>
-<style>
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  summary span {
-    transition: transform var(--ui-motion);
-  }
-  [open] summary span {
-    transform: rotate(90deg);
-  }
-</style>
+            {topic.title[locale]} <Icon name="next" />
+          </button>
+        </h3>
+        <div data-group-body id={'saved-' + topic.id}>
+          <ul
+            data-items={JSON.stringify([
+              ['intro', i ? 'Introduction' : 'Вступ', pageUrl(locale, root)],
+              ...entries.map((e) => [
+                e.lesson.id,
+                e.lesson.title[i],
+                pageUrl(locale, e.path),
+              ]),
+            ])}
+          ></ul>
+        </div>
+      </div>
+    </section>
+  ))}
+  <template data-row>
+    <li class="chapter-row" data-away inert>
+      <div>
+        <button class="chapter-state">
+          <span></span>
+        </button>
+        <a></a>
+        <Pin {locale} title="" id="" />
+      </div>
+    </li>
+  </template>
+</ReadingSidebar>
 <script>
-  import { initFavorites } from '../../lib/favorites';
-  initFavorites();
+  import { initFavoriteList } from '../../lib/favorite-list';
+  initFavoriteList();
 </script>

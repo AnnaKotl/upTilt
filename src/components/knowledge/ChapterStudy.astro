@@ -2,7 +2,7 @@
 import RatingNote from './RatingNote.astro';
 import NoteStudy from './NoteStudy.astro';
 import RadioGuide from './RadioGuide.astro';
-import type { Locale } from '../../lib/i18n';
+import { pageUrl, type Locale } from '../../lib/i18n';
 import type { Topic } from '../../data/topics';
 import type { Lesson } from '../../data/chapter';
 import RadioStudy from './RadioStudy.astro';
@@ -96,6 +96,24 @@ const screens =
           </span>
           <RatingNote {uk} />
         </div>
+        {game.compare && (
+          <section class="reading-note mt-6" data-compare>
+            <h2 class="section-title">
+              {uk ? 'Який Liftoff обрати?' : 'Which Liftoff should I choose?'}
+            </h2>
+            <p>{game.compare[locale]}</p>
+            <a
+              class="inline-flex items-center min-h-11 gap-2 text-accent"
+              href={pageUrl(
+                locale,
+                'knowledge/simulators/catalog/' + game.compare.id,
+              )}
+            >
+              {simulators.find((item) => item.id === game.compare?.id)!.name}{' '}
+              <LinkArrow />
+            </a>
+          </section>
+        )}
         {game.previews.length > 0 && (
           <MediaGallery
             {locale}

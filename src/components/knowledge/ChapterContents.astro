@@ -3,6 +3,7 @@ import type { Locale } from '../../lib/i18n';
 import { pageUrl, t } from '../../lib/i18n';
 import type { ChapterEntry } from '../../lib/chapters';
 import { activeBranches, visibleBranches } from '../../lib/chapter-tree';
+import ReadingSidebar from './ReadingSidebar.astro';
 import Pin from './Pin.astro';
 import Icon from '../ui/Icon.vue';
 interface Props {
@@ -13,9 +14,6 @@ interface Props {
 }
 const { locale, root, entries, current } = Astro.props;
 const uk = locale === 'uk';
-const statuses = uk
-  ? ['Не розпочато', 'Відкрито', 'Переглянуто до кінця']
-  : ['Not started', 'Opened', 'Viewed to the end'];
 const heading = uk ? 'Зміст розділу' : 'Section contents';
 const rows = [
   {
@@ -27,16 +25,12 @@ const rows = [
   ...entries,
 ];
 const branches = rows.map(({ lesson, parent }) => ({ id: lesson.id, parent }));
-const parents = new Set(branches.map(({ parent }) => parent));
+const parentOf = new Map(branches.map(({ id, parent }) => [id, parent]));
 const lastSibling = new Map(branches.map(({ parent, id }) => [parent, id]));
 const continuations = new Map<string, number[]>();
 for (const { lesson, parent, depth } of rows) {
   const lines = parent ? [...continuations.get(parent)!] : [];
-  if (
-    parent &&
-    depth > 1 &&
-    lastSibling.get(branches.find((b) => b.id === parent)!.parent) !== parent
-  )
+  if (parent && depth > 1 && lastSibling.get(parentOf.get(parent)) !== parent)
     lines.push(depth - 1);
   continuations.set(lesson.id, lines);
 }
@@ -44,98 +38,69 @@ const expanded = activeBranches(branches, current);
 const visible = visibleBranches(branches, expanded);
 ---
 
-<aside class="chapter-sidebar">
-  <nav
-    data-chapter
-    data-root={root}
-    data-statuses={JSON.stringify(statuses)}
-    aria-label={heading}
-  >
-    <button
-      class="ml-auto text-muted"
-      data-dismiss
-      aria-label={uk ? 'Закрити' : 'Close'}
-    >
-      <Icon name="close" />
-    </button>
-    <div
-      class="mb-2 flex items-center gap-3 pl-2 font-mono text-xs text-muted"
-      data-completion
-    >
-      <span class="h-0.5 flex-1 bg-line">
-        <span
-          data-fill
-          class="block h-full origin-left scale-x-0 bg-accent transition-transform"
-        ></span>
-      </span>
-      <span>
-        <span class="sr-only">{statuses[2]}</span> <span data-total>0</span> /{' '}
-        {rows.length}
-      </span>
-    </div>
-    <ul>
-      {rows.map(({ lesson, path, parent, depth }, index) => {
-        const id = lesson.id;
-        const title = lesson.title[uk ? 0 : 1];
-        const open = expanded.has(id);
-        const away = !visible.has(id);
-        return (
-          <li
-            class:list={['chapter-row', { nested: parent }]}
-            style={depth > 1 ? `--level: ${depth}` : undefined}
-            data-start={
-              (parent && rows[index - 1]?.lesson.id === parent) || undefined
-            }
-            data-more={(parent && lastSibling.get(parent) !== id) || undefined}
-            data-id={id}
-            data-parent={parent}
-            data-away={away || undefined}
-            inert={away}
-          >
-            <div>
-              {continuations.get(id)?.map((level) => (
-                <span
-                  class="absolute inset-y-0 border-l border-line pointer-events-none"
-                  aria-hidden="true"
-                  style={{ left: 16 + level * 16 + 'px' }}
-                />
-              ))}
-              <button class="chapter-state" aria-label={title}>
-                <span></span>
-              </button>
-              <a
-                href={pageUrl(locale, path)}
-                aria-current={current === id ? 'page' : undefined}
+<ReadingSidebar {locale} {heading} {root} count={rows.length}>
+  <ul>
+    {rows.map(({ lesson, path, parent, depth }, index) => {
+      const id = lesson.id;
+      const title = lesson.title[uk ? 0 : 1];
+      const open = expanded.has(id);
+      const away = !visible.has(id);
+      return (
+        <li
+          class:list={['chapter-row', { nested: parent }]}
+          style={depth > 1 ? `--level: ${depth}` : undefined}
+          data-start={
+            (parent && rows[index - 1]?.lesson.id === parent) || undefined
+          }
+          data-more={(parent && lastSibling.get(parent) !== id) || undefined}
+          data-id={id}
+          data-parent={parent}
+          data-away={away || undefined}
+          inert={away}
+        >
+          <div>
+            {continuations.get(id)?.map((level) => (
+              <span
+                class="absolute inset-y-0 border-l border-line pointer-events-none"
+                aria-hidden="true"
+                style={{ left: 16 + level * 16 + 'px' }}
+              />
+            ))}
+            <button class="chapter-state" aria-label={title}>
+              <span></span>
+            </button>
+            <a
+              href={pageUrl(locale, path)}
+              aria-current={current === id ? 'page' : undefined}
+            >
+              {title}
+            </a>
+            <Pin {title} {locale} id={root + ':' + id} />
+            {lastSibling.has(id) && (
+              <button
+                data-branch
+                aria-expanded={open}
+                aria-label={(uk ? 'Підтеми' : 'Subtopics') + ' · ' + title}
               >
-                {title}
-              </a>
-              <Pin {title} {locale} id={root + ':' + id} />
-              {parents.has(id) && (
-                <button
-                  data-branch
-                  aria-expanded={open}
-                  aria-label={(uk ? 'Підтеми' : 'Subtopics') + ' · ' + title}
-                >
-                  <Icon name="next" />
-                </button>
-              )}
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-    <a
-      class="mt-4 flex min-h-11 items-center gap-2 pl-2 font-mono text-xs text-muted hover:text-accent focus-visible:text-accent"
-      data-dictionary
-      href={(current === 'intro' ? '' : pageUrl(locale, root)) + '#glossary'}
-    >
-      <Icon name="book" /> {t(locale).glossary}
-    </a>
-    <span role="tooltip" class="chapter-tip" data-away inert></span>
-  </nav>
-</aside>
-<dialog id="chapter-contents" aria-label={heading}></dialog>
+                <Icon name="next" />
+              </button>
+            )}
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+  <a
+    class="mt-4 flex min-h-11 items-center gap-2 pl-2 font-mono text-xs text-muted hover:text-accent focus-visible:text-accent"
+    data-dictionary
+    href={(current === 'intro' ? '' : pageUrl(locale, root)) + '#glossary'}
+  >
+    <Icon name="book" /> {t(locale).glossary}
+  </a>
+</ReadingSidebar>
 <script>
+  import { initFavorites } from '../../lib/favorites';
   import { initContents } from '../../lib/chapter-contents';
   initContents();
+  initFavorites();
 </script>

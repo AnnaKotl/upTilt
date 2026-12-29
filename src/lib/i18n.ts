@@ -5,6 +5,15 @@ export const messages = {
     home: 'До початку',
     knowledge: 'База знань',
     contents: 'Зміст',
+    favorites: 'Обране',
+    emptyFavorites: 'Натисни шпильку біля назви уроку, щоб зберегти його тут.',
+    removeFavorite: 'Прибрати з обраного',
+    addFavorite: 'Додати в обране',
+    readingStates: [
+      'Не розпочато',
+      'Відкрито',
+      'Переглянуто до кінця',
+    ] as const,
     glossary: 'Словничок',
     next: 'Далі',
     related: 'Пов’язана тема',
@@ -35,6 +44,11 @@ export const messages = {
     home: 'Back to start',
     knowledge: 'Knowledge base',
     contents: 'Contents',
+    favorites: 'Favourites',
+    emptyFavorites: 'Use the pin beside a lesson title to save it here.',
+    removeFavorite: 'Remove from favourites',
+    addFavorite: 'Add to favourites',
+    readingStates: ['Not started', 'Opened', 'Viewed to the end'] as const,
     glossary: 'Glossary',
     next: 'Next',
     related: 'Related topic',
@@ -61,7 +75,7 @@ export const messages = {
     designText: 'Early visual directions. Your selection can be changed.',
     author: 'Created by Anna Kotlyar',
   },
-} as const satisfies Record<Locale, Record<string, string>>;
+} as const satisfies Record<Locale, Record<string, string | readonly string[]>>;
 export function t(locale: Locale) {
   return messages[locale];
 }
