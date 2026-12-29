@@ -4,10 +4,11 @@ import { t, type Locale } from '../../lib/i18n';
 const { id, locale, title } = Astro.props as {
   id: string;
   locale: Locale;
-  title: string;
+  title?: string;
 };
-const add = t(locale).addFavorite + ' · ' + title;
-const remove = t(locale).removeFavorite + ' · ' + title;
+const suffix = title ? ' · ' + title : '';
+const add = t(locale).addFavorite + suffix;
+const remove = t(locale).removeFavorite + suffix;
 ---
 
 <button

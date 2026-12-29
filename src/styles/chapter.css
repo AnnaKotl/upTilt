@@ -72,21 +72,38 @@
 .nested .chapter-state {
   margin-left: var(--indent);
 }
-[data-mark] {
-  position: relative;
-  margin-right: auto;
-  width: var(--tap);
+@media (width < 40rem) {
+  .chapter .crumb:first-child {
+    flex-basis: 100%;
+    padding-right: calc(2 * var(--tap));
+  }
 }
-[data-mark]::after {
+.lesson-actions button {
+  width: var(--tap);
+  height: var(--tap);
+}
+.lesson-actions button::after {
   content: attr(aria-label);
   position: absolute;
   bottom: 100%;
-  left: 0;
+  right: 0;
   white-space: nowrap;
   opacity: 0;
 }
-[data-mark]:is(:hover, :focus-visible)::after {
+@media (max-width: 760px) {
+  .lesson-actions button::after {
+    top: 100%;
+    bottom: auto;
+  }
+}
+.lesson-actions button:focus-visible::after {
   opacity: 1;
+}
+@media (hover: hover) {
+  .lesson-actions button:hover::after {
+    opacity: 1;
+    transition-delay: 200ms;
+  }
 }
 [data-mark][aria-pressed='true'] {
   color: var(--completed);

@@ -5,6 +5,21 @@ test('pins share reading state across languages, the sidebar and the phone drawe
 }) => {
   await page.goto('uk/knowledge/simulators/catalog/');
   await expect(page.locator('#liftoff + #micro-drones')).toHaveCount(1);
+  await expect(page.locator('[data-references]')).toHaveCount(0);
+  const actions = page.locator('article .lesson-actions');
+  await expect(actions.locator('[data-mark] + [data-pin]')).toBeInViewport();
+  const read = actions.locator('[data-mark]');
+  await read.focus();
+  await expect(read).toHaveAccessibleName('Позначити переглянутим');
+  await read.press('Enter');
+  await expect(read).toHaveAccessibleName('Позначити відкритим');
+  await page.keyboard.press('Tab');
+  await expect(actions.locator('[data-pin]')).toBeFocused();
+  await expect(actions.locator('[data-pin]')).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  );
+  await read.press('Enter');
   await page.locator('#liftoff h3').click();
   await page.locator('article [data-pin]').click();
   const mark = page.locator('[data-mark]');

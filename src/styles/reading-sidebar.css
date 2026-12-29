@@ -74,8 +74,7 @@
 .chapter-row :focus-visible {
   outline-offset: -2px;
 }
-[data-sidebar] button,
-[data-mark] {
+[data-sidebar] button {
   display: grid;
   place-items: center;
   min-height: var(--tap);
@@ -131,9 +130,11 @@
 .chapter-state:is(:hover, :focus-visible) span {
   border-color: var(--accent);
 }
-.chapter-tip,
-[data-mark]::after {
+.chapter-tip {
   position: fixed;
+}
+.chapter-tip,
+.lesson-actions button::after {
   pointer-events: none;
   font: 12px/1.4 var(--font-mono);
   color: var(--ink);

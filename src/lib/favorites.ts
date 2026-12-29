@@ -13,7 +13,7 @@ export function initFavorites(
       button.setAttribute('aria-pressed', String(active));
       const label = (active ? button.dataset.remove : button.dataset.add)!;
       button.setAttribute('aria-label', label);
-      button.title = label;
+      if (button.closest('[data-sidebar]')) button.title = label;
       button.disabled = false;
     }
     onChange?.(selected);

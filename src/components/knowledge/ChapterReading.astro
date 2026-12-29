@@ -56,14 +56,33 @@ const moved =
 </script>}
 <div class="reading-page chapter">
   <article class="min-w-0">
-    <div class="flex items-start justify-between gap-3">
+    <div class="relative flex items-start justify-between gap-3">
       <KnowledgeCrumbs {locale} {trail} />
-      <div class="-my-2">
-        <Pin
-          {locale}
-          id={root + ':' + current}
-          title={note?.title[i] ?? topic.title[locale]}
-        />
+      <div class="lesson-actions relative flex shrink-0 max-sm:absolute max-sm:top-0 max-sm:right-0">
+        <button
+          type="button"
+          data-mark
+          class="inline-grid place-items-center cursor-pointer text-muted hover:text-accent transition-colors"
+          aria-pressed="false"
+          disabled
+          aria-label={text.markViewed}
+          data-done={text.markViewed}
+          data-undo={text.markOpened}
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="m7 12 3 3 7-7" />
+          </svg>
+        </button>
+        <Pin {locale} id={root + ':' + current} />
       </div>
     </div>
     <h1>{note?.title[i] ?? topic.title[locale]}</h1>
@@ -127,45 +146,25 @@ const moved =
       )}
     </div>
     {!note && <ChapterGlossary {locale} rows={terms} />}
-    <footer
-      class="mt-12 flex flex-wrap items-center justify-end gap-x-5 gap-y-2 font-mono text-xs text-muted"
-      aria-label={
-        locale === 'uk' ? 'Джерела й прогрес' : 'Sources and progress'
-      }
-      data-references
-    >
-      <button
-        data-mark
-        disabled
-        aria-label={text.markViewed}
-        data-done={text.markViewed}
-        data-undo={text.markOpened}
+    {references.length > 0 && (
+      <footer
+        class="mt-12 flex flex-wrap items-center justify-end gap-x-5 gap-y-2 font-mono text-xs text-muted"
+        aria-label={locale === 'uk' ? 'Джерела' : 'Sources'}
+        data-references
       >
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="9" />
-          <path d="m7 12 3 3 7-7" />
-        </svg>
-      </button>
-      {references.map((source) => (
-        <a
-          class="inline-flex min-h-11 items-center gap-1"
-          href={source.url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {source.label}
-          <LinkArrow external />
-        </a>
-      ))}
-    </footer>
+        {references.map((source) => (
+          <a
+            class="inline-flex min-h-11 items-center gap-1"
+            href={source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {source.label}
+            <LinkArrow external />
+          </a>
+        ))}
+      </footer>
+    )}
   </article>
   <ChapterContents {locale} {root} {current} {entries} />
 </div>

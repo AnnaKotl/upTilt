@@ -87,7 +87,8 @@ test('intro progress distinguishes a glossary jump, viewing the end and manual u
   await page.goto('uk/knowledge/anatomy/#glossary');
   const intro = page.locator('[data-id="intro"]');
   const mark = page.locator('[data-mark]');
-  await expect(mark).toBeInViewport();
+  await expect(page.locator('#glossary')).toBeInViewport();
+  await expect(mark).not.toBeInViewport();
   await expect(intro).toHaveAttribute('data-state', '1');
   await expect(page.locator('[data-id="frame"]')).toHaveAttribute(
     'data-state',
@@ -101,11 +102,17 @@ test('intro progress distinguishes a glossary jump, viewing the end and manual u
     await atTop;
   });
   await expect(page.locator('h1')).toBeInViewport();
-  await mark.scrollIntoViewIfNeeded();
+  await expect(mark).toBeInViewport();
+  await page
+    .locator('[data-reading-end]')
+    .evaluate((end) =>
+      end.scrollIntoView({ block: 'center', behavior: 'instant' }),
+    );
   await expect(mark).toHaveAttribute('aria-pressed', 'true');
   await expect(intro).toHaveAttribute('data-state', '2');
   await expect(page.locator('[data-total]')).toHaveText('1');
   await mark.click();
+  await expect(mark).toHaveAttribute('aria-pressed', 'false');
   await expect(intro).toHaveAttribute('data-state', '1');
   await page.goto('en/knowledge/anatomy/');
   await expect(intro).toHaveAttribute('data-state', '1');

@@ -14,24 +14,28 @@ const parent = crumbs.at(-2)!;
   class="crumbs"
   aria-label={locale === 'uk' ? 'Навігаційний шлях' : 'Breadcrumbs'}
 >
-  <a
-    class="plain-back"
-    href={pageUrl(locale, parent.path)}
-    aria-label={t(locale).back + ' · ' + parent.title}
-  >
-    <Icon name="back" />
-    <span class="hint" aria-hidden="true">
-      {t(locale).back} · {parent.title}
-    </span>
-  </a>
   {crumbs.map(({ title, path }, i) => (
-    <>
-      {i > 0 && <span aria-hidden="true">/</span>}
+    <span class="crumb">
+      {i === 0 && (
+        <a
+          class="plain-back"
+          href={pageUrl(locale, parent.path)}
+          aria-label={t(locale).back + ' · ' + parent.title}
+        >
+          <Icon name="back" />
+          <span class="hint" aria-hidden="true">
+            {t(locale).back} · {parent.title}
+          </span>
+        </a>
+      )}
       {i === crumbs.length - 1 ? (
         <span aria-current="page">{title}</span>
       ) : (
-        <a href={pageUrl(locale, path)}>{title}</a>
+        <>
+          <a href={pageUrl(locale, path)}>{title}</a>
+          <span aria-hidden="true">/</span>
+        </>
       )}
-    </>
+    </span>
   ))}
 </nav>

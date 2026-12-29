@@ -56,6 +56,13 @@
   font: 500 0.82rem/1.6 var(--font-mono);
   color: var(--muted);
 }
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .crumbs a:is(:hover, :focus-visible) {
   color: var(--accent);
 }
