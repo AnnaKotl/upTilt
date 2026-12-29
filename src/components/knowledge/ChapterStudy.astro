@@ -1,4 +1,6 @@
 ---
+import RatingNote from './RatingNote.astro';
+import NoteStudy from './NoteStudy.astro';
 import RadioGuide from './RadioGuide.astro';
 import type { Locale } from '../../lib/i18n';
 import type { Topic } from '../../data/topics';
@@ -9,7 +11,7 @@ import SimulatorComparison from './SimulatorComparison.astro';
 import SimulatorExercises from './SimulatorExercises.astro';
 import LinkArrow from '../ui/LinkArrow.vue';
 import { firmwareMedia, inavNote } from '../../data/firmware-media';
-import { simulators } from '../../data/simulators';
+import { simulators, accessLabels, goals } from '../../data/simulators';
 
 import SimulatorStudy from './studies/SimulatorStudy.vue';
 import ForceStudy from './studies/ForceStudy.vue';
@@ -34,6 +36,7 @@ const screens =
     : [];
 ---
 
+{note && <NoteStudy {locale} id={topic.id + '/' + note.id} />}
 {!note && topic.id === 'simulators' && <SimulatorStudy {locale} client:load />}
 {!note && topic.id === 'fundamentals' && <ForceStudy {locale} client:load />}
 {!note && topic.id === 'equipment' && <EquipmentStudy {locale} client:load />}
@@ -80,14 +83,26 @@ const screens =
   </section>
 )}
 
-{note?.block === 'catalog' && (
-  <>
-    <SimulatorComparison {locale} />
-    <MediaGallery
-      locale={locale}
-      items={simulators}
-      title={uk ? 'Віртуальні середовища' : 'Virtual environments'}
-    />
-  </>
-)}
+{note?.block === 'catalog' && <SimulatorComparison {locale} />}
+{note?.block === 'game' &&
+  simulators
+    .filter((game) => game.id === note.id)
+    .map((game) => (
+      <>
+        <div class="flex items-center justify-between gap-2 font-mono text-sm text-muted">
+          <span>
+            {game.platforms.join(' / ')} · {accessLabels[game.access][locale]} ·{' '}
+            {game.goals.map((g) => goals[g][uk ? 0 : 1]).join(' / ')}
+          </span>
+          <RatingNote {uk} />
+        </div>
+        {game.previews.length > 0 && (
+          <MediaGallery
+            {locale}
+            items={[game]}
+            title={uk ? 'Як виглядає політ' : 'Flight preview'}
+          />
+        )}
+      </>
+    ))}
 {note?.block === 'practice' && <SimulatorExercises {locale} />}

@@ -1,3 +1,4 @@
+import { videoPathNotes, osdNotes, extraTerms } from './notes/video';
 import { radioTerms } from '../radio-study';
 import { lesson, term, type ChapterContent } from '../chapter';
 import { studyTitles } from '../study-titles';
@@ -29,6 +30,7 @@ export const video: ChapterContent = {
         'Окуляри й монітор виконують ту саму роль у цьому ланцюгу: показують кадр. Приймач може бути вбудований в екран або стояти окремо.',
         'Goggles and monitors serve the same purpose in this chain: they show the received picture. The receiver may be built into the display or separate.',
       ],
+      { children: videoPathNotes },
     ),
     lesson(
       'osd',
@@ -41,9 +43,11 @@ export const video: ChapterContent = {
         'Вольти описують напругу. Позначка mAh у полі витраченого заряду — це оцінка кількості заряду, що пройшов через коло.',
         'Volts measure voltage. When mAh is shown for charge used, it estimates how much charge has passed through the circuit.',
       ],
+      { children: osdNotes },
     ),
   ],
   terms: [
+    ...extraTerms,
     ...radioTerms
       .filter(({ id }) => id === 'VTX' || id === 'VRX')
       .map((item) => ({ ...item, code: item.id, lesson: 'video-path' })),

@@ -70,6 +70,15 @@ export function knowledgeRecords(): CustomRecord[] {
           if (node.id === 'menu')
             extra.push(...menuGuide.map((m) => m.title + ' ' + m.note[i]));
         }
+        if (node.block === 'game') {
+          const item = simulators.find((game) => game.id === node.id)!;
+          extra.push(
+            ...item.goals.map((goal) => goals[goal][i]),
+            item.platforms.join(' / '),
+            accessLabels[item.access][locale],
+            ...item.previews.map((p) => p.caption[locale]),
+          );
+        }
         const ancestors = [
           category,
           ...trail.slice(0, -1).map((n) => n.title[i]),
@@ -111,22 +120,7 @@ export function knowledgeRecords(): CustomRecord[] {
               { anchor: item.id },
             );
         }
-        if (node.block === 'catalog') {
-          for (const item of simulators)
-            add(
-              path,
-              item.name,
-              [...ancestors, node.title[i]],
-              [
-                item.description[locale],
-                ...item.goals.map((goal) => goals[goal][i]),
-                item.platforms.join(' / '),
-                accessLabels[item.access][locale],
-                ...item.previews.map((p) => p.caption[locale]),
-              ],
-              { anchor: item.id },
-            );
-        } else if (node.block === 'practice') {
+        if (node.block === 'practice') {
           for (const item of simulatorExercises)
             add(
               path,

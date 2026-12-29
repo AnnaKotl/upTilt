@@ -1,3 +1,10 @@
+import {
+  channelsNotes,
+  frequencyNotes,
+  reflectionNotes,
+  electricityNotes,
+  extraTerms,
+} from './notes/radio';
 import { lesson, type ChapterContent } from '../chapter';
 import { radioTerms, radioReferencesFor } from '../radio-study';
 
@@ -27,6 +34,7 @@ export const radio: ChapterContent = {
         'На тренуванні в залі зображення на мить розсипалось. Чи пропустив коптер команду? За самим відео цього визначити не можна. Потрібні окремі дані про канал керування.',
         'During indoor practice the picture broke up briefly. Did the drone miss a command? Video alone cannot tell us. We need separate evidence about the control link.',
       ],
+      { children: channelsNotes },
     ),
     lesson(
       'waves',
@@ -52,7 +60,7 @@ export const radio: ChapterContent = {
               '1 кГц = 1 000 Гц, 1 МГц = 1 000 кГц, 1 ГГц = 1 000 МГц. Позначення к, М і Г лише змінюють масштаб одиниці.',
               '1 kHz = 1,000 Hz, 1 MHz = 1,000 kHz, and 1 GHz = 1,000 MHz. The prefixes change the scale of the same unit.',
             ],
-            { publishedPath: 'frequency' },
+            { children: frequencyNotes, publishedPath: 'frequency' },
           ),
           lesson(
             'wavelength',
@@ -119,7 +127,7 @@ export const radio: ChapterContent = {
               'Якщо до приймача доходять кілька копій хвилі різними шляхами, їхні поля накладаються. Це явище називають багатопроменевим поширенням.',
               'When copies of a wave reach a receiver along different paths, their fields add together. This is called multipath propagation.',
             ],
-            { publishedPath: 'waves/reflection' },
+            { children: reflectionNotes, publishedPath: 'waves/reflection' },
           ),
         ],
       },
@@ -135,7 +143,11 @@ export const radio: ChapterContent = {
         'Для омічного резистора U = I × R. Якщо опір становить 10 Ом, а напруга 5 В, через резистор тече 0,5 А.',
         'For an ohmic resistor, V = I × R. A 5 V potential difference across a 10 Ω resistor produces a current of 0.5 A.',
       ],
+      { children: electricityNotes },
     ),
   ],
-  terms: radioTerms.map((item) => ({ ...item, code: item.id })),
+  terms: [
+    ...radioTerms.map((item) => ({ ...item, code: item.id })),
+    ...extraTerms,
+  ],
 };

@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import {
+  frameTimes,
   nominalPack,
   rollAt,
   sampleAt,
@@ -35,4 +36,14 @@ it('limits the monitor travel at the edges of each stick', () => {
   expect([0, 10, 50, 90, 120].map((x) => stickPosition(x, 100))).toEqual([
     -100, -100, 0, 100, 100,
   ]);
+});
+
+it('keeps six positive frame times over the same 100 ms window', () => {
+  for (let delay = 0; delay <= 25; delay++) {
+    const ticks = frameTimes(delay);
+    expect(ticks).toHaveLength(7);
+    expect(ticks[6] - ticks[0]).toBe(100);
+    expect(ticks[3] - ticks[2]).toBeCloseTo(100 / 6 + delay);
+    expect(ticks.slice(1).every((t, i) => t > ticks[i])).toBe(true);
+  }
 });

@@ -1,3 +1,4 @@
+import { cellsNotes, capacityNotes, extraTerms } from './notes/power';
 import { lesson, term, type ChapterContent } from '../chapter';
 import { studyTitles } from '../study-titles';
 
@@ -32,6 +33,7 @@ export const power: ChapterContent = {
         'Дві однакові комірки з номінальною напругою 3,7 В дають 7,4 В номінально у збірці 2S. Номінальна напруга є довідковим значенням і відрізняється від поточної.',
         'Two identical 3.7 V nominal cells give a nominal 7.4 V in a 2S pack. Nominal voltage is a reference value and differs from the live reading.',
       ],
+      { children: cellsNotes },
     ),
     lesson(
       'capacity',
@@ -44,9 +46,11 @@ export const power: ChapterContent = {
         'Коли струм зростає, напруга на клемах може просісти через внутрішній опір батареї. Після зменшення навантаження напруга частково відновлюється.',
         'When current increases, terminal voltage can sag because of the battery’s internal resistance. Voltage can recover partly when the load drops.',
       ],
+      { children: capacityNotes },
     ),
   ],
   terms: [
+    ...extraTerms,
     term(
       'series',
       'cells',

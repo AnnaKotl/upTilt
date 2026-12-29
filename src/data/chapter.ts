@@ -12,9 +12,10 @@ export interface Lesson {
   title: Bilingual;
   paragraphs: readonly Bilingual[];
   children?: readonly Lesson[];
+  next?: string;
   // Preserve a public address when the reading hierarchy changes.
   publishedPath?: string;
-  block?: 'catalog' | 'practice';
+  block?: 'catalog' | 'game' | 'practice';
   detail?: {
     reference: Source;
     figure?: 'wavelength';

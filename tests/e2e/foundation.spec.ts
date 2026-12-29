@@ -270,7 +270,10 @@ test('radio lessons keep their breadcrumb path when switching languages', async 
   await page.goto('uk/knowledge/');
   await page.getByRole('link', { name: /Радіозв’язок/ }).click();
   await page.getByRole('link', { name: 'Радіохвилі', exact: true }).click();
-  await page.getByRole('link', { name: 'Довжина хвилі', exact: true }).click();
+  await page
+    .locator('[data-chapter]')
+    .getByRole('link', { name: 'Довжина хвилі', exact: true })
+    .click();
   await expect(
     page.getByRole('heading', { name: 'Довжина хвилі' }),
   ).toBeVisible();
@@ -389,17 +392,22 @@ test('firmware and simulator galleries keep previews on-page and open sources in
   await page.keyboard.press('Escape');
   await expect(page.locator('#rating-note')).toBeHidden();
   await expect(page.locator('#liftoff figcaption')).toHaveCount(0);
-  await expect(page.locator('#liftoff .gallery-links')).toContainText(
-    /Steam · \d+% \(\d+\)/,
-  );
+  await expect(page.locator('#liftoff')).toContainText(/Steam · \d+% \(\d+\)/);
   await expect(
     page.getByRole('heading', { name: 'FPV Freerider' }),
   ).toBeVisible();
   await expect(page.locator('.gallery-frame iframe')).toHaveCount(0);
+  await page.getByRole('combobox', { name: 'Мета' }).selectOption('freestyle');
+  await page.locator('#uncrashed h3').click();
+  await expect(page).toHaveURL(/catalog\/uncrashed\/$/);
   await page.getByRole('button', { name: /Відтворити тут.*Uncrashed/ }).click();
   await expect(page.locator('.gallery-frame iframe')).toHaveAttribute(
     'src',
     /youtube-nocookie\.com\/embed\/FUo5vAgkB3g/,
+  );
+  await page.goBack();
+  await expect(page.getByRole('combobox', { name: 'Мета' })).toHaveValue(
+    'freestyle',
   );
   await page.getByLabel('Операційна система').selectOption('Linux');
   await expect(page.locator('#uncrashed')).toBeHidden();
@@ -407,13 +415,13 @@ test('firmware and simulator galleries keep previews on-page and open sources in
   await page
     .getByRole('combobox', { name: 'Доступ', exact: true })
     .selectOption('free');
-  await expect(page.locator('.gallery-entry:visible')).toHaveCount(1);
+  await expect(page.locator('.catalog-row:visible')).toHaveCount(1);
   await page
     .getByRole('combobox', { name: 'Мета', exact: true })
     .selectOption('indoor');
   await expect(page.locator('[data-none]')).toBeVisible();
   await page.getByRole('button', { name: 'Скинути фільтри' }).click();
-  await expect(page.locator('.gallery-entry:visible')).toHaveCount(7);
+  await expect(page.locator('.catalog-row:visible')).toHaveCount(7);
   await page.locator('.crumbs .plain-back').click();
   await page.getByRole('link', { name: 'Вправи в симуляторі' }).click();
   await expect(page.locator('#practice li')).toHaveCount(8);
@@ -450,8 +458,8 @@ test('Ukrainian search links to exact materials and keeps category context', asy
     .filter({ hasText: 'Micro Drones' })
     .first()
     .click();
-  await expect(page).toHaveURL(/catalog\/#micro-drones$/);
-  await expect(page.locator('#micro-drones')).toBeInViewport();
+  await expect(page).toHaveURL(/catalog\/micro-drones\/$/);
+  await expect(page.locator('h1')).toHaveText('Liftoff: Micro Drones');
   await page.goto('uk/knowledge/search/?q=wavelength');
   await expect(page.locator('.search-results li').first()).toContainText(
     'Довжина хвилі',

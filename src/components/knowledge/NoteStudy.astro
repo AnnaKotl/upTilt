@@ -1,0 +1,25 @@
+---
+import type { Locale } from '../../lib/i18n';
+import ChannelMonitor from './studies/ChannelMonitor.vue';
+import MixWeight from './studies/MixWeight.vue';
+import PropStudy from './studies/PropStudy.vue';
+import CellBalance from './studies/CellBalance.vue';
+import PhaseStudy from './studies/PhaseStudy.vue';
+import BodyAxes from './studies/BodyAxes.vue';
+import AspectStudy from './studies/AspectStudy.vue';
+import LogAlignment from './studies/LogAlignment.vue';
+import FramePacing from './studies/FramePacing.vue';
+import NetStudy from './studies/NetStudy.vue';
+const { locale, id } = Astro.props as { locale: Locale; id: string };
+---
+
+{id === 'equipment/monitor' && <ChannelMonitor {locale} client:load />}
+{id === 'firmware/signal-flow' && <MixWeight {locale} client:load />}
+{id === 'anatomy/prop-size' && <PropStudy {locale} client:load />}
+{id === 'power/cell-balance' && <CellBalance {locale} client:load />}
+{id === 'radio/phase' && <PhaseStudy {locale} client:load />}
+{id === 'fundamentals/body-frame' && <BodyAxes {locale} client:load />}
+{id === 'video/aspect' && <AspectStudy {locale} client:load />}
+{id === 'testing/align' && <LogAlignment {locale} client:load />}
+{id === 'simulators/pacing' && <FramePacing {locale} client:load />}
+{id === 'workbench/nets' && <NetStudy {locale} client:load />}

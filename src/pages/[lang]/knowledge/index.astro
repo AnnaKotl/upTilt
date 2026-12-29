@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import KnowledgeSearch from '../../../components/knowledge/KnowledgeSearch.astro';
+import Favorites from '../../../components/knowledge/Favorites.astro';
 import KnowledgeCore from '../../../components/knowledge/KnowledgeCore.astro';
 import Icon from '../../../components/ui/Icon.vue';
 import { locales, t, pageUrl, type Locale } from '../../../lib/i18n';
@@ -30,6 +31,7 @@ const locale = Astro.params.lang as Locale;
       <h1>{t(locale).knowledge}</h1>
     </div>
     <KnowledgeSearch {locale} placement="index" />
+    <Favorites {locale} />
     <KnowledgeCore locale={locale} />
   </section>
 </SiteLayout>

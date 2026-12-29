@@ -13,6 +13,7 @@ export const paths = {
   transmitter: 'M5 7h14l2 3-.7 10H3.7L3 10z',
   firmware: 'M5 5h14v14H5z',
   diagnostics: 'M3 5h18v13H3z M9 21h6m-3-3v3',
+  pin: 'M6 3h12v2l-2 1v5l3 3v1H5v-1l3-3V6L6 5ZM12 15v7',
   info: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5m-1.5-5H12m-1.5 5h3M12 7.6v.2',
   play: 'm8 5 12 7-12 7z',
   classify: 'M9 3h6v5H9z M12 8v4M5 16v-4h14v4M2 16h6v5H2zM16 16h6v5h-6z',

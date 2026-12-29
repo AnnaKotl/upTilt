@@ -1,6 +1,7 @@
 ---
 import { pageUrl, t, type Locale } from '../../lib/i18n';
 import type { Chapter, ChapterEntry } from '../../lib/chapters';
+import Pin from './Pin.astro';
 import KnowledgeCrumbs from './KnowledgeCrumbs.astro';
 import ChapterContents from './ChapterContents.astro';
 import ChapterGlossary from './ChapterGlossary.astro';
@@ -23,7 +24,11 @@ const trail = [
   ...(entry?.trail ?? []).map(({ title, path }) => ({ title: title[i], path })),
 ];
 const current = note?.id ?? 'intro';
-const next = entry ? entries[entry.position + 1] : first;
+const next = note?.next
+  ? chapter.byId.get(note.next)
+  : entry
+    ? entries[entry.position + 1]
+    : first;
 const related = note?.detail?.related
   ? chapter.byId.get(note.detail.related)
   : undefined;
@@ -51,7 +56,16 @@ const moved =
 </script>}
 <div class="reading-page chapter">
   <article class="min-w-0">
-    <KnowledgeCrumbs {locale} {trail} />
+    <div class="flex items-start justify-between gap-3">
+      <KnowledgeCrumbs {locale} {trail} />
+      <div class="-my-2">
+        <Pin
+          {locale}
+          id={root + ':' + current}
+          title={note?.title[i] ?? topic.title[locale]}
+        />
+      </div>
+    </div>
     <h1>{note?.title[i] ?? topic.title[locale]}</h1>
     <div class="reading-note lesson-body">
       {(note?.paragraphs ?? [chapter.intro]).map((p) => (
@@ -59,8 +73,25 @@ const moved =
       ))}
     </div>
     <slot />
+    <div data-reading-end></div>
+    {note?.children?.length && note.block !== 'catalog' ? (
+      <nav
+        class="mt-6 border-t border-line"
+        aria-label={i ? 'Subtopics' : 'Підтеми'}
+      >
+        {note.children.map((child) => (
+          <a
+            class="flex min-h-11 gap-3 items-center border-b border-line py-2 text-sm text-accent"
+            href={pageUrl(locale, chapter.byId.get(child.id)!.path)}
+          >
+            {child.title[i]}
+            <LinkArrow />
+          </a>
+        ))}
+      </nav>
+    ) : null}
     <div class="flex flex-wrap items-center gap-x-7 gap-y-1">
-      {next && (
+      {next && (!note?.children?.length || note.next) && (
         <a
           class="inline-flex min-h-11 items-center gap-2 font-mono text-sm text-accent"
           aria-label={text.next + ' · ' + next.lesson.title[i]}

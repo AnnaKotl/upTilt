@@ -57,3 +57,16 @@ export function sampleAt(second: number, gap: boolean) {
 export function stickPosition(offset: number, size: number) {
   return Math.round(Math.max(-100, Math.min(100, (offset / size - 0.5) * 250)));
 }
+
+// Add the delay to frame three and share it equally across the last three.
+export function frameTimes(delay: number) {
+  return [
+    0,
+    100 / 6,
+    200 / 6,
+    50 + delay,
+    400 / 6 + (2 * delay) / 3,
+    500 / 6 + delay / 3,
+    100,
+  ];
+}

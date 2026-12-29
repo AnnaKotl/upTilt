@@ -25,7 +25,7 @@
       .search-toggle,
       [data-topic-row],
       .crumbs,
-      .crumbs + h1,
+      .chapter > article > h1,
       .chapter-sidebar,
       .chapter > article > :is(div, section, a, footer),
       figure,
@@ -36,7 +36,7 @@
     animation: 420ms var(--ui-ease) calc(var(--step, 0) * var(--beat, 0ms))
       backwards var(--appear, none);
   }
-  .reading-page :is(.search-toggle, .crumbs + h1) {
+  .reading-page :is(.search-toggle, .chapter > article > h1) {
     --step: 1;
   }
   .reading-page :is(.lesson-body, .chapter-sidebar) {

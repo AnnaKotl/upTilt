@@ -1,3 +1,9 @@
+import {
+  forcesNotes,
+  axesNotes,
+  feedbackNotes,
+  extraTerms,
+} from './notes/fundamentals';
 import { lesson, term, type ChapterContent } from '../chapter';
 
 export const fundamentals: ChapterContent = {
@@ -27,6 +33,7 @@ export const fundamentals: ChapterContent = {
         'У нерухомому горизонтальному зависанні сумарна тяга врівноважує силу тяжіння. Вертикальне прискорення виникає, коли сума вертикальних сил відмінна від нуля.',
         'In a stationary, level hover, total thrust balances weight. The quad accelerates vertically when the net vertical force is non-zero.',
       ],
+      { children: forcesNotes },
     ),
     lesson(
       'axes',
@@ -39,6 +46,7 @@ export const fundamentals: ChapterContent = {
         'Коли коптер нахиляється вперед, сумарна тяга також нахиляється. Її горизонтальна складова створює прискорення вперед, якщо переважає опір повітря.',
         'When a quad tilts forward, its total thrust tilts too. The horizontal component accelerates the quad forward if it exceeds drag.',
       ],
+      { children: axesNotes },
     ),
     lesson(
       'feedback',
@@ -51,9 +59,11 @@ export const fundamentals: ChapterContent = {
         'Цей цикл повторюється: команда, вимірювання, поправка. Так зворотний зв’язок працює і в термостаті, хоча вимірювана величина там інша.',
         'The cycle repeats: command, measurement and correction. A thermostat uses the same feedback principle with a different measured quantity.',
       ],
+      { children: feedbackNotes },
     ),
   ],
   terms: [
+    ...extraTerms,
     term(
       'thrust',
       'forces',

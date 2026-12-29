@@ -1,0 +1,41 @@
+---
+import Icon from '../ui/Icon.vue';
+import type { Locale } from '../../lib/i18n';
+const { id, locale, title } = Astro.props as {
+  id: string;
+  locale: Locale;
+  title: string;
+};
+const add =
+  (locale === 'uk' ? 'Додати в обране' : 'Add to favourites') + ' · ' + title;
+const remove =
+  (locale === 'uk' ? 'Прибрати з обраного' : 'Remove from favourites') +
+  ' · ' +
+  title;
+---
+
+<button
+  type="button"
+  disabled
+  data-pin={id}
+  data-add={add}
+  data-remove={remove}
+  aria-label={add}
+  aria-pressed="false"
+  class="min-h-11 min-w-8 inline-grid place-items-center cursor-pointer text-muted hover:text-accent aria-pressed:text-accent transition-colors"
+>
+  <Icon name="pin" />
+</button>
+<script>
+  import { initFavorites } from '../../lib/favorites';
+  initFavorites();
+</script>
+<style>
+  button[aria-pressed='true'] svg {
+    fill: color-mix(in srgb, currentColor 38%, transparent);
+  }
+  button svg {
+    width: 19px;
+    transform: rotate(35deg);
+  }
+</style>

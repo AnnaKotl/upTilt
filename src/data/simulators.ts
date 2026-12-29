@@ -6,7 +6,7 @@ const screenshot = (id: number, file: string) =>
   id +
   '/' +
   file;
-const site = { uk: 'Сайт', en: 'Website' };
+const site = 'Liftoff';
 
 export const accessLabels = {
   paid: { uk: 'Платний', en: 'Paid' },
@@ -21,6 +21,7 @@ export const goals = {
 } as const;
 type Focus = keyof typeof goals;
 export interface Simulator extends MediaEntry {
+  prompt: readonly [string, string];
   goals: Focus[];
   platforms: string[];
   access: keyof typeof accessLabels;
@@ -28,6 +29,10 @@ export interface Simulator extends MediaEntry {
 export const simulators: Simulator[] = [
   {
     id: 'liftoff',
+    prompt: [
+      'Для першого порівняння залиш ту саму трасу та камеру. Подумки простеж маршрут від старту до третіх воріт. Після трьох кіл зміни віртуальну модель і відзнач, перед якими воротами довелося почати поворот раніше.',
+      'Keep the course and camera the same. Trace the line from the start to gate three. After three laps, switch virtual builds and note which turn you had to start earlier.',
+    ],
     platforms: ['Windows', 'macOS', 'Linux'],
     access: 'paid',
     name: 'Liftoff: FPV Drone Racing',
@@ -61,6 +66,10 @@ export const simulators: Simulator[] = [
   },
   {
     id: 'uncrashed',
+    prompt: [
+      'Для фристайлу знайди дві помітні опори й облети їх вісімкою. Повтори її у зворотному напрямку. Якщо один бік виходить ширшим, порівняй момент, коли починаєш другий поворот.',
+      'For freestyle, pick two visible landmarks and fly a figure eight. Reverse the pattern. If one loop is wider, compare when you begin the second turn.',
+    ],
     platforms: ['Windows', 'macOS'],
     access: 'paid',
     name: 'Uncrashed: FPV Drone Simulator',
@@ -88,6 +97,10 @@ export const simulators: Simulator[] = [
   },
   {
     id: 'micro-drones',
+    prompt: [
+      'У кімнаті обери дверний отвір і предмет за ним. Перетни отвір так, щоб предмет залишався в центрі кадру. Порівняй ширину підходу, коли починаєш збоку й коли летиш прямо.',
+      'Pick a doorway and an object beyond it. Keep the object centred as you cross the doorway. Compare the room you need for a side approach and a straight one.',
+    ],
     platforms: ['Windows', 'macOS', 'Linux'],
     access: 'paid',
     name: 'Liftoff: Micro Drones',
@@ -109,6 +122,10 @@ export const simulators: Simulator[] = [
   },
   {
     id: 'skydive',
+    prompt: [
+      'Спершу перевір, чи гра бачить чотири осі пульта. У вільному польоті вибери два орієнтири, зроби розворот між ними й повтори його з меншою швидкістю. Де вдалося точніше вийти на пряму?',
+      'Check that all four axes register. In free flight, pick two landmarks, turn between them and repeat more slowly. Which attempt left you better aligned with the straight?',
+    ],
     platforms: ['Windows', 'macOS', 'Linux'],
     access: 'free',
     name: 'FPV SkyDive',
@@ -131,6 +148,10 @@ export const simulators: Simulator[] = [
   },
   {
     id: 'velocidrone',
+    prompt: [
+      'На короткій трасі запиши час п’яти чистих кіл. Різниця між найдовшим і найкоротшим колом покаже, наскільки стабільно ти проходиш трасу. Окремо порахуй пропуски воріт.',
+      'Record five clean laps on a short course. The difference between the slowest and fastest times shows the spread. Count missed gates separately.',
+    ],
     platforms: ['Windows', 'macOS', 'Linux'],
     access: 'paid',
     name: 'VelociDrone',
@@ -140,9 +161,9 @@ export const simulators: Simulator[] = [
       en: 'Compare timed laps. The developer describes separate calculations for propeller thrust and frame drag.',
     },
     links: [
-      { label: site, url: 'https://www.velocidrone.com/shop' },
+      { label: 'VelociDrone', url: 'https://www.velocidrone.com/shop' },
       {
-        label: { uk: 'Аеродинаміка', en: 'Aerodynamics' },
+        label: 'VelociDrone · Physics',
         url: 'https://www.velocidrone.com/features',
       },
     ],
@@ -155,6 +176,10 @@ export const simulators: Simulator[] = [
   },
   {
     id: 'freerider',
+    prompt: [
+      'У демо перевір сумісність із пультом і те, чи легко розрізняти перешкоди. Якщо реакція повільна, врахуй обмеження демо, перш ніж змінювати профіль пульта.',
+      'Use the demo to check controller support and whether obstacles are easy to see. Consider the deliberately slow response before changing your radio profile.',
+    ],
     platforms: ['Windows', 'macOS', 'Linux'],
     access: 'demo',
     name: 'FPV Freerider',
@@ -175,6 +200,10 @@ export const simulators: Simulator[] = [
   },
   {
     id: 'ufds',
+    prompt: [
+      'Перед вибором переглянь опис вмісту й системні вимоги у Steam. Якщо тобі потрібна спокійна перша вправа в кімнаті, у каталозі є окрема добірка «У приміщенні».',
+      'Read the content description and system requirements on Steam first. For a quiet indoor introduction, use the Indoor filter in the catalog.',
+    ],
     name: 'Ukrainian Fight Drone Simulator',
     platforms: ['Windows'],
     access: 'paid',

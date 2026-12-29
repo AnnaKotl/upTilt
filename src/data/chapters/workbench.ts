@@ -1,3 +1,4 @@
+import { boardsNotes, jointsNotes, extraTerms } from './notes/workbench';
 import { lesson, term, type ChapterContent } from '../chapter';
 import { studyTitles } from '../study-titles';
 
@@ -32,6 +33,7 @@ export const workbench: ChapterContent = {
         'Електрична схема показує логічні зв’язки, а креслення плати — фізичне розташування деталей і доріжок. Це два різні види одного кола.',
         'A schematic shows logical connections. A board layout shows the physical positions of components and traces. Both describe the same circuit.',
       ],
+      { children: boardsNotes },
     ),
     lesson(
       'joints',
@@ -44,9 +46,11 @@ export const workbench: ChapterContent = {
         'Навчитись розрізняти майданчик, доріжку та вивід зручно на окремій навчальній платі. Мультиметр у режимі прозвонювання допомагає перевірити неперервність на знеструмленій платі.',
         'A practice board is a good place to learn to identify pads, traces and leads. A multimeter’s continuity mode can check for a connection on an unpowered board.',
       ],
+      { children: jointsNotes },
     ),
   ],
   terms: [
+    ...extraTerms,
     term(
       'PCB',
       'boards',

@@ -23,6 +23,15 @@ export function initContents() {
       .map((row) => row.dataset.id!),
   );
   initReadingProgress(nav, rows, drawer, media);
+  const revealCurrent = () => {
+    const current = nav.querySelector<HTMLElement>('[aria-current]')!;
+    const scroller = drawer.open ? drawer : sidebar;
+    const offset =
+      current.getBoundingClientRect().top -
+      scroller.getBoundingClientRect().top;
+    if (offset > scroller.clientHeight - 55 || offset < 0)
+      scroller.scrollTop += offset - scroller.clientHeight / 2;
+  };
   let timer = 0;
   function hide() {
     window.clearTimeout(timer);
@@ -68,10 +77,12 @@ export function initContents() {
     (media.matches ? drawer : sidebar).append(nav);
   };
   layout();
+  if (!media.matches) revealCurrent();
   media.addEventListener('change', layout);
   trigger.disabled = false;
   trigger.onclick = () => {
     drawer.showModal();
+    revealCurrent();
     trigger.setAttribute('aria-expanded', 'true');
     close.focus({ preventScroll: true });
   };

@@ -1,3 +1,8 @@
+import {
+  repeatableCheckNotes,
+  readingALogNotes,
+  extraTerms,
+} from './notes/testing';
 import { lesson, term, type ChapterContent } from '../chapter';
 
 export const testing: ChapterContent = {
@@ -27,6 +32,7 @@ export const testing: ChapterContent = {
         'Приклад запису після трьох спроб: «У профілі A щоразу рухається смуга тангажу, смуга газу стоїть». Повтори з іншою копією профілю, змінивши лише призначення осі. Додай обидва результати й знімок екрана. Це дає змогу перевірити припущення про профіль, навіть якщо причина ще невідома.',
         'A note after three attempts might read “With profile A the pitch bar moves every time and the throttle bar stays still.” Repeat with a copy of the profile, changing only the axis assignment. Include both results and a screenshot so someone else can test the profile hypothesis.',
       ],
+      { children: repeatableCheckNotes },
     ),
     lesson(
       'reading-a-log',
@@ -40,6 +46,7 @@ export const testing: ChapterContent = {
         'Imagine a practice recording lasting 20 seconds with no samples for one axis between seconds 8 and 10. Mark that interval as missing data. Zero would be a measured value. The gap alone cannot tell you where the stick was.',
       ],
       {
+        children: readingALogNotes,
         detail: {
           reference: {
             label: 'PX4 · Flight Reporting',
@@ -50,6 +57,7 @@ export const testing: ChapterContent = {
     ),
   ],
   terms: [
+    ...extraTerms,
     term(
       'preconditions',
       'repeatable-check',

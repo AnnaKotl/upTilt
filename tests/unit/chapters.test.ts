@@ -51,12 +51,41 @@ it('indexes moved material under its lesson in both languages', () => {
     for (const path of [
       'equipment/radios/',
       'equipment/controls/menu/',
-      'simulators/catalog/#ufds',
+      'simulators/catalog/ufds/',
       'firmware/betaflight/#betaflight-app',
       'firmware/edgetx/#edgetx-interface',
       'firmware/versions-and-backups/#inav',
     ]) {
       expect(indexed.has(pageUrl(locale, 'knowledge') + path)).toBe(true);
     }
+  }
+});
+
+it.each(chapters)(
+  'connects deeper notes to real branches and stable public URLs in $root',
+  (chapter) => {
+    const nested = chapter.entries.filter((entry) => entry.parent);
+    expect(nested.length).toBeGreaterThanOrEqual(3);
+    for (const entry of nested) {
+      expect(chapter.byId.get(entry.parent!)?.lesson.children).toContain(
+        entry.lesson,
+      );
+      if (!entry.lesson.publishedPath)
+        expect(entry.trail.at(-2)?.path).toBe(
+          chapter.byId.get(entry.parent!)?.path,
+        );
+    }
+  },
+);
+
+it('keeps each simulator pinnable, with a route back to the first laps', () => {
+  const sims = chapterEntries('simulators').filter(
+    (entry) => entry.lesson.block === 'game',
+  );
+  expect(sims).toHaveLength(7);
+  for (const entry of sims) {
+    expect(entry.parent).toBe('catalog');
+    expect(entry.lesson.next).toBe('first-laps');
+    expect(entry.sources.length).toBeGreaterThan(0);
   }
 });

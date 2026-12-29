@@ -1,0 +1,13 @@
+---
+import InfoNote from '../ui/InfoNote.astro';
+const { uk } = Astro.props as { uk: boolean };
+---
+
+<InfoNote
+  id="rating-note"
+  label={uk ? 'Як читати оцінки й вимоги' : 'About ratings and requirements'}
+>
+  {uk
+    ? 'Дані на 29.12.2026. Steam показує частку позитивних відгуків за попередні 30 днів, itch.io — загальну оцінку. У дужках — кількість відгуків за відповідний період. Оцінки стосуються гри загалом. Функції й фізику описано за даними розробників. Перед купівлею звір вимоги до системи й пульта.'
+    : 'Data checked on 29 Dec 2026. Steam shows the share of positive reviews over the previous 30 days. The itch.io rating is all-time. Brackets show the number of reviews in each period. Ratings refer to the whole game. Features and physics follow developer descriptions. Check system and controller requirements before purchase.'}
+</InfoNote>

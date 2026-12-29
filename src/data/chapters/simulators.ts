@@ -1,3 +1,10 @@
+import {
+  firstLapsNotes,
+  flightModesNotes,
+  practiceNotes,
+  extraTerms,
+} from './notes/simulators';
+import { simulators as games } from '../simulators';
 import { lesson, term, type ChapterContent } from '../chapter';
 
 export const simulators: ChapterContent = {
@@ -9,20 +16,38 @@ export const simulators: ChapterContent = {
     topic: 'equipment',
     label: ['Стіки й осі пульта', 'Sticks and axes'],
   },
-  reading: [
-    {
-      label: 'PX4 · Acro',
-      url: 'https://docs.px4.io/main/en/flight_modes_mc/acro',
-    },
-    {
-      label: 'PX4 · Stabilized',
-      url: 'https://docs.px4.io/main/en/flight_modes_mc/manual_stabilized',
-    },
-  ],
+  referencesFor(id, reference) {
+    if (reference) return [reference];
+    const game = games.find((item) => item.id === id);
+    if (game)
+      return game.links.map(({ label, url }) => ({
+        label: typeof label === 'string' ? label : new URL(url).hostname,
+        url,
+      }));
+    if (id === 'catalog') return [];
+    return [
+      {
+        label: 'PX4 · Acro',
+        url: 'https://docs.px4.io/main/en/flight_modes_mc/acro',
+      },
+      {
+        label: 'PX4 · Stabilized',
+        url: 'https://docs.px4.io/main/en/flight_modes_mc/manual_stabilized',
+      },
+    ];
+  },
   lessons: [
     {
       id: 'catalog',
       block: 'catalog',
+      next: 'first-laps',
+      children: games.map((game) => ({
+        id: game.id,
+        title: [game.name, game.name],
+        block: 'game',
+        next: 'first-laps',
+        paragraphs: [[game.description.uk, game.description.en], game.prompt],
+      })),
       title: ['Каталог симуляторів', 'Simulator catalog'],
       paragraphs: [
         [
@@ -42,6 +67,7 @@ export const simulators: ChapterContent = {
         'Спробуй пройти те саме коло кілька разів у спокійному темпі. Повторювана траєкторія дає більше інформації про твоє керування, ніж разовий рекорд швидкості.',
         'Try the same lap several times at a comfortable pace. A repeatable line tells you more about your control than a one-off speed record.',
       ],
+      { children: firstLapsNotes },
     ),
     lesson(
       'flight-modes',
@@ -54,9 +80,11 @@ export const simulators: ChapterContent = {
         'Зроби один короткий нахил в обох режимах і порівняй, як змінюється положення віртуального горизонту після повернення стіка в центр.',
         'Make one short tilt in both modes and compare what happens to the virtual horizon when the stick returns to centre.',
       ],
+      { children: flightModesNotes },
     ),
     {
       id: 'practice',
+      children: practiceNotes,
       block: 'practice',
       title: ['Вправи в симуляторі', 'Simulator exercises'],
       paragraphs: [
@@ -68,6 +96,7 @@ export const simulators: ChapterContent = {
     },
   ],
   terms: [
+    ...extraTerms,
     term(
       'trajectory',
       'first-laps',

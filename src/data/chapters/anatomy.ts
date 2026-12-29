@@ -1,3 +1,9 @@
+import {
+  frameNotes,
+  controllerNotes,
+  propulsionNotes,
+  extraTerms,
+} from './notes/anatomy';
 import { lesson, term, type ChapterContent } from '../chapter';
 import { studyTitles } from '../study-titles';
 
@@ -22,6 +28,7 @@ export const anatomy: ChapterContent = {
         'У whoop захист є частиною рами навколо пропелерів. У відкритій рамі двигуни закріплені на променях, а пропелери відкриті.',
         'On a whoop, the frame wraps around the propellers to protect them. On an open frame, motors mount on arms and the propellers are exposed.',
       ],
+      { children: frameNotes },
     ),
     lesson(
       'controller',
@@ -34,6 +41,7 @@ export const anatomy: ChapterContent = {
         'На маленькому коптері ці функції можуть бути на одній платі. Спільна плата об’єднує апаратні вузли, хоча в кожного своя роль.',
         'On a small quad these functions can share a single circuit board while remaining distinct jobs.',
       ],
+      { children: controllerNotes },
     ),
     lesson(
       'propulsion',
@@ -46,9 +54,11 @@ export const anatomy: ChapterContent = {
         'На дошці деталей можна окремо роздивитися металевий двигун і легкий лопатевий пропелер. Разом вони утворюють один рушійний вузол.',
         'On the parts board, compare the metal motor with the lightweight propeller. Together they form one propulsion unit.',
       ],
+      { children: propulsionNotes },
     ),
   ],
   terms: [
+    ...extraTerms,
     term(
       'frame',
       'frame',

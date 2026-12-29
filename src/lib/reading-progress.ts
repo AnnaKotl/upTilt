@@ -60,10 +60,17 @@ export function initReadingProgress(
   window.addEventListener('storage', (event) => {
     if (event.key === null || event.key.startsWith(prefix)) refresh();
   });
-  const end = document.querySelector<HTMLElement>('[data-references]')!;
+  // Optional reading and sources can extend far beyond the lesson itself.
+  const end = document.querySelector<HTMLElement>(
+    '[data-reading-end], [data-references]',
+  )!;
   let manual = false;
   let timer = 0;
-  let fromTop = !location.hash && scrollY === 0;
+  const title = end.parentElement?.querySelector('h1');
+  function nearStart() {
+    return scrollY <= 1 || (title?.getBoundingClientRect().bottom ?? 0) > 0;
+  }
+  let fromTop = !location.hash && nearStart();
   function cancel() {
     window.clearTimeout(timer);
     timer = 0;
@@ -88,7 +95,7 @@ export function initReadingProgress(
         timer = 0;
         if (atEnd()) record(2);
       },
-      scrollY === 0 ? 4500 : 1200,
+      scrollY <= 1 ? 4500 : 850,
     );
   }
   if (mark) {
@@ -101,17 +108,28 @@ export function initReadingProgress(
   }
   // Following a search or glossary link can skip the whole article.
   window.addEventListener('hashchange', () => {
-    fromTop = !location.hash && scrollY === 0;
+    fromTop = !location.hash && nearStart();
     check();
   });
   window.addEventListener(
     'scroll',
     () => {
-      if (scrollY === 0) fromTop = true;
+      if (nearStart() && (!location.hash || scrollY <= 1)) fromTop = true;
       check();
     },
     { passive: true },
   );
+  // Readers often follow the next lesson before the end timer expires.
+  end.parentElement?.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest('a');
+    if (
+      link &&
+      (end.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING) !==
+        0 &&
+      atEnd()
+    )
+      record(2);
+  });
   document.addEventListener('visibilitychange', check);
   window.addEventListener('resize', check);
   window.addEventListener('pagehide', cancel);

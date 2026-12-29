@@ -1,0 +1,60 @@
+---
+import { chapters } from '../../lib/chapters';
+import { pageUrl, type Locale } from '../../lib/i18n';
+import Icon from '../ui/Icon.vue';
+const { locale } = Astro.props as { locale: Locale };
+const i = locale === 'uk' ? 0 : 1;
+---
+
+<details hidden data-favorites class="my-4 border-y border-line text-sm">
+  <summary class="flex items-center cursor-pointer gap-2 py-3 text-accent">
+    <Icon name="pin" />
+    {i ? 'Favourites' : 'Обране'}
+    <span class="ml-auto">
+      <Icon name="next" />
+    </span>
+  </summary>
+  <ul class="grid gap-x-5 pb-3 sm:grid-cols-2">
+    {chapters.map(({ topic, root, entries }) =>
+      [
+        { id: 'intro', title: topic.title[locale], path: root },
+        ...entries.map((e) => ({
+          id: e.lesson.id,
+          title: e.lesson.title[i],
+          path: e.path,
+        })),
+      ].map(({ id, title, path }) => (
+        <li hidden data-favorite={root + ':' + id}>
+          <a
+            class="flex min-h-11 gap-2 flex-wrap items-baseline py-2 hover:text-accent"
+            href={pageUrl(locale, path)}
+          >
+            {title}
+            <small class="text-muted">
+              {id === 'intro'
+                ? i
+                  ? 'Introduction'
+                  : 'Вступ'
+                : topic.title[locale]}
+            </small>
+          </a>
+        </li>
+      )),
+    )}
+  </ul>
+</details>
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary span {
+    transition: transform var(--ui-motion);
+  }
+  [open] summary span {
+    transform: rotate(90deg);
+  }
+</style>
+<script>
+  import { initFavorites } from '../../lib/favorites';
+  initFavorites();
+</script>

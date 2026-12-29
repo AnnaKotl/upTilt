@@ -1,3 +1,10 @@
+import {
+  radiosNotes,
+  sticksNotes,
+  controlsNotes,
+  menuNotes,
+  extraTerms,
+} from './notes/equipment';
 import { lesson, term, type ChapterContent } from '../chapter';
 import { edgeManual, transmitterGuide } from '../transmitter';
 import { studyTitles } from '../study-titles';
@@ -50,6 +57,7 @@ export const equipment: ChapterContent = {
   lessons: [
     {
       id: 'radios',
+      children: radiosNotes,
       title: ['Порівняння пультів RadioMaster', 'Comparing RadioMaster radios'],
       paragraphs: [
         [
@@ -69,6 +77,7 @@ export const equipment: ChapterContent = {
         'Розкладка залежить від режиму пульта. На схемі варто спочатку знайти назву осі, а потім дивитися, де її розташовано.',
         'Stick assignments depend on the transmitter mode. Start by identifying the axis on a diagram, then check where it is assigned.',
       ],
+      { children: sticksNotes },
     ),
     lesson(
       'controls',
@@ -83,6 +92,7 @@ export const equipment: ChapterContent = {
       ],
       {
         children: [
+          ...controlsNotes,
           lesson(
             'menu',
             ['Меню EdgeTX', 'EdgeTX menus'],
@@ -95,6 +105,7 @@ export const equipment: ChapterContent = {
               'For a physical key check, open SYS → Hardware → Debug → Keys. Use Analogs for sticks and dials. If the input registers here, move on to the model’s channels.',
             ],
             {
+              children: menuNotes,
               detail: {
                 reference: {
                   label: 'EdgeTX · User Interface',
@@ -108,6 +119,7 @@ export const equipment: ChapterContent = {
     ),
   ],
   terms: [
+    ...extraTerms,
     term(
       'gimbal',
       'sticks',

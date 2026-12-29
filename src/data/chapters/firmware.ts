@@ -1,3 +1,9 @@
+import {
+  betaflightNotes,
+  edgetxNotes,
+  versionsAndBackupsNotes,
+  extraTerms,
+} from './notes/firmware';
 import { lesson, term, type ChapterContent } from '../chapter';
 
 export const firmware: ChapterContent = {
@@ -22,7 +28,8 @@ export const firmware: ChapterContent = {
       url: 'https://manual.edgetx.org/color-radios/model-settings',
     },
   ],
-  referencesFor(id) {
+  referencesFor(id, reference) {
+    if (reference) return [reference];
     if (id === 'edgetx')
       return [
         {
@@ -49,6 +56,7 @@ export const firmware: ChapterContent = {
         'Перш ніж під’єднувати зібраний коптер, зніми пропелери. Перед змінами звір модель плати й збережи поточні налаштування.',
         'Remove the props before connecting an assembled quad. Check the board model and save the current configuration before making changes.',
       ],
+      { children: betaflightNotes },
     ),
     lesson(
       'edgetx',
@@ -61,6 +69,7 @@ export const firmware: ChapterContent = {
         'EdgeTX Buddy — браузерний засіб оновлення. Companion — настільний застосунок для роботи з моделями й резервними копіями. Для симулятора зручно мати окремий профіль і спочатку перевірити осі в меню вводу гри.',
         'EdgeTX Buddy is the browser-based update tool. Companion is a desktop app for working with models and backups. A separate simulator profile helps keep your settings organised. Check the axes in the simulator’s input screen before flying.',
       ],
+      { children: edgetxNotes },
     ),
     lesson(
       'versions-and-backups',
@@ -76,9 +85,11 @@ export const firmware: ChapterContent = {
         'Резервна копія описує налаштування поточного пристрою. Перед перенесенням її на іншу версію прочитай примітки до випуску: назви параметрів і їхні допустимі значення можуть змінюватися.',
         'A backup contains settings for the current device. Review the release notes before restoring it on another version, since setting names and valid values can change.',
       ],
+      { children: versionsAndBackupsNotes },
     ),
   ],
   terms: [
+    ...extraTerms,
     term(
       'firmware',
       'betaflight',

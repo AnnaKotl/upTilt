@@ -1,5 +1,5 @@
 ---
-import { accessLabels, goals, type Simulator } from '../../data/simulators';
+import type { Simulator } from '../../data/simulators';
 import InfoNote from '../ui/InfoNote.astro';
 import Icon from '../ui/Icon.vue';
 import type { Locale } from '../../lib/i18n';
@@ -26,14 +26,9 @@ const mediaUrl = (image: string) =>
       return (
         <article
           id={id}
-          data-platforms={sim?.platforms.join(' ')}
-          data-access={sim?.access}
-          data-goals={sim?.goals.join(' ')}
           class:list={['gallery-entry', { 'gallery-featured': featured }]}
         >
-          {sim ? (
-            <h3>{name}</h3>
-          ) : (
+          {!sim && (
             <div class="flex items-center justify-between gap-2">
               <h3 class="mt-0!">{name}</h3>
               <InfoNote
@@ -50,15 +45,6 @@ const mediaUrl = (image: string) =>
               </InfoNote>
             </div>
           )}
-          {sim && (
-            <div class="text-xs font-mono text-muted leading-5 mt-2">
-              {sim.platforms.join(' / ')} · {accessLabels[sim.access][locale]} ·{' '}
-              {sim.goals
-                .map((goal) => goals[goal][locale === 'uk' ? 0 : 1])
-                .join(' / ')}
-            </div>
-          )}
-          {sim && <p>{description[locale]}</p>}
           {previews.length > 0 && (
             <div class="gallery-previews">
               {previews.map(({ image, caption, url, youtube, contained }) => (
@@ -106,23 +92,25 @@ const mediaUrl = (image: string) =>
               ))}
             </div>
           )}
-          <ul class="gallery-links">
-            {links.map(({ label, url }) => {
-              const text = typeof label === 'string' ? label : label[locale];
-              return (
-                <li>
-                  <a
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={name + ' · ' + text}
-                  >
-                    {text}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+          {!sim && (
+            <ul class="gallery-links">
+              {links.map(({ label, url }) => {
+                const text = typeof label === 'string' ? label : label[locale];
+                return (
+                  <li>
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={name + ' · ' + text}
+                    >
+                      {text}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </article>
       );
     })}
@@ -136,7 +124,7 @@ const mediaUrl = (image: string) =>
     const button = frame.querySelector<HTMLButtonElement>('[data-play-video]');
     if (!button || !frame.dataset.video) continue;
     button.hidden = false;
-    const preview = [...frame.childNodes];
+
     button.addEventListener('click', () => {
       const player = document.createElement('iframe');
       player.src =
@@ -147,11 +135,6 @@ const mediaUrl = (image: string) =>
       player.referrerPolicy = 'strict-origin-when-cross-origin';
       player.allow = 'autoplay; encrypted-media; picture-in-picture';
       player.allowFullscreen = true;
-      player.addEventListener(
-        'dismiss-preview',
-        () => frame.replaceChildren(...preview),
-        { once: true },
-      );
       frame.replaceChildren(player);
       player.focus();
     });

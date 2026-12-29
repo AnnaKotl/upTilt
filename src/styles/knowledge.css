@@ -63,6 +63,9 @@
   position: relative;
 }
 .crumbs .plain-back .hint {
+  width: max-content;
+  max-width: 80vw;
+  white-space: normal;
   left: 0;
   top: auto;
   bottom: 100%;
@@ -70,6 +73,7 @@
 }
 
 #practice,
+.catalog-row,
 .gallery-entry,
 .exercise-list li {
   scroll-margin-top: clamp(1.5rem, 5vh, 3rem);

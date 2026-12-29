@@ -73,6 +73,7 @@ export function buildChapter(topic: Topic, data: ChapterContent) {
     }
     const related = entry.lesson.detail?.related;
     if (related) resolve(related);
+    if (entry.lesson.next) resolve(entry.lesson.next);
   }
   const termIds = new Set<string>();
   const terms = data.terms.map((term) => {

@@ -1,6 +1,6 @@
 .reading-page.chapter {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(174px, 15vw, 210px);
+  grid-template-columns: minmax(0, 1fr) clamp(200px, 18vw, 248px);
   --extra: clamp(0px, calc((100vw - 72rem) / 3), 8rem);
   max-width: calc(72rem + var(--extra));
   margin-inline-start: max(0px, calc(50% - 36rem));
@@ -48,27 +48,29 @@
   bottom: 50%;
 }
 .nested {
-  --indent: min(calc(var(--level, 1) * 23px), 34%);
+  --indent: min(calc(var(--level, 1) * 16px), 26%);
 }
 .nested > div::after {
-  left: 16px;
+  pointer-events: none;
+  left: var(--indent);
   top: 0;
   bottom: 50%;
-  width: var(--indent);
+  width: 16px;
   border-bottom: 1px solid var(--line);
   border-bottom-left-radius: 14px;
 }
 .nested > div::before {
   left: 16px;
 }
-.nested + .nested > div::after {
+.nested:not([data-start]) > div::after {
   border: 0;
   border-left: 1px solid var(--line);
   left: calc(16px + var(--indent));
   bottom: 50%;
   border-radius: 0;
 }
-.nested:has(+ .nested) .chapter-state::before {
+.nested[data-more] .chapter-state::before,
+.chapter-row:has([data-branch][aria-expanded='true']) .chapter-state::before {
   content: '';
   position: absolute;
   top: calc(50% + 10px);
@@ -92,7 +94,26 @@
   }
 }
 
+.chapter-row [data-pin] {
+  opacity: 0;
+  transition:
+    opacity var(--ui-motion),
+    color var(--ui-motion);
+}
+.chapter-row:is(:hover, :focus-within) [data-pin],
+.chapter-row [data-pin][aria-pressed='true'],
+.chapter-row [aria-current] + [data-pin] {
+  opacity: 1;
+}
+@media (hover: none) {
+  .chapter-row [data-pin][aria-pressed='false']:not(:focus-visible) {
+    opacity: 0.55;
+  }
+}
 .chapter-row a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding-block: 0.4rem;
   display: flex;
   flex: 1;
   align-items: center;

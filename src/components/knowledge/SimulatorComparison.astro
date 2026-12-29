@@ -1,7 +1,8 @@
 ---
 import { simulators, goals, accessLabels } from '../../data/simulators';
-import type { Locale } from '../../lib/i18n';
-import InfoNote from '../ui/InfoNote.astro';
+import LinkArrow from '../ui/LinkArrow.vue';
+import { pageUrl, type Locale } from '../../lib/i18n';
+import RatingNote from './RatingNote.astro';
 const { locale } = Astro.props as { locale: Locale };
 const uk = locale === 'uk';
 const platforms = [...new Set(simulators.flatMap((item) => item.platforms))];
@@ -12,16 +13,7 @@ const platforms = [...new Set(simulators.flatMap((item) => item.platforms))];
     <h2 class="section-title mb-0!">
       {uk ? 'Підбір для ПК' : 'Desktop editions'}
     </h2>
-    <InfoNote
-      id="rating-note"
-      label={
-        uk ? 'Як читати оцінки й вимоги' : 'About ratings and requirements'
-      }
-    >
-      {uk
-        ? 'Дані на 29.12.2026. Steam показує частку позитивних відгуків за попередні 30 днів, itch.io — загальну оцінку. У дужках — кількість відгуків за відповідний період. Оцінки стосуються гри загалом. Функції й фізику описано за даними розробників. Перед купівлею звір вимоги до системи й пульта.'
-        : 'Data checked on 29 Dec 2026. Steam shows the share of positive reviews over the previous 30 days. The itch.io rating is all-time. Brackets show the number of reviews in each period. Ratings refer to the whole game. Features and physics follow developer descriptions. Check system and controller requirements before purchase.'}
-    </InfoNote>
+    <RatingNote {uk} />
   </div>
   <form hidden aria-label={uk ? 'Фільтри' : 'Filters'}>
     <div class="grid gap-x-5 gap-y-2 sm:grid-cols-3">
@@ -71,13 +63,49 @@ const platforms = [...new Set(simulators.flatMap((item) => item.platforms))];
       ? 'Збігів немає. Зміни одну з умов.'
       : 'No matches. Try changing one filter.'}
   </p>
+  <div class="knowledge-gallery mt-3 border-t border-line">
+    {simulators.map((game) => (
+      <div
+        class="catalog-row flex flex-wrap items-center gap-x-4 border-b border-line py-3"
+        id={game.id}
+        data-platforms={game.platforms.join(' ')}
+        data-goals={game.goals.join(' ')}
+        data-access={game.access}
+      >
+        <a
+          href={pageUrl(locale, 'knowledge/simulators/catalog/' + game.id)}
+          class="flex-1 min-w-[min(17rem,100%)] group"
+        >
+          <h3 class="mt-0! text-base! group-hover:text-accent">
+            {game.name} <LinkArrow />
+          </h3>
+          <span class="block mt-1 text-muted font-mono text-xs leading-5">
+            {game.platforms.join(' / ')} · {accessLabels[game.access][locale]} ·{' '}
+            {game.goals.map((goal) => goals[goal][uk ? 0 : 1]).join(' / ')}
+          </span>
+        </a>
+        <a
+          href={game.links[0].url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex gap-1 items-center text-xs font-mono text-muted hover:text-accent min-h-11"
+        >
+          {typeof game.links[0].label === 'string'
+            ? game.links[0].label
+            : game.name}{' '}
+          <LinkArrow external />
+        </a>
+      </div>
+    ))}
+  </div>
 </section>
 <script>
   const comparison = document.querySelector<HTMLElement>('[data-comparison]');
   if (comparison) {
     const filters = comparison.querySelector('form')!;
     const clear = filters.querySelector('button')!;
-    const gallery = document.querySelector<HTMLElement>('.knowledge-gallery')!;
+    const gallery =
+      comparison.querySelector<HTMLElement>('.knowledge-gallery')!;
     const cards = gallery.querySelectorAll<HTMLElement>('[data-platforms]');
     const count = filters.querySelector('[data-count]')!;
     const none = comparison.querySelector<HTMLElement>('[data-none]')!;
@@ -95,10 +123,6 @@ const platforms = [...new Set(simulators.flatMap((item) => item.platforms))];
           (!access || card.dataset.access === access);
         card.hidden = !match;
         if (match) visible++;
-        else
-          card
-            .querySelector('iframe')
-            ?.dispatchEvent(new Event('dismiss-preview'));
       }
       clear.disabled = !(platform || goal || access);
       none.hidden = visible > 0;
@@ -106,11 +130,31 @@ const platforms = [...new Set(simulators.flatMap((item) => item.platforms))];
       gallery.hidden = !visible;
     }
     filters.hidden = false;
-    filters.addEventListener('change', update);
+    const restore = () => {
+      const query = new URLSearchParams(location.search);
+      for (const field of filters.querySelectorAll('select')) {
+        const value = query.get(field.name) ?? '';
+        field.value = [...field.options].some((o) => o.value === value)
+          ? value
+          : '';
+      }
+      update();
+    };
+    function change() {
+      const url = new URL(location.href);
+      for (const field of filters.querySelectorAll('select')) {
+        if (field.value) url.searchParams.set(field.name, field.value);
+        else url.searchParams.delete(field.name);
+      }
+      url.hash = '';
+      history.replaceState(history.state, '', url);
+      update();
+    }
+    filters.addEventListener('change', change);
     // The browser restores the selects after dispatching reset.
-    filters.addEventListener('reset', () => requestAnimationFrame(update));
-    window.addEventListener('pageshow', update);
-    update();
+    filters.addEventListener('reset', () => requestAnimationFrame(change));
+    window.addEventListener('pageshow', restore);
+    restore();
   }
 </script>
 <style>

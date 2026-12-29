@@ -17,6 +17,8 @@ function render() {
     </nav>
     <dialog></dialog>
     <button disabled data-mark data-undo="Undo" data-done="Done"></button>
+    <div data-reading-end></div>
+    <a href="#example" id="next">Next</a>
     <footer data-references></footer>`;
   const row = document.querySelector('li')!;
   const mark = document.querySelector<HTMLButtonElement>('[data-mark]')!;
@@ -72,4 +74,17 @@ it('does not complete a direct glossary visit', () => {
   vi.advanceTimersByTime(5000);
   expect(row.dataset.state).toBe('1');
   history.replaceState(null, '', location.pathname);
+});
+
+it('counts a completed lesson before following a subtopic even when sources are below the viewport', () => {
+  vi.useFakeTimers();
+  const { row } = render();
+  vi.spyOn(
+    document.querySelector('[data-references]')!,
+    'getBoundingClientRect',
+  ).mockReturnValue(new DOMRect(0, innerHeight + 200, 100, 40));
+  const next = document.querySelector<HTMLAnchorElement>('#next')!;
+  next.onclick = (e) => e.preventDefault();
+  next.click();
+  expect(row.dataset.state).toBe('2');
 });
