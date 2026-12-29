@@ -90,7 +90,8 @@ export function buildChapter(topic: Topic, data: ChapterContent) {
     terms,
     first,
     byId,
-    sources: references('intro'),
+    bridge: data.bridge,
+    sources: [...references('intro'), ...(data.reading ?? [])],
   };
 }
 export type Chapter = ReturnType<typeof buildChapter>;

@@ -1,5 +1,7 @@
 ---
-import type { Locale } from '../../lib/i18n';
+import RadioGuide from './RadioGuide.astro';
+import SimulatorFinder from './SimulatorFinder.vue';
+import { pageUrl, type Locale } from '../../lib/i18n';
 import type { Topic } from '../../data/topics';
 import type { Lesson } from '../../data/chapter';
 import RadioStudy from './RadioStudy.astro';
@@ -10,6 +12,16 @@ import LinkArrow from '../ui/LinkArrow.vue';
 import { firmwareMedia, inavNote } from '../../data/firmware-media';
 import { simulators } from '../../data/simulators';
 
+import SimulatorStudy from './studies/SimulatorStudy.vue';
+import ForceStudy from './studies/ForceStudy.vue';
+import EquipmentStudy from './studies/EquipmentStudy.vue';
+import AnatomyStudy from './studies/AnatomyStudy.vue';
+import JointStudy from './studies/JointStudy.vue';
+import LogStudy from './studies/LogStudy.vue';
+import PowerStudy from './studies/PowerStudy.vue';
+import VideoStudy from './studies/VideoStudy.vue';
+import FirmwareStudy from './studies/FirmwareStudy.vue';
+
 interface Props {
   locale: Locale;
   topic: Topic;
@@ -19,6 +31,15 @@ const { locale, topic, note } = Astro.props;
 const uk = locale === 'uk';
 ---
 
+{!note && topic.id === 'simulators' && <SimulatorStudy {locale} client:load />}
+{!note && topic.id === 'fundamentals' && <ForceStudy {locale} client:load />}
+{!note && topic.id === 'equipment' && <EquipmentStudy {locale} client:load />}
+{!note && topic.id === 'anatomy' && <AnatomyStudy {locale} client:load />}
+{!note && topic.id === 'workbench' && <JointStudy {locale} client:load />}
+{!note && topic.id === 'testing' && <LogStudy {locale} client:load />}
+{!note && topic.id === 'power' && <PowerStudy {locale} client:load />}
+{!note && topic.id === 'video' && <VideoStudy {locale} client:load />}
+{!note && topic.id === 'firmware' && <FirmwareStudy {locale} client:load />}
 {topic.id === 'radio' ? (
   <RadioStudy {locale} {note} question={topic.question[locale]} />
 ) : (
@@ -28,6 +49,24 @@ const uk = locale === 'uk';
       <p>{topic.note[locale]}</p>
     </section>
   )
+)}
+{topic.id === 'equipment' && !note && (
+  <>
+    <a
+      class="inline-flex items-center gap-2 text-accent min-h-11"
+      href={pageUrl(locale, 'knowledge/equipment/controls') + '#tx16s'}
+    >
+      {uk ? 'Карта кнопок і меню TX16S MK3' : 'TX16S MK3 controls and menus'}{' '}
+      <LinkArrow />
+    </a>
+    <RadioGuide {locale} />
+  </>
+)}
+{topic.id === 'equipment' && note?.id === 'controls' && (
+  <RadioGuide {locale} map />
+)}
+{topic.id === 'simulators' && !note && (
+  <SimulatorFinder {locale} client:visible />
 )}
 {!note && topic.id === 'firmware' && (
   <>

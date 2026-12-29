@@ -1,0 +1,100 @@
+---
+import type { Locale } from '../../lib/i18n';
+import {
+  menuGuide,
+  radios,
+  edgeManual,
+  transmitterGuide,
+} from '../../data/transmitter';
+import TransmitterMap from './studies/TransmitterMap.vue';
+import LinkArrow from '../ui/LinkArrow.vue';
+const { locale, map = false } = Astro.props as {
+  locale: Locale;
+  map?: boolean;
+};
+const uk = locale === 'uk';
+---
+
+{map ? (
+  <section class="reading-note" id="tx16s">
+    <h2 class="section-title">RadioMaster TX16S MK3</h2>
+    <p>
+      {uk
+        ? 'Обери позначку на пульті або в переліку. На схемі штатного MK3 задні тумблери та бічні повзунки винесено до країв. Призначення для гри й голосових підказок наведені як приклади. Реальну дію визначає твій профіль.'
+        : 'Select a control on the radio or in the list. This diagram brings the rear switches and side sliders of a stock MK3 out to the edges. Game bindings and voice prompts are examples. Check the active model for actual assignments.'}
+    </p>
+    <TransmitterMap {locale} client:load />
+    <a
+      href={transmitterGuide}
+      class="inline-flex items-center gap-2 text-sm text-accent"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      RadioMaster · Quick Start Guide 1.8 (PDF) <LinkArrow external />
+    </a>
+    <h2 class="section-title mt-10!">
+      {uk ? 'Де шукати в EdgeTX' : 'Finding your way in EdgeTX'}
+    </h2>
+    <p>
+      {uk
+        ? 'Починай із головного екрана. SYS стосується пульта, MDL — вибраної моделі. Усередині меню короткі натискання можуть мати іншу дію. Назви вкладок залежать від версії EdgeTX.'
+        : 'Start at the home screen. SYS covers the radio and MDL covers the current model. Shortcuts can change inside a menu. Tab names vary by EdgeTX version.'}
+    </p>
+    <p>
+      {uk
+        ? 'Щоб перевірити саму кнопку, відкрий SYS → Hardware → Debug → Keys. Для стіків і ручок там є Analogs. Якщо рух тут видно, переходь до каналів у профілі.'
+        : 'For a physical key check, open SYS → Hardware → Debug → Keys. Use Analogs for sticks and dials. If the input registers here, move on to the model’s channels.'}
+    </p>
+    <dl>
+      {menuGuide.map((row) => (
+        <div class="border-b border-line py-4">
+          <dt>
+            <a
+              href={edgeManual + row.path}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 font-mono text-sm text-accent"
+            >
+              {row.title} <LinkArrow external />
+            </a>
+          </dt>
+          <dd class="mt-1.5 leading-7 text-muted">{row.note[uk ? 0 : 1]}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+) : (
+  <section class="reading-note" id="radios">
+    <h2 class="section-title">
+      {uk ? 'Який саме RadioMaster?' : 'Which RadioMaster?'}
+    </h2>
+    <p>
+      {uk
+        ? 'Для симулятора через USB перевір підтримку джойстика. Для польоту звір протокол і діапазон радіомодуля з приймачем. ELRS означає ExpressLRS. Мультипротокольний 4-in-1 сам по собі не підтримує ELRS. Однаковий корпус може приховувати різні модулі.'
+        : 'For a USB simulator, check joystick support. For flight, match the radio module’s protocol and band to the receiver. ELRS means ExpressLRS. A 4-in-1 multiprotocol module on its own does not support ELRS. Identical cases can house different modules.'}
+    </p>
+    <dl>
+      {radios.map((item) => (
+        <div class="grid gap-1 border-b border-line py-3 sm:grid-cols-[12rem_1fr]">
+          <dt>
+            <a
+              class="inline-flex items-center gap-1 text-sm font-bold text-accent"
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {item.name}
+              <LinkArrow external />
+            </a>
+          </dt>
+          <dd class="text-sm leading-6 text-muted">{item[locale]}</dd>
+        </div>
+      ))}
+    </dl>
+    <p>
+      {uk
+        ? 'В обох MK3 модуль Gemini-X підтримує ExpressLRS у двох діапазонах — 2,4 ГГц та нижче 1 ГГц. V6 та AG02 — механізми стіків. У TX16S кольоровий сенсорний екран, а в цих Boxer і TX12 — монохромний. Там шукай знайомі пункти EdgeTX за назвою, розташування відрізняється.'
+        : 'Both MK3 versions have a Gemini-X ExpressLRS module supporting 2.4 GHz and sub-GHz bands. V6 and AG02 are gimbal types. The TX16S has a colour touchscreen. These Boxer and TX12 models have monochrome displays. Look for the EdgeTX menu names as the layout differs.'}
+    </p>
+  </section>
+)}

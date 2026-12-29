@@ -10,6 +10,7 @@ afterEach(() => {
 it('preserves existing progress keys and synchronizes only the active chapter', () => {
   document.body.innerHTML = `
     <nav data-root="knowledge/radio" data-statuses='["New","Opened","Viewed"]'>
+      <span data-total></span><span data-fill></span>
       <ul><li data-id="waves"><button class="chapter-state"></button>
         <a aria-current="page">Waves</a></li></ul>
     </nav>
@@ -27,13 +28,17 @@ it('preserves existing progress keys and synchronizes only the active chapter', 
     matchMedia('(max-width: 760px)'),
   );
   expect(mark.getAttribute('aria-pressed')).toBe('true');
+  const count = document.querySelector('[data-total]')!;
+  expect(count.textContent).toBe('1');
   mark.click();
+  expect(count.textContent).toBe('0');
   expect(localStorage.getItem(key)).toBe('1');
   localStorage.setItem(key, '2');
   window.dispatchEvent(new StorageEvent('storage', { key: 'uptilt:theme' }));
   expect(row.dataset.state).toBe('1');
   window.dispatchEvent(new StorageEvent('storage', { key }));
   expect(row.dataset.state).toBe('2');
+  expect(count.textContent).toBe('1');
   vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
     throw new Error('blocked');
   });

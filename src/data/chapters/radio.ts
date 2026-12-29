@@ -7,6 +7,13 @@ export const radio: ChapterContent = {
     'The controller sends commands to the drone. The drone sends video to the goggles. How does a wall between pilot and drone affect the signal?',
   ],
   first: 'frequency',
+  bridge: {
+    topic: 'video',
+    label: [
+      'Звідки беруться цифри в окулярах',
+      'Where goggle readings come from',
+    ],
+  },
   referencesFor: radioReferencesFor,
   lessons: [
     lesson(

@@ -4,8 +4,18 @@ import { studyTitles } from '../study-titles';
 
 export const video: ChapterContent = {
   intro: [
-    'Відеоканал і канал керування виконують різні завдання. Відео передає кадри з борту. Керування передає команди на борт. Екранні показники допомагають читати стан системи, коли вони доступні.',
-    'The video link carries pictures from the aircraft. The control link carries commands to it. On-screen readings help you interpret the system’s state when that data is available.',
+    'На записі з окулярів видно і ворота, і цифри в кутах. Що з цього зняла камера? Розділи кадр на шари й знайди показники, яких немає на самій трасі.',
+    'Your goggle recording shows a gate and numbers in the corners. Which parts did the camera capture? Separate the layers and find the readings that were never on the track.',
+  ],
+  bridge: {
+    topic: 'power',
+    label: ['Як читати вольти й mAh', 'Reading volts and mAh'],
+  },
+  reading: [
+    {
+      label: 'Betaflight · OSD',
+      url: 'https://betaflight.com/docs/wiki/app/osd-tab',
+    },
   ],
   lessons: [
     lesson(
@@ -46,6 +56,16 @@ export const video: ChapterContent = {
         'Data overlaid on the video, such as battery voltage.',
       ],
       'OSD',
+    ),
+    term(
+      'dvr',
+      'video-path',
+      ['Запис відео', 'Digital video recorder'],
+      [
+        'Функція запису отриманого відео в сумісних окулярах. Склад запису залежить від пристрою.',
+        'Records the received picture in compatible goggles. What is included depends on the device.',
+      ],
+      'DVR',
     ),
   ],
 };

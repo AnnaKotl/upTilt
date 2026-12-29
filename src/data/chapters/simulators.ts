@@ -2,8 +2,22 @@ import { lesson, term, type ChapterContent } from '../chapter';
 
 export const simulators: ChapterContent = {
   intro: [
-    'У симуляторі можна повторювати коротку вправу, одразу бачити реакцію моделі й почати спочатку після зіткнення. Обирай за тим, що хочеш потренувати: польоти в кімнатах, проходження воріт чи вільний політ.',
-    'A simulator lets you repeat a short exercise, see how the model responds and start again after a crash. Choose one around what you want to practise: indoor flying, following a course through gates or free flight.',
+    'Що станеться, коли відпустиш стік у повороті? Прокрути один і той самий рух у двох режимах. Порівняй положення воріт у кадрі саме в мить, коли стік знову в центрі.',
+    'What happens when you release the stick in a turn? Scrub through the same input in two modes. Compare the gates just as the stick returns to centre.',
+  ],
+  bridge: {
+    topic: 'equipment',
+    label: ['Стіки й осі пульта', 'Sticks and axes'],
+  },
+  reading: [
+    {
+      label: 'PX4 · Acro',
+      url: 'https://docs.px4.io/main/en/flight_modes_mc/acro',
+    },
+    {
+      label: 'PX4 · Stabilized',
+      url: 'https://docs.px4.io/main/en/flight_modes_mc/manual_stabilized',
+    },
   ],
   lessons: [
     lesson(
@@ -79,6 +93,15 @@ export const simulators: ChapterContent = {
       [
         'Відхилення стіка задає швидкість обертання. Поверни стік у центр, і модель збереже нахил.',
         'Stick deflection sets the rotation rate. Centering the stick stops the commanded rotation and leaves the model tilted.',
+      ],
+    ),
+    term(
+      'freestyle',
+      'first-laps',
+      ['Фристайл', 'Freestyle'],
+      [
+        'Вільна послідовність маневрів, у якій пілот сам обирає траєкторію та ритм.',
+        'Flying a sequence of manoeuvres with a line and rhythm chosen by the pilot.',
       ],
     ),
   ],

@@ -3,8 +3,22 @@ import { studyTitles } from '../study-titles';
 
 export const power: ChapterContent = {
   intro: [
-    'Батарея віддає енергію електроніці та двигунам. Під час польоту напруга змінюється і зі ступенем розряду, і з навантаженням. Тому одне миттєве число варто читати разом з іншими показниками.',
-    'The battery supplies energy to the electronics and motors. In flight, voltage changes with both the remaining charge and the load. Read an instantaneous voltage alongside the other battery indicators.',
+    'Дві батареї мають напис 500 mAh. Чи однаковий у них запас енергії? Обери кількість однакових комірок у заводській збірці й простеж, які числа на етикетці зміняться.',
+    'Two batteries both say 500 mAh. Do they store the same energy? Select the number of identical cells in a factory pack and see which numbers change on the label.',
+  ],
+  bridge: {
+    topic: 'video',
+    label: ['Які дані видно під час польоту', 'What the pilot sees in flight'],
+  },
+  reading: [
+    {
+      label: 'Battery University · BU-302',
+      url: 'https://www.batteryuniversity.com/article/bu-302-series-and-parallel-battery-configurations',
+    },
+    {
+      label: 'Battery University · BU-802a',
+      url: 'https://www.batteryuniversity.com/article/bu-802a-how-does-rising-internal-resistance-affect-performance',
+    },
   ],
   lessons: [
     lesson(
@@ -62,6 +76,15 @@ export const power: ChapterContent = {
         'A unit of energy that helps compare batteries with different voltages.',
       ],
       'Wh',
+    ),
+    term(
+      'sag',
+      'capacity',
+      ['Просідання напруги', 'Voltage sag'],
+      [
+        'Тимчасове зниження напруги на клемах під навантаженням. Зі зменшенням струму напруга може частково відновитися.',
+        'A temporary drop in terminal voltage under load. It can partly recover as current falls.',
+      ],
     ),
   ],
 };

@@ -6,8 +6,8 @@ export const studyTitles = {
     'Flight controller and ESCs',
   ],
   'equipment/controls': [
-    'Стіки, перемикачі й індикатори',
-    'Sticks, switches and indicators',
+    'TX16S MK3 · кнопки й меню',
+    'TX16S MK3 controls and menus',
   ],
   'equipment/sticks': ['Стіки й осі', 'Sticks and axes'],
   'video/osd': ['Що показує OSD', 'Reading an OSD'],

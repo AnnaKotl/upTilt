@@ -217,7 +217,7 @@ test('knowledge search keeps the query when returning from a lesson', async ({
     .first()
     .click();
   await expect(
-    page.getByRole('heading', { name: 'What does a force arrow show?' }),
+    page.getByRole('heading', { name: 'Where does the missing thrust go?' }),
   ).toBeVisible();
   await page.goBack();
   await expect(page.locator('.search-query')).toContainText('flight physics');

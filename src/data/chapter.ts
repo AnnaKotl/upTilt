@@ -1,3 +1,5 @@
+import type { Topic } from './topics';
+
 export type Bilingual = readonly [uk: string, en: string];
 
 export interface Source {
@@ -50,6 +52,8 @@ export function term(
 }
 
 export interface ChapterContent {
+  bridge?: { topic: Topic['id']; label: Bilingual };
+  reading?: readonly Source[];
   intro: Bilingual;
   lessons: readonly Lesson[];
   terms: readonly Term[];

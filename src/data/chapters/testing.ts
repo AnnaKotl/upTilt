@@ -2,8 +2,18 @@ import { lesson, term, type ChapterContent } from '../chapter';
 
 export const testing: ChapterContent = {
   intro: [
-    'Чому після оновлення симулятор інакше реагує на стік? Збережи умови перевірки, порівняй дві спроби й запиши, що змінилося. Так з одного спостереження виходить звіт, з яким може працювати розробник.',
-    'Why does the simulator respond differently to a stick after an update? Record the test conditions, compare two runs and describe what changed. That gives a developer a report they can investigate.',
+    'Під час вправи стік повернувся в центр чи програма перестала записувати його положення? Пересувай часову позначку над двома навчальними журналами й знайди момент, коли відповіді бракує.',
+    'Did the stick return to centre or did the software stop recording its position? Move the cursor across two sample logs and find the moment when you cannot tell.',
+  ],
+  bridge: {
+    topic: 'equipment',
+    label: ['Як перевірити вихід пульта', 'Checking the radio output'],
+  },
+  reading: [
+    {
+      label: 'PX4 · Flight Review',
+      url: 'https://docs.px4.io/main/en/getting_started/flight_reporting',
+    },
   ],
   lessons: [
     lesson(
@@ -65,6 +75,15 @@ export const testing: ChapterContent = {
       [
         'Показує, коли записано подію або вимірювання. За нею можна зіставити два графіки.',
         'The time recorded for an event or measurement. Use it to align two plots.',
+      ],
+    ),
+    term(
+      'gap',
+      'reading-a-log',
+      ['Пропуск даних', 'Data gap'],
+      [
+        'Проміжок, за який очікуваних вимірювань у журналі немає.',
+        'A time interval for which the expected measurements are missing from the log.',
       ],
     ),
   ],

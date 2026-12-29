@@ -2,8 +2,18 @@ import { lesson, term, type ChapterContent } from '../chapter';
 
 export const fundamentals: ChapterContent = {
   intro: [
-    'Положення коптера змінюється під дією сил і моментів. Тяга зміщує апарат, а різниця тяги між двигунами може його повернути. Звідси можна перейти від стрілок на схемі до трьох осей обертання.',
-    'Forces change how a quad moves, and torques change how it rotates. Thrust moves the aircraft, while differences in thrust between motors can rotate it. That connects the arrows on a diagram to the three axes of rotation.',
+    'Коптер завис. Що зміниться, якщо нахилити його, залишивши тягу такою самою? Спробуй повернути верхівку стрілки тяги до горизонтального пунктиру, зберігши нахил.',
+    'A quad is hovering. What changes if it tilts while producing the same thrust? Try bringing the tip of the thrust arrow back to the horizontal guide without levelling the quad.',
+  ],
+  bridge: {
+    topic: 'simulators',
+    label: ['Як побачити крен в окулярах', 'Seeing bank in the simulator'],
+  },
+  reading: [
+    {
+      label: 'NASA Glenn · Vectored thrust',
+      url: 'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/vectored-thrust/',
+    },
   ],
   lessons: [
     lesson(
@@ -78,6 +88,24 @@ export const fundamentals: ChapterContent = {
       [
         'Обертання навколо вертикальної осі корпусу. Ніс повертається ліворуч або праворуч.',
         'Rotation about the vertical body axis. The nose turns left or right.',
+      ],
+    ),
+    term(
+      'component',
+      'forces',
+      ['Складова сили', 'Force component'],
+      [
+        'Частина сили вздовж обраної осі. На рисунку її довжину показує проєкція стрілки.',
+        'The part of a force along a chosen axis, shown by the arrow’s projection.',
+      ],
+    ),
+    term(
+      'acceleration',
+      'forces',
+      ['Прискорення', 'Acceleration'],
+      [
+        'Зміна швидкості за одиницю часу. Змінитися може і напрям руху.',
+        'The rate of change of velocity. This can include a change of direction.',
       ],
     ),
   ],

@@ -2,8 +2,25 @@ import { lesson, term, type ChapterContent } from '../chapter';
 
 export const firmware: ChapterContent = {
   intro: [
-    'У FPV-коптера й пульта окремі прошивки та інтерфейси. Betaflight працює з польотним контролером. EdgeTX на сумісному пульті перетворює рухи стіків і перемикачів на канали. Нижче можна порівняти, де саме це видно на екрані.',
-    'The quad and its transmitter run separate firmware and have different interfaces. Betaflight works with the flight controller. On a compatible transmitter, EdgeTX turns stick and switch movements into channels. Compare the screens below to see where each part fits.',
+    'На екрані Betaflight App коптер нахиляється разом із платою. Де працює програма, яка визначає цей нахил? Зміни кут плати й порівняй, що видно зі зв’язком і без нього.',
+    'In Betaflight App the model tilts with the board. Where does the software that estimates its orientation run? Change the board angle with and without a connection.',
+  ],
+  bridge: {
+    topic: 'video',
+    label: [
+      'Як виглядають показники поверх кадру',
+      'See an overlay in the goggles',
+    ],
+  },
+  reading: [
+    {
+      label: 'Betaflight · Setup',
+      url: 'https://betaflight.com/docs/wiki/app/setup-tab',
+    },
+    {
+      label: 'EdgeTX · Model Settings',
+      url: 'https://manual.edgetx.org/color-radios/model-settings',
+    },
   ],
   lessons: [
     lesson(
@@ -72,6 +89,24 @@ export const firmware: ChapterContent = {
       [
         'Збережені налаштування пристрою, які можна звірити з поточними.',
         'Saved device settings that you can compare with the current configuration.',
+      ],
+    ),
+    term(
+      'app',
+      'betaflight',
+      ['Конфігуратор', 'Configurator'],
+      [
+        'Застосунок, через який читають стан пристрою та змінюють параметри прошивки.',
+        'An application for inspecting a device and changing its firmware settings.',
+      ],
+    ),
+    term(
+      'target',
+      'versions-and-backups',
+      ['Ціль збірки', 'Target'],
+      [
+        'Позначення апаратної платформи, для якої зібрано прошивку.',
+        'Identifies the hardware platform a firmware build is intended for.',
       ],
     ),
   ],

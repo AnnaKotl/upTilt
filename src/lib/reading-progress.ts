@@ -27,8 +27,17 @@ export function initReadingProgress(
       );
     }
   }
+  function updateCount() {
+    const total = nav.querySelector('[data-total]');
+    const fill = nav.querySelector<HTMLElement>('[data-fill]');
+    if (!total || !fill) return;
+    const viewed = rows.filter((row) => row.dataset.state === '2').length;
+    total.textContent = String(viewed);
+    fill.style.scale = String(viewed / rows.length) + ' 1';
+  }
   function record(status: number) {
     display(current, status);
+    updateCount();
     try {
       localStorage.setItem(key(current), String(status));
     } catch {}
@@ -42,6 +51,7 @@ export function initReadingProgress(
       display(row, state === 2 ? 2 : state === 1 ? 1 : 0);
     }
     if (current.dataset.state === '0') record(1);
+    else updateCount();
   }
   refresh();
   window.addEventListener('pageshow', (event) => {
@@ -59,7 +69,8 @@ export function initReadingProgress(
   // A glossary deep link can land at the bottom without reading the page.
   let fromTop = !location.hash && !scrollY;
   window.addEventListener('hashchange', () => {
-    if (location.hash.startsWith('#term-')) fromTop = false;
+    if (location.hash === '#glossary' || location.hash.startsWith('#term-'))
+      fromTop = false;
   });
   window.addEventListener(
     'scroll',

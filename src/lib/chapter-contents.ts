@@ -77,6 +77,9 @@ export function initContents() {
   };
   const dismiss = () => closeAfterMotion(drawer, drawer, () => drawer.close());
   close.onclick = dismiss;
+  nav.querySelector('[data-dictionary]')?.addEventListener('click', () => {
+    if (drawer.open) drawer.close();
+  });
   drawer.oncancel = (event) => {
     event.preventDefault();
     dismiss();

@@ -3,8 +3,22 @@ import { studyTitles } from '../study-titles';
 
 export const workbench: ChapterContent = {
   intro: [
-    'Збірка починається з розуміння того, що має з’єднуватися механічно, а що електрично. На платі за електричний зв’язок відповідають доріжки й контакти, а паяні з’єднання приєднують деталі до кола.',
-    'Assembly starts with knowing which parts need a mechanical connection and which need an electrical one. Traces and pads carry connections on a board, and solder joints attach components to the circuit.',
+    'Згори видно лише блискучий край паяного з’єднання. Що під ним? Вибери деталь і знайди її на збільшеному розрізі. Почни з металевого виводу й простеж шлях до мідної доріжки.',
+    'From above, you see only the shiny edge of a solder joint. What lies beneath it? Select a part to locate it in the enlarged section. Trace the connection from the metal lead to the copper track.',
+  ],
+  bridge: {
+    topic: 'anatomy',
+    label: ['Яку роботу виконує плата коптера', 'What a quad’s board does'],
+  },
+  reading: [
+    {
+      label: 'SparkFun · PCB Basics',
+      url: 'https://learn.sparkfun.com/tutorials/pcb-basics/whats-a-pcb',
+    },
+    {
+      label: 'KiCad · PCB Editor',
+      url: 'https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html',
+    },
   ],
   lessons: [
     lesson(
@@ -68,6 +82,33 @@ export const workbench: ChapterContent = {
       [
         'Допомагає прибрати оксиди, щоб припій краще змочував метал.',
         'Helps remove oxides so solder can wet the metal surface.',
+      ],
+    ),
+    term(
+      'lead',
+      'joints',
+      ['Вивід', 'Lead'],
+      [
+        'Металева частина компонента для електричного з’єднання з платою.',
+        'The metal part of a component that connects it electrically to a board.',
+      ],
+    ),
+    term(
+      'trace',
+      'boards',
+      ['Доріжка', 'Trace'],
+      [
+        'Смуга провідного матеріалу, зазвичай міді, що з’єднує контакти.',
+        'A strip of conductive material, usually copper, connecting contacts.',
+      ],
+    ),
+    term(
+      'mask',
+      'boards',
+      ['Паяльна маска', 'Solder mask'],
+      [
+        'Захисне покриття плати з відкритими місцями для контактів.',
+        'A protective board coating with openings that expose the pads.',
       ],
     ),
   ],

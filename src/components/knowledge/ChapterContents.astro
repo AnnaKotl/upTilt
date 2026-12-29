@@ -1,6 +1,6 @@
 ---
 import type { Locale } from '../../lib/i18n';
-import { pageUrl } from '../../lib/i18n';
+import { pageUrl, t } from '../../lib/i18n';
 import type { ChapterEntry } from '../../lib/chapters';
 import { activeBranches, visibleBranches } from '../../lib/chapter-tree';
 import Icon from '../ui/Icon.vue';
@@ -45,6 +45,21 @@ const visible = visibleBranches(branches, expanded);
     >
       <Icon name="close" />
     </button>
+    <div
+      class="mb-2 flex items-center gap-3 pl-2 font-mono text-xs text-muted"
+      data-completion
+    >
+      <span class="h-0.5 flex-1 bg-line">
+        <span
+          data-fill
+          class="block h-full origin-left scale-x-0 bg-accent transition-transform"
+        ></span>
+      </span>
+      <span>
+        <span class="sr-only">{statuses[2]}</span> <span data-total>0</span> /{' '}
+        {rows.length}
+      </span>
+    </div>
     <ul>
       {rows.map(({ lesson, path, parent, depth }) => {
         const id = lesson.id;
@@ -84,6 +99,13 @@ const visible = visibleBranches(branches, expanded);
         );
       })}
     </ul>
+    <a
+      class="mt-4 flex min-h-11 items-center gap-2 pl-2 font-mono text-xs text-muted hover:text-accent focus-visible:text-accent"
+      data-dictionary
+      href={(current === 'intro' ? '' : pageUrl(locale, root)) + '#glossary'}
+    >
+      <Icon name="book" /> {t(locale).glossary}
+    </a>
     <span role="tooltip" class="chapter-tip" data-away inert></span>
   </nav>
 </aside>

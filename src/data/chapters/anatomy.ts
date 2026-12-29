@@ -3,9 +3,13 @@ import { studyTitles } from '../study-titles';
 
 export const anatomy: ChapterContent = {
   intro: [
-    'Механічні частини тримають конструкцію й створюють тягу. Електроніка читає команди та рух коптера, а відеосистема показує кадр із камери. Розклади модель на ці три групи, щоб простіше читати схему.',
-    'Mechanical parts support the structure and produce thrust. The electronics read commands and motion, while the video system shows the camera view. Grouping the parts by those jobs makes a diagram easier to read.',
+    'Коли коптер нахиляється, що саме виконує команду? На кресленні вупа роздивись, де закріплені мотори, яка плата ними керує і звідки пілот бачить політ.',
+    'When the quad banks, which parts carry out the command? Explore this exploded view of a whoop to find the motor mounts, the board that controls the motors and the pilot’s viewpoint.',
   ],
+  bridge: {
+    topic: 'fundamentals',
+    label: ['Як нахил змінює тягу', 'How tilt affects thrust'],
+  },
   lessons: [
     lesson(
       'frame',
@@ -81,6 +85,24 @@ export const anatomy: ChapterContent = {
       [
         'Його лопаті прискорюють повітря й створюють тягу.',
         'Its blades accelerate air to produce thrust.',
+      ],
+    ),
+    term(
+      'whoop',
+      'frame',
+      ['Вуп', 'Whoop'],
+      [
+        'Мікрокоптер із кільцевим захистом навколо пропелерів.',
+        'A small quad with guards surrounding the propellers.',
+      ],
+    ),
+    term(
+      'motor',
+      'propulsion',
+      ['Двигун', 'Motor'],
+      [
+        'Перетворює електричну енергію на обертання вала.',
+        'Converts electrical energy into shaft rotation.',
       ],
     ),
   ],

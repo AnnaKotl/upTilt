@@ -1,10 +1,37 @@
 import { lesson, term, type ChapterContent } from '../chapter';
+import { edgeManual } from '../transmitter';
 import { studyTitles } from '../study-titles';
 
 export const equipment: ChapterContent = {
   intro: [
-    'Для польоту з видом від першої особи потрібні радіопульт і спосіб бачити відео. Пульт передає команди, а окуляри чи монітор показують кадр. У симуляторі роль пульта може виконувати сумісний USB-контролер.',
-    'Flying from a first-person view requires a way to send commands and see the video. The transmitter handles control, while goggles or a monitor show the picture. In a simulator, a compatible USB controller can serve as the transmitter.',
+    'На RadioMaster TX16S MK3 два стіки дають чотири незалежні команди. У розкладці Mode 2 спробуй змінити лише газ. А тепер посунь правий стік навскіс і знайди обидві осі, що відгукнулися.',
+    'Two sticks on a RadioMaster TX16S MK3 give you four independent controls. In this Mode 2 layout, try moving only the throttle. Then move the right stick diagonally and find both axes that respond.',
+  ],
+  bridge: {
+    topic: 'firmware',
+    label: ['Що зберігає профіль EdgeTX', 'What an EdgeTX profile stores'],
+  },
+  reading: [
+    {
+      label: 'MULTI · Protocols',
+      url: 'https://www.multi-module.org/basics/supported-protocols',
+    },
+    {
+      label: 'ExpressLRS',
+      url: 'https://www.expresslrs.org/quick-start/getting-started/',
+    },
+    {
+      label: 'EdgeTX · USB Joystick',
+      url: edgeManual + 'model-settings/model-setup/usb-joystick',
+    },
+    {
+      label: 'EdgeTX · Channel Monitor',
+      url: 'https://manual.edgetx.org/color-radios/channel-monitor',
+    },
+    {
+      label: 'RadioMaster · TX16S MK3',
+      url: 'https://radiomasterrc.com/products/tx16s-mk3-radio-controller',
+    },
   ],
   lessons: [
     lesson(
@@ -27,12 +54,48 @@ export const equipment: ChapterContent = {
         'A stick moves through a continuous range. A switch usually has a small number of fixed positions. The display and indicators show transmitter status or the current selection.',
       ],
       [
-        'У симуляторі вікно вводу дає побачити, яку вісь програма зчитує при русі стіка.',
-        'A simulator’s input screen lets you see which axis the software reads as you move a stick.',
+        'Почни з пари SF та SH. Обидва мають по два стани, але після відпускання поводяться по-різному.',
+        'Start with SF and SH. Both have two states, but they behave differently when you let go.',
       ],
+      {
+        detail: {
+          reference: {
+            label: 'EdgeTX · User Interface',
+            url: edgeManual + 'user-interface',
+          },
+        },
+      },
     ),
   ],
   terms: [
+    term(
+      'gimbal',
+      'sticks',
+      ['Механізм стіка', 'Gimbal'],
+      [
+        'Вузол, у якому рухається стік. Датчики зчитують його положення по двох осях.',
+        'The assembly that holds the stick and senses its position on two axes.',
+      ],
+    ),
+    term(
+      'rf-module',
+      'controls',
+      ['Радіомодуль', 'RF module'],
+      [
+        'Частина пульта, що передає команди приймачу по радіо. Для прямого USB-з’єднання з грою цей канал не потрібен.',
+        'The part of a radio that sends commands to a receiver over the air. A wired USB game connection bypasses that link.',
+      ],
+    ),
+    term(
+      'ELRS',
+      'controls',
+      ['Система радіокерування', 'ExpressLRS'],
+      [
+        'Відкрита система радіокерування. Модуль пульта та приймач мають підтримувати сумісні версії ExpressLRS і спільний діапазон.',
+        'An open radio control system. The module and receiver need compatible ExpressLRS versions and a common frequency band.',
+      ],
+      'ELRS',
+    ),
     term(
       'stick',
       'sticks',
@@ -56,8 +119,35 @@ export const equipment: ChapterContent = {
       'controls',
       ['Перемикач', 'Switch'],
       [
-        'Орган керування з окремими фіксованими положеннями.',
-        'A control with distinct fixed positions.',
+        'Орган керування з окремими положеннями. Може фіксуватися або повертатися пружиною.',
+        'A control with distinct positions. It may latch or spring back when released.',
+      ],
+    ),
+    term(
+      'channel',
+      'controls',
+      ['Канал керування', 'Control channel'],
+      [
+        'Окреме числове значення на виході профілю, наприклад команда крену.',
+        'One numeric output of a model profile, such as a roll command.',
+      ],
+    ),
+    term(
+      'trim',
+      'controls',
+      ['Тример', 'Trim'],
+      [
+        'Клавіша для невеликих крокових поправок. Її вплив задає профіль.',
+        'A rocker for small incremental adjustments. Its effect depends on the model.',
+      ],
+    ),
+    term(
+      'mix',
+      'controls',
+      ['Мікшування', 'Mixing'],
+      [
+        'Правила, за якими пульт перетворює входи на значення каналів.',
+        'Rules that translate input sources into channel values.',
       ],
     ),
   ],

@@ -40,6 +40,17 @@ const references = entry?.sources ?? chapter.sources;
       ))}
     </div>
     <slot />
+    {!note && chapter.bridge && (
+      <div class="my-5 text-sm text-muted">
+        {text.related} ·{' '}
+        <a
+          class="text-accent underline decoration-dotted underline-offset-4"
+          href={pageUrl(locale, 'knowledge/' + chapter.bridge.topic)}
+        >
+          {chapter.bridge.label[i]}
+        </a>
+      </div>
+    )}
     {related && (
       <div class="mb-5 text-sm text-muted">
         {text.related} ·{' '}
@@ -63,6 +74,11 @@ const references = entry?.sources ?? chapter.sources;
       class="mt-12 flex flex-wrap items-center justify-end gap-x-5 gap-y-2 font-mono text-xs text-muted"
       data-references
     >
+      <span class="w-full text-right text-ink">
+        {locale === 'uk'
+          ? 'Джерела й додаткові матеріали'
+          : 'Sources and further reading'}
+      </span>
       {note && (
         <button
           data-mark
