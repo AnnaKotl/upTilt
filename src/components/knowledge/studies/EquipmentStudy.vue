@@ -36,7 +36,7 @@ function move(e: PointerEvent, i: number) {
     @update:model-value="showAxis"
     :sequence="[400, 50, 100, 150, 200, 250, 300, 350]"
     interpolate
-    :title="uk ? 'Монітор Mode 2' : 'Mode 2 monitor'"
+    :title="uk ? 'Стіки в Mode 2' : 'Mode 2 stick inputs'"
   >
     <div class="mx-auto flex max-w-lg justify-between gap-5">
       <div v-for="i in [0, 2]" :key="i" class="flex-1">
@@ -140,8 +140,8 @@ function move(e: PointerEvent, i: number) {
       <b>Mode 2.</b>
       {{
         uk
-          ? 'Перетягни будь-який стік навскіс або зміни одну вісь повзунком. На моніторі залишиться остання позиція. Шкала від −100 до +100% показує хід осі. Нуль означає середину ходу.'
-          : 'Drag either stick diagonally or move one slider. The monitor holds the last position. The −100 to +100% scale represents axis travel. Zero marks the midpoint.'
+          ? 'Перетягни стік навскіс або зміни одну вісь повзунком. Стік залишиться там, де ти його відпустиш. Шкала від −100% до +100% показує хід стіка. Нуль — середина ходу.'
+          : 'Drag a stick diagonally or use a slider to move it along one axis. In this demo, the stick stays where you leave it. The scale runs from −100% to +100%, with zero at the midpoint.'
       }}
     </template>
   </StudyFrame>

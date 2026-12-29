@@ -3,14 +3,14 @@ import { references } from './references';
 export const radiosNotes = [
   lesson(
     'usb-radio',
-    ['Чи потрібен ELRS для гри?', 'Do I need ELRS to play?'],
+    ['Чи потрібен ELRS для симулятора?', 'Do I need ELRS for a simulator?'],
     [
-      'Коли пульт працює як USB-джойстик, команди потрапляють до комп’ютера кабелем. Для цієї перевірки важливі режим джойстика й кабель з передаванням даних. Вбудований радіомодуль у цьому шляху не бере участі.',
-      'In USB joystick mode the computer gets commands through the cable. Check joystick support and use a data cable. The built-in radio module is outside this path.',
+      'Для тренувань через USB радіомодуль не потрібен. Пульт має підтримувати режим USB-джойстика, а кабель — передавання даних. Саме кабелем команди зі стіків надходять до комп’ютера.',
+      'You can fly in a simulator over USB without using the radio’s RF module. You just need a radio that supports USB joystick mode and a cable that carries data.',
     ],
     [
-      'Якщо вибираєш між TX16S MKII 4-in-1 та ELRS для симулятора, спершу порівняй хват і доступність перемикачів. Для майбутньої сумісності з приймачем окремо запиши його протокол та діапазон.',
-      'When comparing MKII 4-in-1 and ELRS editions for simulation, start with grip and switch reach. For future receiver compatibility, separately record the receiver protocol and band.',
+      'Якщо обираєш між TX16S MKII 4-in-1 та ELRS для симулятора, перевір, чи зручно тримати пульт і чи дістаєш до тумблерів. Якщо плануєш літати на коптері, з’ясуй, який протокол і діапазон частот підтримує його приймач.',
+      'Both the 4-in-1 and ELRS versions of the TX16S MKII work over USB. Try the grip and see how easily you can reach the switches. If you plan to fly a quad as well, check which protocol and frequency band its receiver uses.',
     ],
     { detail: { reference: references.stick } },
   ),
@@ -18,14 +18,17 @@ export const radiosNotes = [
 export const sticksNotes = [
   lesson(
     'centres',
-    ['Чому газ не в центрі?', 'Why is throttle off-centre?'],
     [
-      'Пружина повертає вісь до механічного центру. На типовому пульті Mode 2 для коптера вертикальна вісь лівого стіка може залишатись там, де її відпустили. Це залежить від механіки конкретного пульта.',
-      'A spring returns an axis to its mechanical centre. On a typical Mode 2 quad radio the left vertical axis may stay where you release it. This depends on the actual gimbal setup.',
+      'Чому стік газу не повертається в центр?',
+      'Why doesn’t the throttle stick return to centre?',
+    ],
+    [
+      'Пружина повертає стік до центру. На пульті для коптера вісь газу зазвичай не центрується. У Mode 2 це вертикальна вісь лівого стіка. Відпусти його й подивись, чи залишиться він у тому самому положенні.',
+      'A spring normally returns a stick to centre. On most radios set up for quads, the throttle stays where you leave it. In Mode 2, that’s the up-and-down movement of the left stick.',
     ],
     [
       'Порівняй лівий і правий стіки на екрані Analogs. Спершу відпусти їх, потім постав обидва посередині рукою. Різницю між цими двома спостереженнями легко помилково прийняти за збите калібрування.',
-      'Compare both sticks on the Analogs screen. First release them, then centre both by hand. The difference between those observations can easily be mistaken for a calibration error.',
+      'Open Analogs and let go of both sticks. Now centre them by hand. If the throttle only reaches the midpoint when you move it there, check whether that axis has a centring spring before you suspect a calibration problem.',
     ],
     { detail: { reference: references.hw } },
   ),
@@ -35,12 +38,12 @@ export const controlsNotes = [
     'switch-types',
     ['Кнопка, тумблер чи ручка?', 'Button, switch or dial?'],
     [
-      'Для вибору елемента подумай, скільки станів має дія і чи треба пам’ятати вибір після відпускання. SF фіксує положення. SH повертається пружиною. S1 дає плавну зміну значення.',
-      'Ask how many states you need and whether the choice should persist after release. SF latches, SH springs back and S1 gives a continuous range.',
+      'Чи має перемикач залишатися в обраному положенні? SF фіксується, а SH повертається назад, щойно його відпускаєш. Ручка S1 дає змогу змінювати значення плавно.',
+      'Should the control stay where you leave it? SF holds its position, SH springs back when you let go, and the S1 dial lets you adjust a value gradually.',
     ],
     [
-      'Для симулятора уяви три дії. Перезапуск кола потребує одного натискання, вибір виду має зберігатися, гучність хочеться змінювати поступово. Який елемент ти обереш для кожної? Це приклади можливих призначень.',
-      'Imagine three simulator actions. Restarting a lap takes one press, a view choice should persist and volume changes gradually. Which control would you pick for each? These are possible bindings.',
+      'Уяви, що хочеш одним натисканням перезапустити коло, зафіксувати вибраний ракурс і плавно змінювати гучність. Який із трьох елементів ти призначиш для кожної дії?',
+      'Suppose you want to restart a lap with one press, keep a camera view selected and adjust the volume smoothly. Which control would you choose for each task?',
     ],
     { detail: { reference: references.hw } },
   ),
@@ -48,27 +51,27 @@ export const controlsNotes = [
 export const menuNotes = [
   lesson(
     'monitor',
-    ['Дві смуги Channel Monitor', 'Two Channel Monitor bars'],
+    ['Дві смуги Channel Monitor', 'Why does Channel Monitor show two bars?'],
     [
       'У кольоровому інтерфейсі EdgeTX нижня смуга показує результат мікшування, верхня — вихід після остаточної обробки. Якщо вони збігаються, ти бачиш однакові значення на двох різних етапах.',
-      'In the EdgeTX colour interface the bottom bar shows the mix and the top bar shows the final output. Matching bars mean the values happen to agree at two different stages.',
+      'On an EdgeTX colour screen, the lower bar shows the result of the mix. The upper bar shows the channel output after the output settings take effect. If the bars line up, both stages are giving you the same value.',
     ],
     [
       'У прикладі мікс передає рух стіка без змін. Спробуй інверсію лише на виході. Знак верхнього числа зміниться, а нижня смуга залишиться на своєму боці. У центрі різниці не видно.',
-      'Here the mix passes the stick through unchanged. Try reversing just the output. The upper value changes sign while the lower bar stays on the same side. At centre the difference disappears.',
+      'In this example, the mix passes the stick input through unchanged. Move the stick off centre and reverse the output. The upper bar switches sides while the lower one stays put. At centre, both read zero.',
     ],
     { detail: { reference: references.screen } },
   ),
   lesson(
     'hardware-check',
-    ['Пульт бачить кнопку?', 'Does the radio see the key?'],
+    ['Пульт бачить кнопку?', 'Does the radio register the button press?'],
     [
-      'На TX16S MK3 почни із SYS → Hardware → Debug. У Keys перевір дискретний елемент, в Analogs — вісь стіка або ручку. Стеж за позначкою саме того елемента, який рухаєш.',
-      'On the TX16S MK3 start in SYS → Hardware → Debug. Check discrete controls in Keys and axes or knobs in Analogs. Watch the indicator for the control you actually move.',
+      'На TX16S MK3 відкрий SYS → Hardware → Debug. У Keys перевір кнопки й тумблери, а в Analogs — стіки, повзунки та поворотні ручки. Рухай по одному елементу й стеж за його індикатором.',
+      'On the TX16S MK3, open SYS → Hardware → Debug. Use Keys for buttons and switches, and Analogs for sticks, sliders and dials. Move one control at a time and watch its indicator.',
     ],
     [
       'Якщо SH змінює стан у Keys, але в грі нічого не відбувається, перевір наступні ланки. Чи змінюється канал у моніторі? Чи бачить його гра? Запиши останнє місце, де рух ще видно.',
-      'If SH changes in Keys but nothing happens in the game, check the next stages. Does the channel monitor change? Does the game see it? Record the last place where the change still appears.',
+      'If SH registers in Keys but the simulator doesn’t respond, check Channel Monitor, then the simulator’s input screen. Where was the last place you could see the switch change state?',
     ],
     { detail: { reference: references.hw } },
   ),
@@ -79,8 +82,8 @@ export const extraTerms = [
     'usb-radio',
     ['USB-джойстик', 'USB joystick'],
     [
-      'Режим, у якому комп’ютер отримує осі й кнопки від пульта через USB.',
-      'Mode that supplies controller axes and buttons to a computer via USB.',
+      'У цьому режимі пульт передає комп’ютеру положення осей та стани кнопок через USB.',
+      'A mode in which the radio sends axis positions and button presses to a computer over USB.',
     ],
   ),
   term(

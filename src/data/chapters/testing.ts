@@ -7,8 +7,8 @@ import { lesson, term, type ChapterContent } from '../chapter';
 
 export const testing: ChapterContent = {
   intro: [
-    'Під час вправи стік повернувся в центр чи програма перестала записувати його положення? Пересувай часову позначку над двома навчальними журналами й знайди момент, коли відповіді бракує.',
-    'Did the stick return to centre or did the software stop recording its position? Move the cursor across two sample logs and find the moment when you cannot tell.',
+    'Стік повернувся в центр чи програма перестала записувати його положення? Пересувай позначку часу вздовж двох графіків. Знайди проміжок, у якому даних для відповіді бракує.',
+    'Did the stick return to centre, or did the software stop recording? Move the time marker across both traces and find the interval where the log can’t tell you.',
   ],
   bridge: {
     topic: 'equipment',
@@ -29,8 +29,8 @@ export const testing: ChapterContent = {
         'Start with an expectation. If the profile maps the left stick to throttle, moving it up should raise the throttle bar. Record the simulator version, profile and controller connection. Open the input screen, make one movement and note which bar responds.',
       ],
       [
-        'Приклад запису після трьох спроб: «У профілі A щоразу рухається смуга тангажу, смуга газу стоїть». Повтори з іншою копією профілю, змінивши лише призначення осі. Додай обидва результати й знімок екрана. Це дає змогу перевірити припущення про профіль, навіть якщо причина ще невідома.',
-        'A note after three attempts might read “With profile A the pitch bar moves every time and the throttle bar stays still.” Repeat with a copy of the profile, changing only the axis assignment. Include both results and a screenshot so someone else can test the profile hypothesis.',
+        '«У профілі A в усіх трьох спробах рухається індикатор тангажу, а індикатор газу залишається на місці». Зроби копію профілю, зміни лише призначення осі й повтори перевірку. Додай до опису обидва результати й знімок екрана.',
+        '“In all three attempts with profile A, the pitch bar moved while the throttle bar stayed still.” Copy the profile, change just the axis assignment and repeat the test. Include both results and a screenshot so someone else can reproduce the issue.',
       ],
       { children: repeatableCheckNotes },
     ),
@@ -43,7 +43,7 @@ export const testing: ChapterContent = {
       ],
       [
         'Уяви запис вправи: таймер іде від 0 до 20 с, а значення однієї осі відсутні між 8 і 10 с. Познач цей інтервал як пропуск даних. Нуль був би виміряним значенням. За самим пропуском визначити положення стіка неможливо.',
-        'Imagine a practice recording lasting 20 seconds with no samples for one axis between seconds 8 and 10. Mark that interval as missing data. Zero would be a measured value. The gap alone cannot tell you where the stick was.',
+        'Imagine a 20-second log with no readings for one axis between 8 and 10 seconds. Mark that interval as a gap. A zero would mean the logger actually recorded a value. A gap tells you nothing about the stick’s position.',
       ],
       {
         children: readingALogNotes,
@@ -72,7 +72,7 @@ export const testing: ChapterContent = {
       'reading-a-log',
       ['Журнал', 'Log'],
       [
-        'Запис подій або вимірювань у часі.',
+        'Запис подій або вимірювань із часовими позначками. Розмовна назва — «лог».',
         'A record of events or measurements over time.',
       ],
     ),

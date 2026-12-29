@@ -101,15 +101,15 @@ function scrub(event: PointerEvent) {
       ></template
     >
     <template #caption>
-      <b>{{ uk ? 'Положення осі крену.' : 'Roll axis position.' }}</b>
+      <b>{{ uk ? 'Положення стіка по осі крену.' : 'Roll stick position.' }}</b>
       {{
         traces[1][time] === null
           ? uk
-            ? 'У записі A є точка на нулі. У B немає вимірювання. Якщо з’єднати сусідні точки лінією, пропуск буде непомітний.'
-            : 'A records a zero. B has no sample. Drawing a line across the gap would hide the missing data.'
+            ? 'У записі A зафіксовано нуль, у B вимірювання немає. Якщо з’єднати сусідні точки лінією, пропуск стане непомітним.'
+            : 'Log A shows a reading of zero. Log B has no reading at all. Drawing a line between the neighbouring samples would hide the gap.'
           : uk
             ? 'У цей момент значення збігаються. Знайди три секунди, для яких порівняння неможливе.'
-            : 'The readings agree here. Find the three timestamps where comparison is impossible.'
+            : 'Both readings match here. Find the three times when a reading is missing.'
       }}
     </template>
   </StudyFrame>

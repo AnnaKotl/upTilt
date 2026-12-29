@@ -51,7 +51,7 @@ const steady = frameTimes(0);
     </svg>
     <template #controls
       ><label
-        >{{ uk ? 'Пауза' : 'Extra delay'
+        >{{ uk ? 'Додаткова затримка' : 'Extra delay'
         }}<input v-model.number="n" type="range" min="0" max="25" /><output
           class="min-w-14"
           >{{ n }} {{ uk ? 'мс' : 'ms' }}</output
@@ -64,8 +64,8 @@ const steady = frameTimes(0);
       {{ (100 / 6 + n).toFixed(1).replace('.', uk ? ',' : '.') }}
       {{
         uk
-          ? 'мс. Наступні кадри коротші, щоб укластися в той самий час.'
-          : 'ms. The subsequent frames shorten to fit the same span.'
+          ? 'мс. Зміни затримку й простеж за тривалістю трьох останніх кадрів.'
+          : 'ms. Adjust the delay and watch how long the last three frames stay on screen.'
       }}</template
     >
   </StudyFrame>

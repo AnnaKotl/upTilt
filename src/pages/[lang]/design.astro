@@ -27,19 +27,27 @@ const text = t(locale);
         </h2>
         <p class="font-display text-4xl font-bold">Play — upTilt</p>
         <p class="mt-6 leading-8">
-          Manrope — Українська абетка. І Ї Є Ґ.
+          Manrope — <span lang="uk">Українська абетка. І Ї Є Ґ.</span>
           <br />
-          Explore every detail.
+          <span lang="en">Explore every detail.</span>
         </p>
         <p class="mt-6 font-mono text-sm text-accent">
           JetBrains Mono / FPV_01
         </p>
       </div>
-      <div class="grid grid-cols-2 gap-3">
-        <div class="border border-line bg-panel p-6">Surface / panel</div>
-        <div class="border border-accent p-6 text-accent">Signal / accent</div>
-        <div class="p-6 text-ink">Aa / primary</div>
-        <div class="p-6 text-muted">Aa / secondary</div>
+      <div class="grid gap-3 wrap-anywhere sm:grid-cols-2">
+        <div class="border border-line bg-panel p-6">
+          {locale === 'uk' ? 'Тло панелі' : 'Surface / panel'}
+        </div>
+        <div class="border border-accent p-6 text-accent">
+          {locale === 'uk' ? 'Акцент' : 'Signal / accent'}
+        </div>
+        <div class="p-6 text-ink">
+          {locale === 'uk' ? 'Аа / основний текст' : 'Aa / primary'}
+        </div>
+        <div class="p-6 text-muted">
+          {locale === 'uk' ? 'Аа / допоміжний текст' : 'Aa / secondary'}
+        </div>
       </div>
     </div>
     <SceneGate

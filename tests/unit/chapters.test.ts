@@ -2,12 +2,36 @@ import { describe, expect, it } from 'vitest';
 import { content } from '../../src/data/chapters';
 import { topics } from '../../src/data/topics';
 import { chapters } from '../../src/lib/chapters';
+import { searchTerm } from '../../src/lib/search-term';
 import { knowledgeRecords } from '../../src/lib/knowledge-index';
 import { locales, pageUrl } from '../../src/lib/i18n';
 
 const chapterEntries = (id: string) =>
   chapters.find((chapter) => chapter.topic.id === id)!.entries;
 const indexed = new Set(knowledgeRecords().map((record) => record.url));
+
+it.each([
+  ['льотніка', 'anatomy', 'FC'],
+  ['польотником', 'anatomy', 'FC'],
+  ['пропів', 'anatomy', 'propeller'],
+  ['проп', 'anatomy', 'propeller'],
+  ['батці', 'power', 'battery'],
+  ['акумом', 'power', 'battery'],
+])(
+  'matches the glossary entry for %s in the Ukrainian search index',
+  (query, topic, id) => {
+    const url = pageUrl('uk', 'knowledge/' + topic) + '#term-' + id;
+    const entry = knowledgeRecords().find((record) => record.url === url);
+    const word = searchTerm(query, 'uk');
+    expect(entry?.filters?.word).toContain(word);
+    expect(entry?.content).toContain(word);
+  },
+);
+
+it('preserves technical IDs and unrelated words in search', () => {
+  expect(searchTerm('Пропуски пакетів FC', 'uk')).toBe('пропуски пакетів fc');
+  expect(searchTerm('Props', 'en')).toBe('props');
+});
 
 describe('chapter links', () => {
   it.each(topics)(

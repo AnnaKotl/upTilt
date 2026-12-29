@@ -6,11 +6,11 @@ import { studyTitles } from '../study-titles';
 export const video: ChapterContent = {
   intro: [
     'На записі з окулярів видно і ворота, і цифри в кутах. Що з цього зняла камера? Розділи кадр на шари й знайди показники, яких немає на самій трасі.',
-    'Your goggle recording shows a gate and numbers in the corners. Which parts did the camera capture? Separate the layers and find the readings that were never on the track.',
+    'Your goggles recorded a gate with numbers in the corners of the picture. Which details came from the camera? Separate the layers to see what the on-screen display added.',
   ],
   bridge: {
     topic: 'power',
-    label: ['Як читати вольти й mAh', 'Reading volts and mAh'],
+    label: ['Напруга й витрачений заряд', 'Voltage and charge used'],
   },
   reading: [
     {
@@ -24,11 +24,11 @@ export const video: ChapterContent = {
       studyTitles['video/video-path'],
       [
         'Камера створює зображення, відеопередавач (VTX) передає сигнал, а відеоприймач (VRX) приймає його для показу на екрані.',
-        'The camera captures the image, the video transmitter (VTX) sends the signal, and the video receiver (VRX) receives it for display.',
+        'The camera captures the scene. The video transmitter (VTX) sends the feed to a video receiver (VRX), which passes it to the display.',
       ],
       [
-        'Окуляри й монітор виконують ту саму роль у цьому ланцюгу: показують кадр. Приймач може бути вбудований в екран або стояти окремо.',
-        'Goggles and monitors serve the same purpose in this chain: they show the received picture. The receiver may be built into the display or separate.',
+        'В окулярах і на моніторі ти бачиш отримане відео. Приймач може бути вбудованим або окремим.',
+        'You can watch the feed on goggles or a monitor. Either can use a built-in or separate receiver.',
       ],
       { children: videoPathNotes },
     ),
@@ -40,8 +40,8 @@ export const video: ChapterContent = {
         'An on-screen display (OSD) overlays data on the video. Available readings depend on the sensors and configuration.',
       ],
       [
-        'Вольти описують напругу. Позначка mAh у полі витраченого заряду — це оцінка кількості заряду, що пройшов через коло.',
-        'Volts measure voltage. When mAh is shown for charge used, it estimates how much charge has passed through the circuit.',
+        'Значення з позначкою V показує напругу. У полі витраченого заряду число в mAh показує, скільки заряду, за оцінкою системи, уже використано.',
+        'Look for V to find the voltage. In the charge used field, the reading in mAh estimates how much charge the quad has drawn from the battery.',
       ],
       { children: osdNotes },
     ),
@@ -54,7 +54,7 @@ export const video: ChapterContent = {
     term(
       'OSD',
       'osd',
-      ['Екранні показники', 'On-Screen Display'],
+      ['Екранні показники', 'On-screen display'],
       [
         'Дані поверх відео, наприклад напруга акумулятора.',
         'Data overlaid on the video, such as battery voltage.',
@@ -64,10 +64,10 @@ export const video: ChapterContent = {
     term(
       'dvr',
       'video-path',
-      ['Запис відео', 'Digital video recorder'],
+      ['Цифровий відеореєстратор', 'Digital video recorder'],
       [
-        'Функція запису отриманого відео в сумісних окулярах. Склад запису залежить від пристрою.',
-        'Records the received picture in compatible goggles. What is included depends on the device.',
+        'В окулярах записує отримане відео. Наявність екранних показників у записі залежить від пристрою й налаштувань.',
+        'In FPV goggles, the DVR records the incoming video. Whether it captures the overlay depends on the device and its settings.',
       ],
       'DVR',
     ),

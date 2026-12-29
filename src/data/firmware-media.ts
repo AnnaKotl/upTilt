@@ -12,8 +12,8 @@ export const firmwareMedia: (MediaEntry & { lesson: string })[] = [
     name: 'Betaflight App',
     featured: true,
     description: {
-      uk: 'Вітальна вкладка та Firmware Flasher у версії 2026.6.2. Починаючи з 2026.6.1, Setup показує орієнтацію й стан плати, а калібрування перенесено до Sensors. Для старішої встановленої прошивки звір сумісність у документації перед завантаженням застосунку.',
-      en: 'Welcome and Firmware Flasher in version 2026.6.2. Since 2026.6.1, Setup shows orientation and board status, while calibration lives under Sensors. Check the documentation for compatibility if your flight controller runs an older firmware release.',
+      uk: 'На знімках — вкладки Welcome і Firmware Flasher у Betaflight App 2026.6.2. З версії 2026.6.1 орієнтацію та стан плати дивись у Setup, а датчики калібруй у Sensors. Якщо на платі старіша прошивка, перевір у документації, яка версія застосунку її підтримує.',
+      en: 'These screenshots show Welcome and Firmware Flasher in Betaflight App 2026.6.2. From version 2026.6.1 onwards, use Setup to check board orientation and status, and Sensors to calibrate the sensors. For older firmware, check the documentation to see which app version supports it.',
     },
     links: [
       {
@@ -49,8 +49,8 @@ export const firmwareMedia: (MediaEntry & { lesson: string })[] = [
     name: 'EdgeTX',
     featured: true,
     description: {
-      uk: 'Два екрани з посібника EdgeTX 2.12 для пультів із кольоровим дисплеєм. Mixes показує прив’язки до каналів, USB Joystick — інтерфейс обміну з комп’ютером.',
-      en: 'Two screens from the EdgeTX 2.12 manual for colour-screen radios. Mixes shows channel assignments. USB Joystick is the interface to the computer.',
+      uk: 'На знімках із посібника EdgeTX 2.12 для пультів із кольоровим екраном видно, які сигнали надходять на кожен канал (Mixes) і як комп’ютер розпізнає канали пульта через USB (USB Joystick).',
+      en: 'These screenshots come from the EdgeTX 2.12 manual for radios with colour displays. Mixes shows which inputs feed each channel. USB Joystick determines how the computer sees those channels over USB.',
     },
     links: [
       { label: 'EdgeTX Buddy', url: 'https://buddy.edgetx.org/' },
@@ -80,8 +80,8 @@ export const inavNote = {
   id: 'inav',
   title: { uk: 'Якщо на платі встановлено INAV', en: 'If the board runs INAV' },
   text: {
-    uk: 'INAV має власний настільний Configurator для сумісних плат і версій. За назвою плати та версією прошивки звіряй, який застосунок потрібен саме тобі.',
-    en: 'INAV has its own desktop Configurator for compatible boards and firmware versions. Check the board name and firmware version to find the right application.',
+    uk: 'Для INAV є окрема програма — INAV Configurator. Перевір, чи підтримує INAV твою плату та яка версія програми сумісна зі встановленою прошивкою.',
+    en: 'INAV has its own desktop application, INAV Configurator. Check that INAV supports your board and that the Configurator version matches the firmware on it.',
   },
   url: 'https://github.com/iNavFlight/inav-configurator/releases',
 };

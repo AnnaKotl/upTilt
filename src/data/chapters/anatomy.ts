@@ -9,8 +9,8 @@ import { studyTitles } from '../study-titles';
 
 export const anatomy: ChapterContent = {
   intro: [
-    'Коли коптер нахиляється, що саме виконує команду? На кресленні вупа роздивись, де закріплені мотори, яка плата ними керує і звідки пілот бачить політ.',
-    'When the quad banks, which parts carry out the command? Explore this exploded view of a whoop to find the motor mounts, the board that controls the motors and the pilot’s viewpoint.',
+    'Як коптер виконує команду нахилитися? На схемі вупа — мікрокоптера із захистом пропелерів — знайди плату керування, двигуни й камеру, через яку пілот бачить політ.',
+    'What makes a quad bank when you move the stick? Explore the parts of a whoop, a tiny quad with prop guards. Find the flight controller, the motors it controls and the camera that gives you a pilot’s-eye view.',
   ],
   bridge: {
     topic: 'fundamentals',
@@ -25,7 +25,7 @@ export const anatomy: ChapterContent = {
         'The frame holds the motors, electronics and camera in position. On some models a canopy protects part of the electronics and holds the camera.',
       ],
       [
-        'У whoop захист є частиною рами навколо пропелерів. У відкритій рамі двигуни закріплені на променях, а пропелери відкриті.',
+        'У вупа (whoop) захисні кільця навколо пропелерів є частиною рами. На відкритій рамі двигуни кріпляться до променів, а навколо пропелерів немає захисту.',
         'On a whoop, the frame wraps around the propellers to protect them. On an open frame, motors mount on arms and the propellers are exposed.',
       ],
       { children: frameNotes },
@@ -34,12 +34,12 @@ export const anatomy: ChapterContent = {
       'controller',
       studyTitles['anatomy/controller'],
       [
-        'Польотний контролер (FC) обробляє команди та дані сенсорів. Регулятор обертів (ESC) керує подачею електроенергії до двигуна відповідно до цих команд.',
-        'The flight controller (FC) processes commands and sensor readings. An electronic speed controller (ESC) controls how power is delivered to a motor in response.',
+        'Польотний контролер (FC) обробляє команди пілота й покази датчиків. Для кожного двигуна він обчислює окрему команду. Регулятор обертів (ESC) за цією командою керує двигуном.',
+        'The flight controller (FC) uses stick inputs and sensor readings to work out what each motor should do. An electronic speed controller (ESC) then drives each motor.',
       ],
       [
-        'На маленькому коптері ці функції можуть бути на одній платі. Спільна плата об’єднує апаратні вузли, хоча в кожного своя роль.',
-        'On a small quad these functions can share a single circuit board while remaining distinct jobs.',
+        'У мікрокоптері один польотний контролер і чотири регулятори обертів можуть міститися на спільній платі.',
+        'A micro quad can fit the flight controller and all four ESCs on a single board.',
       ],
       { children: controllerNotes },
     ),
@@ -48,11 +48,11 @@ export const anatomy: ChapterContent = {
       studyTitles['anatomy/propulsion'],
       [
         'Двигун обертає пропелер, а лопаті прискорюють повітря. Саме пропелер створює тягу, яка діє на коптер.',
-        'The motor turns the propeller, and its blades accelerate air. The propeller produces the thrust acting on the quad.',
+        'The motor spins the propeller. As its blades push air down, the air pushes the quad up. That force is thrust.',
       ],
       [
-        'На дошці деталей можна окремо роздивитися металевий двигун і легкий лопатевий пропелер. Разом вони утворюють один рушійний вузол.',
-        'On the parts board, compare the metal motor with the lightweight propeller. Together they form one propulsion unit.',
+        'Роздивись двигун і пропелер окремо. Пропелер кріпиться на валу двигуна. Разом вони створюють тягу.',
+        'Look at the motor and propeller separately. The propeller fits onto the motor shaft, so the two spin together.',
       ],
       { children: propulsionNotes },
     ),
@@ -71,17 +71,17 @@ export const anatomy: ChapterContent = {
     term(
       'FC',
       'controller',
-      ['Польотний контролер', 'Flight Controller'],
+      ['Польотний контролер', 'Flight controller'],
       [
-        'Обробляє команди пілота й покази датчиків та обчислює команди для двигунів.',
-        'Uses pilot commands and sensor readings to calculate motor commands.',
+        'За командами пілота й показами датчиків визначає, як має працювати кожен двигун. Розмовні назви — «польотник» і «льотнік».',
+        'Uses stick inputs and sensor readings to calculate a command for each motor.',
       ],
       'FC',
     ),
     term(
       'ESC',
       'controller',
-      ['Регулятор обертів', 'Electronic Speed Controller'],
+      ['Регулятор обертів', 'Electronic speed controller'],
       [
         'Керує живленням двигуна за командами польотного контролера.',
         'Controls power to the motor in response to flight controller commands.',
@@ -93,8 +93,8 @@ export const anatomy: ChapterContent = {
       'propulsion',
       ['Пропелер', 'Propeller'],
       [
-        'Його лопаті прискорюють повітря й створюють тягу.',
-        'Its blades accelerate air to produce thrust.',
+        'Лопаті пропелера прискорюють повітря й створюють тягу. Розмовно кажуть «проп», у множині — «пропи».',
+        'A propeller produces thrust by accelerating air. Pilots often call propellers “props”.',
       ],
     ),
     term(
@@ -112,7 +112,7 @@ export const anatomy: ChapterContent = {
       ['Двигун', 'Motor'],
       [
         'Перетворює електричну енергію на обертання вала.',
-        'Converts electrical energy into shaft rotation.',
+        'Converts electrical energy into the rotary motion that spins the propeller.',
       ],
     ),
   ],

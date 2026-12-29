@@ -5,11 +5,14 @@ import { studyTitles } from '../study-titles';
 export const workbench: ChapterContent = {
   intro: [
     'Згори видно лише блискучий край паяного з’єднання. Що під ним? Вибери деталь і знайди її на збільшеному розрізі. Почни з металевого виводу й простеж шлях до мідної доріжки.',
-    'From above, you see only the shiny edge of a solder joint. What lies beneath it? Select a part to locate it in the enlarged section. Trace the connection from the metal lead to the copper track.',
+    'From above, you can see the shiny surface of a solder joint. What’s underneath? Select a part in the enlarged cross-section and follow the connection from the component lead to the copper trace.',
   ],
   bridge: {
     topic: 'anatomy',
-    label: ['Яку роботу виконує плата коптера', 'What a quad’s board does'],
+    label: [
+      'Яку роботу виконує плата коптера',
+      'What the flight controller does',
+    ],
   },
   reading: [
     {
@@ -39,12 +42,12 @@ export const workbench: ChapterContent = {
       'joints',
       ['Паяне з’єднання', 'A solder joint'],
       [
-        'Припій утворює електричний і механічний контакт між металевими поверхнями. Флюс допомагає прибрати оксиди і змочити поверхню припоєм.',
+        'Припій механічно з’єднує металеві поверхні й забезпечує електричний контакт. Флюс допомагає видалити оксиди, щоб розплавлений припій краще змочував метал.',
         'Solder forms an electrical and mechanical connection between metal surfaces. Flux helps remove oxides so solder can wet the surface.',
       ],
       [
-        'Навчитись розрізняти майданчик, доріжку та вивід зручно на окремій навчальній платі. Мультиметр у режимі прозвонювання допомагає перевірити неперервність на знеструмленій платі.',
-        'A practice board is a good place to learn to identify pads, traces and leads. A multimeter’s continuity mode can check for a connection on an unpowered board.',
+        'На навчальній платі знайди контактний майданчик, доріжку та вивід компонента. На знеструмленій платі перевірити електричне з’єднання можна мультиметром у режимі перевірки цілісності кола (Continuity).',
+        'On a practice board, identify a pad, a trace and a component lead. With the board disconnected from power, you can use a multimeter’s continuity mode to check whether two points are electrically connected.',
       ],
       { children: jointsNotes },
     ),
@@ -54,7 +57,7 @@ export const workbench: ChapterContent = {
     term(
       'PCB',
       'boards',
-      ['Друкована плата', 'Printed Circuit Board'],
+      ['Друкована плата', 'Printed circuit board'],
       [
         'Основа для компонентів із провідними доріжками між контактами.',
         'A board that supports components and connects their contacts with conductive traces.',
@@ -76,7 +79,7 @@ export const workbench: ChapterContent = {
       ['Припій', 'Solder'],
       [
         'Металевий матеріал, який після застигання утворює провідне з’єднання.',
-        'A metal that forms a conductive joint as it solidifies.',
+        'A metal alloy that forms an electrically conductive joint as it solidifies.',
       ],
     ),
     term(

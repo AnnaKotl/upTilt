@@ -16,7 +16,7 @@ const lang = uk ? 0 : 1;
   </h2>
   <p>
     {uk
-      ? 'Почни у вільному польоті з широкими проміжками. Переходь далі, коли вправу вдається повторити кілька разів поспіль.'
+      ? 'Почни у вільному польоті на відкритій ділянці. Переходь до наступної вправи, коли вдається повторити маневр кілька разів поспіль.'
       : 'Start in free flight with plenty of space. Move on when you can repeat an exercise several times in a row.'}
   </p>
   <ol class="exercise-list">
@@ -25,7 +25,10 @@ const lang = uk ? 0 : 1;
         <h3>{title[lang]}</h3>
         <p>{text[lang]}</p>
         <p class="exercise-check">
-          <strong>{uk ? 'Орієнтир.' : 'Aim for.'}</strong> {check[lang]}
+          <strong class="block">
+            {uk ? 'На що звернути увагу' : 'What to look for'}
+          </strong>{' '}
+          {check[lang]}
         </p>
       </li>
     ))}

@@ -101,14 +101,14 @@ const roll = computed(() => rollAt(time.value));
         time >= 60
           ? uk
             ? 'Стік уже в центрі. Ліворуч модель вирівнялась, а в Acro обертання припинилося і крен залишився.'
-            : 'The stick is centred again. The left view has levelled out. In Acro the roll stops but the bank remains.'
+            : 'The stick is back at centre. On the left, the quad has levelled out. In Acro, it has stopped rolling but is still banked.'
           : time === 0
             ? uk
               ? 'Посунь час уперед. Між кадрами видно положення стіка крену.'
-              : 'Move forward in time. The roll stick sits between the two views.'
+              : 'Move the slider forwards. Watch the stick indicator between the two views.'
             : uk
               ? 'Ліворуч стік задає кут, праворуч — швидкість обертання. Що довше тримаєш стік в Acro, то більший кут крену.'
-              : 'On the left the stick sets an angle. In Acro it sets a rotation rate, so holding it longer produces a larger turn.'
+              : 'On the left, stick position sets the bank angle. In Acro, it sets the roll rate. The longer you hold the stick over, the further the quad rolls.'
       }}
     </template>
   </StudyFrame>

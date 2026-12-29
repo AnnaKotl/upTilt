@@ -77,8 +77,8 @@ onMounted(() => (ready.value = true));
             ? 'Точка P на осі диполя. У цьому напрямку поле випромінювання нульове.'
             : 'P lies on the dipole axis. The radiated field is zero in this direction.'
           : uk
-            ? 'Відстань до контуру показує відносну амплітуду поля. У напрямку P вона максимальна.'
-            : 'Distance to the contour shows relative field amplitude. It is greatest towards P.'
+            ? 'Відстань від центра до контуру показує відносну амплітуду поля. У напрямку точки P вона найбільша.'
+            : 'The distance from the centre to the outline represents relative field strength. It reaches its maximum in the direction of P.'
       }}
     </figcaption>
   </figure>

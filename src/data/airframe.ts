@@ -35,8 +35,8 @@ export const parts = [
     width: 0.1,
     scale: 2.8,
     description: {
-      uk: 'Пропелер сидить на валу двигуна. Під металевим ковпачком видно мідні обмотки.',
-      en: 'The propeller sits on the motor shaft. Copper windings are visible beneath the metal bell.',
+      uk: 'Пропелер кріпиться до вала двигуна. Під металевим ротором видно мідні обмотки.',
+      en: 'The propeller fits onto the motor shaft. You can see the copper windings under the motor bell.',
     },
   },
   {
@@ -54,7 +54,7 @@ export const parts = [
   },
   {
     id: 'board',
-    uk: 'Плата керування',
+    uk: 'Польотний контролер',
     en: 'Flight controller',
     x: 0.17,
     y: 0.49,
@@ -62,7 +62,7 @@ export const parts = [
     scale: 1.81,
     description: {
       uk: 'На цій платі містяться датчики та електроніка керування. Тонкі мідні доріжки з’єднують компоненти.',
-      en: 'This board carries the sensors and control electronics. Thin copper tracks connect the components.',
+      en: 'Sensors and control electronics share this board. Thin copper traces connect the components.',
     },
   },
   {
@@ -74,7 +74,7 @@ export const parts = [
     width: 0.16,
     scale: 2.52,
     description: {
-      uk: 'Маленька камера в носовій частині дає вид із борту. Її об’єктив захищає край обтічника.',
+      uk: 'Камера в носовій частині показує пілоту, що перед коптером. Край обтічника захищає об’єктив.',
       en: 'The small forward-facing camera provides the onboard view. The edge of the canopy helps protect its lens.',
     },
   },
@@ -87,8 +87,8 @@ export const parts = [
     width: 0.16,
     scale: 1.85,
     description: {
-      uk: 'Тонкий елемент позаду обтічника — антена. Вона є частиною радіосистеми коптера.',
-      en: 'The slender element behind the canopy is an antenna. It forms part of the quad’s radio system.',
+      uk: 'Позаду обтічника видно тонку антену. Вона забезпечує радіозв’язок.',
+      en: 'The thin wire behind the canopy acts as an antenna.',
     },
   },
   {
@@ -120,14 +120,14 @@ export const parts = [
   {
     id: 'mounts',
     uk: 'Втулки',
-    en: 'Mounting bushes',
+    en: 'Mounting bushings',
     x: 0.87,
     y: 0.78,
     width: 0.11,
     scale: 1.4,
     description: {
-      uk: 'Втулки утворюють посадкові місця між корпусом і рамою.',
-      en: 'The bushes form mounting seats between the body and the frame.',
+      uk: 'Втулки слугують опорами в місцях кріплення деталей до рами.',
+      en: 'These bushings support the parts where they attach to the frame.',
     },
   },
   {
@@ -172,14 +172,14 @@ export const parts = [
   {
     id: 'esc',
     uk: 'Регулятор обертів',
-    en: 'Speed controller',
+    en: 'Electronic speed controller',
     x: 0.2,
     y: 0.35,
     width: 0.16,
     scale: 1.8,
     description: {
-      uk: 'На оглядовій схемі це окремий електронний модуль двигунів.',
-      en: 'The display shows the motor electronics as a separate module.',
+      uk: 'Регулятор обертів (ESC) керує двигуном за командами польотного контролера.',
+      en: 'The electronic speed controller (ESC) drives the motor in response to commands from the flight controller.',
     },
   },
   {
@@ -191,8 +191,8 @@ export const parts = [
     width: 0.15,
     scale: 2.4,
     description: {
-      uk: 'Приймач належить до радіоканалу керування.',
-      en: 'The receiver belongs to the radio control link.',
+      uk: 'Приймає команди з пульта й передає їх польотному контролеру.',
+      en: 'The receiver passes commands from your radio to the flight controller.',
     },
   },
   {
@@ -204,8 +204,8 @@ export const parts = [
     width: 0.16,
     scale: 2.1,
     description: {
-      uk: 'Відеопередавач належить до каналу зображення з камери.',
-      en: 'The video transmitter belongs to the camera video link.',
+      uk: 'Надсилає відео з бортової камери на приймач в окулярах або моніторі.',
+      en: 'The video transmitter sends the camera feed to the receiver in your goggles or monitor.',
     },
   },
 ] as const;

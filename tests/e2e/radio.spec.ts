@@ -58,7 +58,7 @@ test.describe('touch reading', () => {
       contents.getByRole('link', { name: 'Wavelength' }),
     ).toBeVisible();
     await contents.getByRole('button', { name: 'Close' }).tap();
-    const drone = page.getByRole('link', { name: 'Drone · RX' });
+    const drone = page.getByRole('link', { name: 'Quad · RX' });
     await drone.tap();
     await expect(page.locator('#radio-note')).toContainText('Receiver');
     await drone.tap();
@@ -69,20 +69,49 @@ test.describe('touch reading', () => {
   });
 });
 
+test('colloquial searches open the right glossary entries with reduced motion', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [query, id] of [
+    ['льотніка', 'FC'],
+    ['пропів', 'propeller'],
+    ['батка', 'battery'],
+  ]) {
+    await page.goto('uk/knowledge/search/?q=' + encodeURIComponent(query));
+    const link = page.locator('.search-results a').first();
+    await expect(link).toHaveAttribute('href', new RegExp('#term-' + id + '$'));
+    await link.click();
+    const entry = page.locator('#term-' + id);
+    await expect(entry).toHaveAttribute('open', '');
+    await expect(entry.locator('.term-chevron')).toHaveCSS(
+      'transition-duration',
+      '0s',
+    );
+    await entry.locator('summary').click();
+    await expect(entry).not.toHaveAttribute('open');
+  }
+});
+
 test('glossary keeps keyboard focus and reverses a pending close', async ({
   page,
 }) => {
   await page.goto('uk/knowledge/radio/');
   const term = page.locator('#term-TX');
   const title = term.locator('summary');
+  const chevron = title.locator('.term-chevron');
+  await expect(chevron.locator('svg')).toBeVisible();
+  await expect(chevron).toHaveCSS('transform', 'none');
   await title.press('Enter');
   await expect(term.locator('.term-body')).toHaveCSS('opacity', '1');
   await title.press('Space');
   await title.press('Enter');
   await expect(term.locator('.term-body')).toHaveCSS('opacity', '1');
   await expect(title).toBeFocused();
+  await expect(chevron).toHaveCSS('transform', 'matrix(0, 1, -1, 0, 0, 0)');
   await title.press('Enter');
   await expect(term).not.toHaveAttribute('open');
+  await expect(chevron).toHaveCSS('transform', 'none');
   await page.keyboard.press('Tab');
   await expect(page.locator('#term-RX summary')).toBeFocused();
 });

@@ -13,7 +13,7 @@ const labels = uk
   <StudyFrame
     v-model="n"
     :sequence="[1, 2, 0]"
-    :title="uk ? 'Коло обертання' : 'Swept diameter'"
+    :title="uk ? 'Коло обертання' : 'Propeller diameter'"
   >
     <svg viewBox="0 0 600 325" aria-hidden="true">
       <circle cx="300" cy="145" r="132" class="leader" />
@@ -58,7 +58,7 @@ const labels = uk
     <template #caption>{{
       uk
         ? 'Зміни кількість лопатей і простеж, чи виходять їхні кінчики за пунктир. Радіус залишається 15 мм.'
-        : 'Change the blade count and follow the tips along the dotted line. The radius stays at 15 mm.'
+        : 'Change the blade count. Do the tips extend past the dotted circle? The radius stays at 15 mm.'
     }}</template>
   </StudyFrame>
 </template>

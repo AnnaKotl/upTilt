@@ -30,8 +30,8 @@ export const fields = [
     uk: 'Струм',
     en: 'Current',
     text: {
-      uk: 'Це струм, який у цей момент споживає коптер. Його вимірюють в амперах.',
-      en: 'The current drawn by the quad at this instant, measured in amperes.',
+      uk: 'Струм, який зараз споживає коптер, в амперах.',
+      en: 'The current the quad is drawing, in amperes.',
     },
   },
   {
@@ -50,8 +50,8 @@ export const fields = [
     uk: 'Якість зв’язку',
     en: 'Link quality',
     text: {
-      uk: 'Відсоток очікуваних пакетів керування, які отримав приймач. Відеосигнал має окремий канал.',
-      en: 'Percentage of expected control packets received. The video feed uses a separate link.',
+      uk: 'Відсоток очікуваних пакетів керування, які дійшли до приймача. Якість відеозв’язку цей показник не відображає.',
+      en: 'The percentage of expected control packets that reached the receiver. This reading tells you nothing about video quality.',
     },
   },
   {
@@ -70,8 +70,8 @@ export const fields = [
     en: 'Altitude',
     value: '12 m',
     text: {
-      uk: 'Висота відносно початкової позначки.',
-      en: 'Height relative to the starting reference.',
+      uk: 'Висота відносно точки зльоту. Від’ємне значення означає, що коптер нижче цієї точки.',
+      en: 'Height above or below the take-off point. A negative reading means the quad is below that level.',
     },
   },
   {
@@ -80,8 +80,8 @@ export const fields = [
     en: 'Motor speed',
     value: '9 200 RPM',
     text: {
-      uk: 'Кількість обертів двигуна за хвилину. Це умовний показник для цього кадру.',
-      en: 'Motor revolutions per minute. The value shown here belongs to the sample scene.',
+      uk: 'Кількість обертів двигуна за хвилину. Число на екрані наведено для прикладу.',
+      en: 'Motor speed in revolutions per minute. The figure shown here is an example.',
     },
   },
   {
@@ -96,12 +96,12 @@ export const fields = [
   },
   {
     id: 'speed',
-    uk: 'Наземна швидкість',
+    uk: 'Шляхова швидкість',
     en: 'Ground speed',
     value: '14 km/h',
     text: {
       uk: 'Швидкість відносно землі за даними GPS. Набір полів залежить від датчиків і профілю OSD.',
-      en: 'GPS speed over the ground. The available fields depend on the sensors and OSD profile.',
+      en: 'Speed over the ground, measured by GPS. Which readings you see depends on your sensors and OSD profile.',
     },
   },
 ] as const;

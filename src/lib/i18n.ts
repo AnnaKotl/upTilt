@@ -28,7 +28,8 @@ export const messages = {
       'Будова спортивного FPV-дрона, фізика польоту й короткі пояснення термінів.',
     explore: 'Дослідити будову',
     core: 'Ядро знань',
-    coreText: 'Обери напрямок. Кожна деталь має своє місце.',
+    coreText:
+      'Обери тему, щоб розібратися в будові коптера, керуванні та фізиці польоту.',
     back: 'Повернутися',
     soon: 'Матеріали цього розділу готуються.',
     scene: 'Навчальна модель',
@@ -37,7 +38,7 @@ export const messages = {
     simple: 'Спрощений вигляд',
     palette: 'Палітра',
     type: 'Шрифти',
-    designText: 'Попередні напрямки оформлення. Вибір можна змінити.',
+    designText: 'Варіанти оформлення сайту. Вибір можна змінити.',
     author: 'Авторка — Анна Котляр',
   },
   en: {
@@ -62,17 +63,19 @@ export const messages = {
     intro:
       'A visual guide to racing quadcopters, flight physics and FPV terminology.',
     explore: 'Explore the anatomy',
-    core: 'Knowledge core',
-    coreText: 'Choose a path. Every component has its place.',
+    core: 'Core topics',
+    coreText:
+      'Explore how a quad works, what the controls do and how it flies.',
     back: 'Go back',
-    soon: 'Learning materials for this section are being prepared.',
-    scene: 'Study model',
+    soon: 'This section is still in progress.',
+    scene: 'Demo model',
     load: 'Explore in 3D',
     fallback: 'Schematic view of a quadcopter',
     simple: 'Simplified view',
     palette: 'Palette',
     type: 'Typography',
-    designText: 'Early visual directions. Your selection can be changed.',
+    designText:
+      'Preview the site’s colours and fonts. You can change your selection at any time.',
     author: 'Created by Anna Kotlyar',
   },
 } as const satisfies Record<Locale, Record<string, string | readonly string[]>>;

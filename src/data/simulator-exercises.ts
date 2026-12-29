@@ -39,12 +39,12 @@ export const simulatorExercises = [
     id: 'rectangle',
     title: ['Прямокутник', 'Rectangle'],
     text: [
-      'Облети чотири орієнтири. Після кожного повороту зроби коротку пряму ділянку. Повтори у зворотному напрямку.',
-      'Fly around four landmarks. Add a short straight after every turn, then repeat in the opposite direction.',
+      'Вибери чотири орієнтири на кутах прямокутника. Облети їх, вирівнюючи траєкторію після кожного повороту. Повтори у зворотному напрямку.',
+      'Pick four landmarks that form a rectangle. Fly around them, straightening out after each turn. Then fly the same route in reverse.',
     ],
     check: [
-      'Чотири кути читаються, сторони не зливаються в коло.',
-      'All four corners are distinct and the sides stay straight.',
+      'На траєкторії видно чотири окремі повороти й прямі між ними.',
+      'You can see four distinct turns with a straight stretch between each pair.',
     ],
   },
   {
@@ -52,7 +52,7 @@ export const simulatorExercises = [
     title: ['Орбіта', 'Orbit'],
     text: [
       'Вибери один орієнтир. Облети його по широкому колу, тримаючи в кадрі, потім зміни напрямок.',
-      'Pick a landmark and circle it on a wide line, keeping it in view. Then circle the other way.',
+      'Fly a wide circle around a landmark, keeping it in view. Then fly the circle in the opposite direction.',
     ],
     check: [
       'Радіус і висота приблизно однакові від початку до кінця.',
@@ -63,12 +63,12 @@ export const simulatorExercises = [
     id: 'slalom',
     title: ['Змійка', 'Slalom'],
     text: [
-      'Візьми три або чотири віртуальні стійки в ряд і обходь їх почергово зліва та справа.',
-      'Set up three or four virtual posts in a line and alternate left and right around them.',
+      'Знайди три або чотири стійки в ряд. Пролети змійкою, оминаючи їх по черзі зліва і справа.',
+      'Find a row of three or four posts and weave between them, passing each one on the opposite side to the last.',
     ],
     check: [
-      'Однаковий ритм між стійками й жодного торкання.',
-      'A steady rhythm between posts and no contact.',
+      'Ти тримаєш рівний ритм і не зачіпаєш жодної стійки.',
+      'You keep a steady rhythm and clear every post.',
     ],
   },
   {
@@ -85,10 +85,10 @@ export const simulatorExercises = [
   },
   {
     id: 'gate-laps',
-    title: ['Кола через ворота', 'Gate laps'],
+    title: ['Кола через ворота', 'Laps through gates'],
     text: [
       'Збери короткий віртуальний маршрут із прямих, широкого повороту й кількох воріт. Повтори його без гонитви за часом.',
-      'Make a short virtual course with straights, a wide turn and a few gates. Repeat it at a comfortable pace.',
+      'Set up a short course with a few gates, some straights and a wide turn. Fly several laps at a comfortable pace.',
     ],
     check: [
       'Три чисті кола поспіль зі схожою траєкторією.',

@@ -3,14 +3,14 @@ import { references } from './references';
 export const frameNotes = [
   lesson(
     'dimensions',
-    ['Що саме виміряли?', 'Which dimension is it?'],
+    ['Що саме виміряли?', 'What does the size refer to?'],
     [
-      'У назві мікрокоптера число часто вказує на колісну базу. На кресленні шукай Wheelbase. У квадрокоптера це зазвичай відстань між осями двох протилежних моторів по діагоналі.',
-      'A micro quad’s name often hints at its wheelbase. Look for “Wheelbase” on the drawing. On a quad it usually measures the diagonal between opposite motor centres.',
+      'Число в назві мікрокоптера часто позначає базу рами (wheelbase). На кресленні квадрокоптера це зазвичай відстань по діагоналі між центрами протилежних двигунів.',
+      'The number in a micro quad’s name often refers to its wheelbase. On a frame drawing, look for the diagonal measurement between the centres of two opposite motors.',
     ],
     [
       'Накресли відрізок 65 мм. Якщо це база, кільця виходять за обидва його кінці. Для футляра потрібні зовнішні габарити, а для пропелера — діаметр, який допускає рама.',
-      'Draw a 65 mm line. If it is the wheelbase, the guards extend past both ends. A case needs the outer dimensions. A prop needs the diameter the frame supports.',
+      'Draw a 65 mm line to represent the wheelbase. The prop guards extend beyond both ends. To choose a case, measure the full width and length. To choose props, check the diameter the frame can accommodate.',
     ],
     { detail: { reference: references.air } },
   ),
@@ -18,10 +18,10 @@ export const frameNotes = [
 export const controllerNotes = [
   lesson(
     'aio',
-    ['Що об’єднує AIO', 'What an AIO combines'],
+    ['Що є на платі AIO?', 'What’s on an AIO board?'],
     [
-      'FC описує роль польотного контролера, ESC — роль регулятора обертів. AIO означає, що кілька функцій розміщено на одній платі. Точний перелік залежить від моделі та ревізії.',
-      'FC describes the flight controller’s job. ESC describes a speed controller’s job. An all-in-one board combines functions on a single PCB. The exact list depends on the model and revision.',
+      'На платі AIO (all-in-one) поєднано кілька пристроїв, наприклад польотний контролер (FC) і регулятори обертів (ESC). Набір залежить від моделі й ревізії плати.',
+      'An all-in-one (AIO) board combines several devices, typically a flight controller (FC) and electronic speed controllers (ESCs). What else is included depends on the board model and revision.',
     ],
     [
       'У специфікації знайди окремі згадки про FC, ESC, приймач і відеопередавач. Біля кожного запиши «на платі», «окремо» або «невідомо». З одного напису AIO неможливо встановити наявність приймача.',
@@ -31,14 +31,14 @@ export const controllerNotes = [
   ),
   lesson(
     'sensors',
-    ['Що відчуває плата', 'What the board senses'],
+    ['Що вимірюють датчики?', 'What do the sensors measure?'],
     [
       'Гіроскоп вимірює, як швидко плата обертається. Нерухомий нахилений контролер і нерухомий горизонтальний можуть давати майже однакові покази гіроскопа. Для оцінки нахилу в спокої корисні дані акселерометра.',
-      'A gyroscope measures rotation rate. A tilted board at rest can give almost the same gyro readings as a level board at rest. The accelerometer helps estimate tilt while stationary.',
+      'The gyro measures how fast the board rotates. Hold the board still, first level and then tilted. The gyro reading will be close to zero in both positions. The accelerometer helps tell the two positions apart.',
     ],
     [
       'Уяви поворот книжки з горизонтального положення на ребро. Пік швидкості припадає на рух між цими положеннями. Коли тримаєш книжку нерухомо, швидкість знову нульова, хоча кут змінився.',
-      'Imagine turning a book from flat to upright. The rate peaks during the movement. Once you hold it still the rate returns to zero, even though the angle has changed.',
+      'Imagine lifting a book from flat on a desk to standing on its edge. Its angular speed peaks as you turn it, then drops to zero as soon as you hold it still. The angle has changed even though the book has stopped moving.',
     ],
     { detail: { reference: references.setup } },
   ),
@@ -49,11 +49,11 @@ export const propulsionNotes = [
     ['Діаметр і кількість лопатей', 'Diameter and blade count'],
     [
       'Діаметр пропелера — діаметр кола, яке описує кінчик лопаті. Кількість лопатей рахують окремо. У трилопатевого пропелера лінія між двома кінчиками не проходить через вісь.',
-      'Prop diameter is the diameter of the circle swept by a blade tip. Count blades separately. On a three-blade prop, a line between two tips misses the centre.',
+      'A propeller’s diameter is the distance across the circle traced by a blade tip. On a three-bladed prop, measuring between two tips misses the centre and gives you too small a value.',
     ],
     [
-      'На малюнку відклади 15 мм від осі до кінчика. Повний діаметр буде 30 мм і для двох, і для трьох лопатей. Щоб перевірити сумісність, знадобиться ще й тип кріплення до мотора.',
-      'Measure 15 mm from the axis to the tip in a sketch. That gives a 30 mm diameter for both two and three blades. Compatibility also depends on the motor mounting interface.',
+      'На схемі від осі до кінчика лопаті 15 мм. Отже, діаметр пропелера становить 30 мм за будь-якої кількості лопатей. Для сумісності з двигуном важливий і спосіб кріплення пропелера до вала.',
+      'The blade tip is 15 mm from the shaft, so the propeller measures 30 mm across, regardless of blade count. Also check how the prop attaches to the motor shaft.',
     ],
     { detail: { reference: references.air } },
   ),
@@ -62,7 +62,7 @@ export const extraTerms = [
   term(
     'wheelbase',
     'dimensions',
-    ['Колісна база', 'Wheelbase'],
+    ['База рами', 'Wheelbase'],
     [
       'Для квадрокоптера зазвичай відстань між центрами протилежних моторів.',
       'Usually the diagonal distance between opposite motor centres on a quad.',
@@ -71,10 +71,10 @@ export const extraTerms = [
   term(
     'AIO',
     'aio',
-    ['Інтегрована плата', 'All-in-one'],
+    ['Інтегрована плата', 'All-in-one board'],
     [
       'Плата, що поєднує кілька функцій. Склад залежить від версії.',
-      'A board combining several functions. The list depends on the version.',
+      'A single circuit board that combines several functions. Check the specifications for your board revision.',
     ],
     'AIO',
   ),

@@ -22,25 +22,25 @@ let powerTimer = 0;
 let visibilityObserver: IntersectionObserver | undefined;
 const notes = [
   [
-    'У цьому профілі перемикач дозволяє роботу двигунів (ARMED) або блокує їх (DISARMED).',
-    'In this profile the switch arms or disarms the motors.',
+    'У цій демонстрації тумблер переводить коптер у стан ARMED, коли двигуни можуть обертатися, або DISARMED, коли їхній запуск заблоковано.',
+    'In this demo, the switch arms or disarms the quad. When armed, the motors can spin.',
   ],
   [
-    'У Mode 2 вертикальний рух лівого стіка змінює тягу (Throttle). Горизонтальний задає поворот навколо вертикальної осі (Yaw).',
-    'In Mode 2 the left stick controls thrust vertically and yaw horizontally. Yaw turns the nose left or right.',
+    'У Mode 2 рух лівого стіка вгору й униз змінює газ (Throttle), а вліво й вправо керує рисканням (Yaw) — поворотом носа навколо вертикальної осі.',
+    'In Mode 2, move the left stick up or down to change the throttle. Move it left or right to yaw the quad.',
   ],
   [
-    'Pitch — нахил носа вперед і назад. Roll — крен ліворуч або праворуч.',
+    'Тангаж (Pitch) — нахил носа вгору або вниз. Крен (Roll) — нахил коптера ліворуч або праворуч.',
     'Pitch tilts the nose up or down. Roll banks the quad left or right.',
   ],
   [
-    'ANGLE вирівнює коптер, коли стік повертається в центр. HORIZON поєднує самовирівнювання й вільніший нахил. В ACRO стік задає швидкість обертання.',
-    'Angle mode self-levels when the stick returns to centre. Horizon blends self-levelling with rate control. In Acro the stick commands a rotation rate.',
+    'В Angle коптер вирівнюється, коли відпускаєш правий стік у Mode 2. У Horizon самовирівнювання слабшає з відхиленням стіка. В Acro стік задає кутову швидкість.',
+    'In Angle mode, centring the roll and pitch stick levels the quad. In Horizon, self-levelling fades as you move the stick further from centre. In Acro, the stick sets the rate of rotation.',
   ],
 ];
 const switchNote = [
-  'Призначення цього перемикача залежить від профілю моделі в передавачі.',
-  'The model profile determines what this switch does.',
+  'Дія тумблера залежить від налаштувань моделі на пульті та призначення каналу в коптері чи симуляторі.',
+  'What the switch does depends on the active model on your radio and how the quad or simulator interprets the channel.',
 ];
 const cueRotation: Record<string, number> = {
   up: 0,
@@ -458,19 +458,19 @@ onBeforeUnmount(() => {
         :style="controlNoteAt"
         >{{ controls[noteControl][locale]
         }}<template v-if="noteControl === 1"
-          ><br />↕ Throttle · {{ locale === 'uk' ? 'тяга' : 'thrust' }}<br />↔
-          Yaw ·
-          {{ locale === 'uk' ? 'поворот носа' : 'turn the nose' }}</template
+          ><br />↕ Throttle · {{ locale === 'uk' ? 'газ' : 'adjust power'
+          }}<br />↔ Yaw ·
+          {{ locale === 'uk' ? 'рискання' : 'turn left or right' }}</template
         ><template v-if="noteControl === 2"
-          ><br />↕ Pitch · {{ locale === 'uk' ? 'нахил носа' : 'tilt the nose'
+          ><br />↕ Pitch · {{ locale === 'uk' ? 'тангаж' : 'nose up or down'
           }}<br />↔ Roll ·
-          {{ locale === 'uk' ? 'крен убік' : 'bank sideways' }}</template
+          {{ locale === 'uk' ? 'крен' : 'bank left or right' }}</template
         ><template v-if="noteControl >= notes.length">
           ·
           {{
             locale === 'uk'
-              ? 'Призначення задає профіль моделі'
-              : 'Assignable per model'
+              ? 'Залежить від налаштувань моделі'
+              : 'Varies by model'
           }}</template
         ></span
       >

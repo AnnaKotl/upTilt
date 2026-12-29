@@ -83,12 +83,12 @@ const labels = uk
         ? [
             'Усі чотири мітки на місці. З боків є поля.',
             'Верхній і нижній краї поза екраном. Коло зберегло форму.',
-            'Усі мітки видно, але горизонтальний діаметр став довшим.',
+            'Усі мітки видно, але коло розтягнулося по горизонталі.',
           ]
         : [
-            'Four marks remain, with space on either side.',
-            'Top and bottom edges are missing. The circle stays round.',
-            'All marks remain, but the horizontal diameter has grown.',
+            'All four marks are visible, with bars on either side.',
+            'The top and bottom are cropped, but the circle stays round.',
+            'All four marks are visible, but the circle has stretched into an oval.',
           ])[n]
     }}</template>
   </StudyFrame>

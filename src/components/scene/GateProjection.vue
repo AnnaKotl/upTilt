@@ -38,22 +38,22 @@ const uk = computed(() => locale.value === 'uk');
 const terms = computed(() =>
   uk.value
     ? {
-        D: 'Діаметр кільця. Відстані тут міряються в D, тож числа не залежать від масштабу сцени.',
-        dr: 'Переміщення — пряма відстань від точки старту до поточної. Не те саме, що пройдений шлях.',
-        vy: 'Вертикальна швидкість — як швидко змінюється висота. Відʼємна означає зниження.',
+        D: 'D — діаметр кільця. Тут відстані вимірюємо в діаметрах кільця.',
+        dr: 'Модуль переміщення — це відстань по прямій від старту до поточного положення коптера. Пройдений шлях враховує всі вигини траєкторії.',
+        vy: 'Вертикальна швидкість показує, як швидко змінюється висота. Від’ємне значення означає, що коптер знижується.',
         dy: 'Зміна висоти відносно точки старту.',
         direct:
-          'Прямизна: переміщення поділене на пройдений шлях. 1,00 — ідеально пряма; менше — політ із заворотами.',
-        mean: 'Середня шляхова швидкість: увесь пройдений шлях поділений на час.',
+          'Поділи відстань по прямій від старту на пройдений шлях. Значення 1,00 означає політ по прямій без зміни напрямку. Що більший обхід, то менше значення.',
+        mean: 'Щоб знайти середню швидкість, поділи весь пройдений шлях на час польоту.',
       }
     : {
-        D: 'Gate diameter. Distances here are counted in D, so the numbers do not depend on the scene scale.',
-        dr: 'Displacement — the straight line from launch to the current point. Not the same as distance travelled.',
-        vy: 'Vertical velocity — how fast height changes. Negative means descending.',
-        dy: 'Height change relative to the launch point.',
+        D: 'D is the gate diameter. Distances here are measured in gate diameters.',
+        dr: 'The magnitude of displacement is the straight-line distance from the start to the quad’s current position. Distance travelled includes every bend in the path.',
+        vy: 'Vertical speed tells you how fast the quad is climbing or descending. A negative value means it’s descending.',
+        dy: 'How far above or below its starting height the quad is now.',
         direct:
-          'Directness: displacement over distance travelled. 1.00 is a straight line; less means a curving path.',
-        mean: 'Mean speed: the whole path travelled divided by the time.',
+          'Divide the straight-line distance from the start by the distance flown. A value of 1.00 means the quad flew straight ahead. A detour or a change of direction lowers the ratio.',
+        mean: 'Average speed is the total distance flown divided by the elapsed time.',
       },
 );
 const title = computed(() => (uk.value ? 'Кінематика' : 'Kinematics'));
@@ -539,7 +539,7 @@ function nudge(amount: number) {
         >
         <div class="equation">
           <small>{{
-            uk ? 'Переміщення від старту' : 'Displacement from launch'
+            uk ? 'Переміщення від старту' : 'Displacement from the start'
           }}</small>
           <div>
             <TermNote :note="terms.dr">‖Δr‖</TermNote> = √(Δx² + Δy² + Δz²)
@@ -559,10 +559,10 @@ function nudge(amount: number) {
           primary
             ? uk
               ? 'Зміна висоти'
-              : 'Height change'
+              : 'Change in height'
             : uk
               ? 'Вертикальна швидкість'
-              : 'Vertical velocity'
+              : 'Vertical speed'
         }}</small>
         <span v-if="primary"
           ><TermNote :note="terms.dy">Δy</TermNote> =
@@ -653,11 +653,11 @@ function nudge(amount: number) {
             min="0"
             :max="lapSegments"
             v-model.number="step"
-            :aria-label="uk ? 'Час від початку прольоту' : 'Time since launch'"
+            :aria-label="uk ? 'Час від початку прольоту' : 'Elapsed time'"
             :aria-valuetext="fmt(time) + (uk ? ' с' : ' s')"
           />
           <small class="mean-speed"
-            >{{ uk ? 'Середня швидкість' : 'Mean speed' }} · s/t =
+            >{{ uk ? 'Середня швидкість' : 'Average speed' }} · s/t =
             {{ time > 0 ? fmt(active.length / time) : '—' }} D/{{
               uk ? 'с' : 's'
             }}</small

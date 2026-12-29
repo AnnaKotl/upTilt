@@ -13,7 +13,7 @@ const result = computed(() => Math.round((input.value * n.value) / 100));
     v-model="n"
     :sequence="[50, 100, 0, -50, -100]"
     interpolate
-    :title="uk ? 'Вага одного міксу' : 'One mix weight'"
+    :title="uk ? 'Вага одного міксу' : 'Mix weight'"
   >
     <svg viewBox="0 0 600 227" aria-hidden="true">
       <path class="leader" d="M150 100H450" />

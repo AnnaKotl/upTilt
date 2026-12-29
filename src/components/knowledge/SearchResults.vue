@@ -105,12 +105,12 @@ const status = computed(() => {
   if (failed.value)
     return uk
       ? 'Не вдалося завантажити пошук. Онови сторінку.'
-      : 'Search could not load. Refresh the page.';
+      : 'We couldn’t load the search index. Try refreshing the page.';
   if (loading.value) return uk ? 'Шукаємо…' : 'Searching…';
   if (!query.value)
     return uk
       ? 'Введи запит і натисни Enter.'
-      : 'Enter a query and press Enter.';
+      : 'Type a search term and press Enter.';
   if (!hits.value.length)
     return uk
       ? 'Збігів немає. Спробуй інший термін.'

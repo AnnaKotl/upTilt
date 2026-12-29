@@ -13,7 +13,7 @@ const volts = (v: number) =>
     v-model="n"
     :sequence="[0, 20, 5, 12]"
     interpolate
-    :title="uk ? 'Дві комірки, одна сума' : 'Two cells and one total'"
+    :title="uk ? 'Напруга двох комірок' : 'Two cells, one pack voltage'"
   >
     <svg viewBox="0 0 600 240" aria-hidden="true">
       <g
@@ -61,13 +61,13 @@ const volts = (v: number) =>
       ></template
     >
     <template #caption
-      >{{ uk ? 'Середнє в обох випадках' : 'The average stays at' }}
-      {{ volts(380) }}. {{ uk ? 'Менший показ' : 'Lower reading' }}
+      >{{ uk ? 'Середня напруга —' : 'The average is' }} {{ volts(380) }}.
+      {{ uk ? 'Нижча напруга —' : 'The lower reading is' }}
       <b>{{ volts(380 - n) }}</b>.
       {{
         uk
           ? 'Мітки показують відхилення від середнього.'
-          : 'Dots show deviation from the mean.'
+          : 'The dots show how far each cell voltage is from the average.'
       }}</template
     >
   </StudyFrame>

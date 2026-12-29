@@ -5,25 +5,28 @@ export const firstLapsNotes = [
     'inputs',
     ['Перевірка перед стартом', 'Check the controls first'],
     [
-      'У меню вводу гри пройди по одній осі за раз. Спершу посунь лівий стік тільки вгору, потім тільки вбік. Повтори з правим. Перевір назву, напрям і діапазон кожної смуги.',
+      'У налаштуваннях керування симулятора перевір кожну вісь окремо. Спершу посунь лівий стік угору, потім убік. Повтори з правим. Перевір, який індикатор реагує, у який бік і наскільки він зміщується.',
       'On the game’s input screen, move one axis at a time. Move the left stick straight up, then sideways. Repeat on the right. Check each bar’s name, direction and range.',
     ],
     [
-      'Якщо при русі вбік змінюються дві смуги, повтори рух повільно й порівняй із Channel Monitor. Відзнач, де вперше з’являється друга смуга. Так простіше відрізнити рух пальця від подвійного призначення.',
-      'If two bars change during a sideways move, repeat slowly and compare the channel monitor. Note where the second bar first moves. This helps separate finger movement from a duplicate binding.',
+      'Якщо під час руху вбік реагують два індикатори, повтори рух повільно. Звір покази з Channel Monitor. Де вперше реагує другий канал — уже на пульті чи тільки в грі?',
+      'If two bars move when you push the stick sideways, try again slowly. Do both bars move in Channel Monitor, or only in the simulator? You may have nudged the other axis or assigned the same input twice.',
     ],
     { detail: { reference: references.stick } },
   ),
   lesson(
     'pacing',
-    ['Чому 60 FPS смикаються?', 'Why can 60 FPS stutter?'],
     [
-      'FPS рахує кадри за час. Для плавності важливий також інтервал між сусідніми кадрами. За рівномірних 60 FPS це близько 16,7 мс. Середнє за секунду приховує окремі довгі паузи.',
-      'FPS counts frames over time. Smoothness also depends on the interval between frames. A steady 60 FPS means roughly 16.7 ms per frame. A one-second average hides individual long gaps.',
+      'Чому зображення смикається навіть за 60 FPS?',
+      'Why can a simulator stutter at 60 FPS?',
+    ],
+    [
+      'FPS показує кількість кадрів за секунду. На плавність впливають і паузи між кадрами. За рівномірних 60 FPS кадр змінюється приблизно кожні 16,7 мс. Середнє значення за секунду може приховати окремі довгі паузи.',
+      'A frame rate of 60 FPS means you see 60 frames in a second. If they arrive evenly, that’s one frame every 16.7 ms. The average can look fine even when an occasional long gap makes the picture stutter.',
     ],
     [
       'На двох стрічках однакова кількість оновлень за 100 мс. Знайди найбільший проміжок. Чим він довший, тим довше ти бачиш стару картинку. За цією стрічкою ще не визначиш затримку пульта.',
-      'Both strips contain the same number of updates in 100 ms. Find the widest gap. It shows how long the old picture remains. The strip alone cannot tell you controller latency.',
+      'Both timelines show the same number of frames in 100 ms. Find the widest gap. That’s how long the previous frame stays on screen. To measure input latency, you’d also need to know when the stick moved.',
     ],
     { detail: { reference: references.frames } },
   ),
@@ -31,14 +34,14 @@ export const firstLapsNotes = [
 export const flightModesNotes = [
   lesson(
     'release',
-    ['Що означає центр стіка?', 'What does centre mean?'],
+    ['Що означає центр стіка?', 'What happens when you centre the stick?'],
     [
       'У режимі Acro повернення стіка крену в центр задає нульову швидкість обертання. У режимі з вирівнюванням центр задає рівне положення по цій осі. За обох умов коптер може далі рухатися вбік.',
-      'In Acro, centring roll requests zero rotation rate. In a self-levelling mode it requests a level attitude on that axis. In either case the quad can continue moving sideways.',
+      'In Acro, centring the roll stick tells the quad to stop rolling. In a self-levelling mode, it tells the quad to return to zero bank. Either way, the quad can keep moving sideways.',
     ],
     [
-      'У повторі зупинись на кадрі повернення стіка. Через пів секунди порівняй нахил горизонту й положення воріт окремо. Один орієнтир показує обертання, інший допомагає помітити зміщення.',
-      'Pause a replay as the stick centres. Half a second later compare the slope of the horizon and the position of the gate separately. One shows rotation and the other helps reveal displacement.',
+      'Зупини повтор, коли стік повернеться в центр. Порівняй цей кадр із кадром через пів секунди. За нахилом горизонту оціни крен, а за положенням воріт — як змістився коптер.',
+      'Pause the replay as the stick returns to centre. Compare that frame with one half a second later. The horizon shows the bank angle. The gate’s position gives you a clue to how far the quad has moved.',
     ],
     { detail: { reference: references.acro } },
   ),
@@ -46,10 +49,10 @@ export const flightModesNotes = [
 export const practiceNotes = [
   lesson(
     'consistency',
-    ['Коли ускладнювати вправу', 'When to make it harder'],
+    ['Коли ускладнювати вправу', 'When to make the exercise harder'],
     [
       'Перед серією обери одну ознаку чистої спроби. Наприклад, пройдено всі ворота за порядком без перезапуску. Окремо записуй завершені спроби й час кожної.',
-      'Define a clean attempt before the set. For example, pass every gate in order without restarting. Record successful attempts and times separately.',
+      'Before you start, decide what counts as a clean lap. You might require every gate in order with no restarts. Keep a separate tally of clean laps and record the time for each.',
     ],
     [
       'Серія 24, 25, 26 секунд має розкид 2 секунди. Серія 20, 26, 30 — уже 10 секунд. Якщо мета сьогодні — повторюваність, перша серія вдаліша, хоча рекорд у другій.',
@@ -65,17 +68,17 @@ export const extraTerms = [
     ['Частота кадрів', 'Frames per second'],
     [
       'Кількість кадрів за секунду. Не відображає розподіл пауз між ними.',
-      'The number of frames per second. It hides the distribution of gaps between frames.',
+      'How many frames appear in a second. The figure alone doesn’t tell you how evenly they arrive.',
     ],
     'FPS',
   ),
   term(
     'range',
     'consistency',
-    ['Розкид часу', 'Time range'],
+    ['Розкид часу', 'Lap time spread'],
     [
       'Різниця між найповільнішим і найшвидшим колом у серії.',
-      'Difference between the slowest and fastest lap of a set.',
+      'The difference between the fastest and slowest lap times in a set.',
     ],
   ),
 ];

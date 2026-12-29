@@ -11,10 +11,10 @@ function refreshPosters() {
     model === 'seven'
       ? uk
         ? 'Коптер із відкритою карбоновою рамою'
-        : 'Open-frame quadcopter'
+        : 'Quadcopter with an open carbon fibre frame'
       : uk
         ? 'Спортивний мікрокоптер із захистом пропелерів'
-        : 'Ducted sport micro quadcopter';
+        : 'Micro quadcopter with prop guards';
   for (const art of document.querySelectorAll<HTMLElement>(
     '[data-aircraft-art]',
   )) {

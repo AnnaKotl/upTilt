@@ -4,8 +4,8 @@ import { studyTitles } from '../study-titles';
 
 export const power: ChapterContent = {
   intro: [
-    'Дві батареї мають напис 500 mAh. Чи однаковий у них запас енергії? Обери кількість однакових комірок у заводській збірці й простеж, які числа на етикетці зміняться.',
-    'Two batteries both say 500 mAh. Do they store the same energy? Select the number of identical cells in a factory pack and see which numbers change on the label.',
+    'На двох акумуляторах написано 500 mAh. Чи однаковий у них запас енергії? Зміни кількість однакових комірок, з’єднаних послідовно, і простеж, що зміниться на етикетці.',
+    'Two battery packs are both rated at 500 mAh. Do they store the same amount of energy? Change the number of identical cells in series and see which figures change on the label.',
   ],
   bridge: {
     topic: 'video',
@@ -26,12 +26,12 @@ export const power: ChapterContent = {
       'cells',
       studyTitles['power/cells'],
       [
-        'S вказує кількість послідовно з’єднаних комірок. За послідовного з’єднання їхні напруги додаються.',
-        'S indicates the number of cells in series. Connecting cells in series adds their voltages.',
+        'Число перед S показує, скільки комірок або груп комірок з’єднано послідовно. Їхні напруги додаються.',
+        'The number before S tells you how many cells or cell groups are connected in series. Their voltages add up.',
       ],
       [
-        'Дві однакові комірки з номінальною напругою 3,7 В дають 7,4 В номінально у збірці 2S. Номінальна напруга є довідковим значенням і відрізняється від поточної.',
-        'Two identical 3.7 V nominal cells give a nominal 7.4 V in a 2S pack. Nominal voltage is a reference value and differs from the live reading.',
+        'У батареї 2S дві комірки з номінальною напругою 3,7 В кожна дають разом 7,4 В. Це номінальна напруга батареї. Покази вольтметра залежать від заряду й навантаження.',
+        'Two cells rated at 3.7 V each give a 2S pack a nominal voltage of 7.4 V. The voltage you measure depends on the state of charge and the load.',
       ],
       { children: cellsNotes },
     ),
@@ -39,8 +39,8 @@ export const power: ChapterContent = {
       'capacity',
       ['Ємність, енергія й просідання', 'Capacity, energy and voltage sag'],
       [
-        'Ємність у mAh описує доступний заряд. Ват-години враховують і напругу, тому краще підходять для порівняння енергії батарей різної напруги.',
-        'Capacity in mAh describes available charge. Watt-hours include voltage, making them better for comparing energy across batteries with different voltages.',
+        'Ємність у міліампер-годинах (mAh) показує, скільки заряду може віддати акумулятор. Щоб порівняти запас енергії акумуляторів із різною напругою, зістав їхні ват-години (Wh).',
+        'A battery’s capacity in mAh tells you how much charge it can deliver. To compare the energy stored in packs with different voltages, look at their watt-hour ratings (Wh).',
       ],
       [
         'Коли струм зростає, напруга на клемах може просісти через внутрішній опір батареї. Після зменшення навантаження напруга частково відновлюється.',
@@ -52,12 +52,21 @@ export const power: ChapterContent = {
   terms: [
     ...extraTerms,
     term(
+      'battery',
+      'cells',
+      ['Акумулятор', 'Battery pack'],
+      [
+        'Джерело живлення з однієї чи кількох комірок, які можна заряджати повторно. Розмовні назви — «акум» і «батка».',
+        'One or more rechargeable cells that supply power to the quad. Pilots often shorten “battery pack” to “pack”.',
+      ],
+    ),
+    term(
       'series',
       'cells',
       ['Послідовне з’єднання', 'Series connection'],
       [
-        'Число перед S вказує кількість комірок у послідовному ланцюжку. Їхні напруги додаються.',
-        'The number before S counts the cells in series. Their voltages add up.',
+        'За послідовного з’єднання напруги комірок або груп додаються. Число перед S вказує їхню кількість.',
+        'The voltages of cells or groups connected in series add up. The number before S tells you how many are in series.',
       ],
       'S',
     ),

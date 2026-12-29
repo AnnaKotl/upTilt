@@ -3,7 +3,7 @@ import { topics } from '../../data/topics';
 import ChapterLink from './ChapterLink.vue';
 import { usePageLanguage } from '../../lib/page-language';
 import { currentAircraft, type Aircraft } from '../../lib/aircraft';
-import { ref, nextTick, onMounted, onBeforeUnmount } from 'vue';
+import { computed, ref, nextTick, onMounted, onBeforeUnmount } from 'vue';
 import PartPoster from './PartPoster.vue';
 import { parts, matPosition, separateBoards } from '../../data/airframe';
 import { useStudySelection } from '../../lib/useStudySelection';
@@ -67,24 +67,24 @@ function description(part: (typeof parts)[number]) {
     if (part.id === 'frame')
       return locale.value === 'uk'
         ? 'Від центральної пластини до двигунів розходяться чотири карбонові промені.'
-        : 'Four carbon arms run from the centre plate to the motors.';
+        : 'Four carbon fibre arms extend from the centre plate to the motors.';
     if (part.id === 'canopy')
       return locale.value === 'uk'
         ? 'Верхня пластина спирається на чотири стійки. Між пластинами видно камеру й плату.'
-        : 'Four posts support the top plate. The camera and electronics sit between the plates.';
+        : 'Four standoffs support the top plate. The camera and electronics sit between the plates.';
     if (part.id === 'camera')
       return locale.value === 'uk'
         ? 'Передня камера передає зображення з борту.'
         : 'The camera at the front provides the onboard view.';
     if (part.id === 'antenna')
       return locale.value === 'uk'
-        ? 'Антена виступає за задній край рами.'
-        : 'The antenna extends beyond the rear of the frame.';
+        ? 'На схемі видно антени приймача (RX) і відеопередавача (VTX).'
+        : 'The diagram shows the antennas for the receiver (RX) and video transmitter (VTX).';
   }
   if (model.value === 'whoop' && part.id === 'board')
     return locale.value === 'uk'
-      ? 'У компактній моделі електроніку згруповано на одній платі. Тут представлені польотний контролер, регулятори обертів, радіоприймач і відеопередавач.'
-      : 'The compact study groups the flight controller, electronic speed controllers, radio receiver and video transmitter on one board.';
+      ? 'У цій моделі на одній платі поєднано польотний контролер, регулятори обертів, радіоприймач і відеопередавач.'
+      : 'On this micro quad, a single board houses the flight controller, electronic speed controllers, radio receiver and video transmitter.';
   return part.description[locale.value];
 }
 function highlight(index: number | null) {
@@ -97,13 +97,17 @@ function highlight(index: number | null) {
   );
 }
 const aliases: Record<string, [string, string]> = {
-  propeller: ['Проп, пропи', 'Prop, props'],
-  battery: ['Акум, батка', 'Pack'],
-  board: ['Польотник', 'FC'],
-  canopy: ['Канопа', 'Canopy'],
-  motor: ['Мотор', 'Motor'],
-  'light-strip': ['Ледка', 'LED strip'],
+  propeller: ['Розмовно — проп, пропи', 'Also called a prop'],
+  battery: ['Розмовно — акум, батка', 'Also called a battery pack'],
+  board: ['Розмовно — польотник, льотнік', 'FC'],
+  canopy: ['Розмовно — канопа', ''],
+  motor: ['Мотор', ''],
 };
+const alias = computed(() => {
+  const id = parts[selected.value].id;
+  if (model.value === 'seven' && id === 'canopy') return;
+  return aliases[id]?.[locale.value === 'uk' ? 0 : 1];
+});
 function positionDialog() {
   const box = dialog.value?.element,
     button = opener.value;
@@ -204,13 +208,7 @@ async function open(event: Event, index: number) {
         <PartPoster class="dialog-render" :name="poster(parts[selected].id)" />
       </template>
       <template #alias>
-        <small
-          v-if="
-            aliases[parts[selected].id] &&
-            !(model === 'seven' && parts[selected].id === 'canopy')
-          "
-          >{{ aliases[parts[selected].id][locale === 'uk' ? 0 : 1] }}</small
-        >
+        <small v-if="alias">{{ alias }}</small>
       </template>
     </StudyNote>
   </section>

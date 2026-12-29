@@ -14,16 +14,10 @@ const terms = Object.fromEntries(radioTerms.map((term) => [term.id, term]));
 const { surface, noteAt, place } = usePointerNote();
 const equipment = computed(() => [
   {
-    name: signal.video
-      ? uk
-        ? 'Окуляри'
-        : 'Goggles'
-      : uk
-        ? 'Пульт'
-        : 'Controller',
+    name: signal.video ? (uk ? 'Окуляри' : 'Goggles') : uk ? 'Пульт' : 'Radio',
     term: terms[signal.video ? 'VRX' : 'TX'],
   },
-  { name: uk ? 'Коптер' : 'Drone', term: terms[signal.video ? 'VTX' : 'RX'] },
+  { name: uk ? 'Коптер' : 'Quad', term: terms[signal.video ? 'VTX' : 'RX'] },
 ]);
 const root = 'knowledge/radio';
 const areas = computed(() => [

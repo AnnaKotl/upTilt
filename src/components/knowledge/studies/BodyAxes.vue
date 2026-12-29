@@ -13,7 +13,9 @@ const labels = uk
   <StudyFrame
     v-model="n"
     :sequence="[0, 1, 2, 3, 2, 1]"
-    :title="uk ? 'Ніс на плані кімнати' : 'Nose on the room plan'"
+    :title="
+      uk ? 'Напрямок носа на плані кімнати' : 'Which way is the quad facing?'
+    "
   >
     <svg viewBox="0 0 600 306" aria-hidden="true">
       <rect

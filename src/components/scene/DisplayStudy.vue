@@ -280,7 +280,9 @@ const shown = computed(() =>
     <div
       ref="surface"
       :aria-label="
-        locale === 'uk' ? 'Телеметрія в окулярах' : 'Goggle telemetry'
+        locale === 'uk'
+          ? 'Телеметрія на екрані окулярів'
+          : 'Telemetry in the FPV goggles'
       "
       @keydown.esc="hover = null"
       :data-phase="phase"

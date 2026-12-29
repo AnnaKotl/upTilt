@@ -27,7 +27,7 @@ export const radios = [
     'Boxer',
     'boxer-radio-controller-m2',
     '128×64 · ELRS або CC2500, є версії 4-in-1',
-    '128×64 · ELRS or CC2500, also sold as 4-in-1',
+    '128×64 · ELRS, CC2500 or 4-in-1',
   ],
   [
     'TX12 MKII',
@@ -51,7 +51,7 @@ export const menuGuide: { title: string; path: string; note: Bilingual }[] = [
     path: 'radio-settings/hardware',
     note: [
       'Типи перемикачів і калібрування стіків, ручок та повзунків. Спершу подивись, які органи бачить пульт. Для знайомства нічого змінювати не потрібно.',
-      'Switch types and calibration for sticks, dials and sliders. Start by checking what the radio detects. Leave the settings intact while exploring.',
+      'Check the switch types and calibration settings for the sticks, dials and sliders. You can see which controls the radio detects without changing any settings.',
     ],
   },
   {
@@ -83,7 +83,7 @@ export const menuGuide: { title: string; path: string; note: Bilingual }[] = [
     path: 'model-settings/special-functions',
     note: [
       'Тут перемикач може вмикати підсвічування чи голосову підказку на пульті. Для такої дії окремий канал коптера не потрібен.',
-      'A switch can activate a backlight or a voice prompt locally. That action needs no channel on the quad.',
+      'A switch can turn on the radio’s backlight or play a voice prompt without using a channel on the quad.',
     ],
   },
   {
@@ -91,7 +91,7 @@ export const menuGuide: { title: string; path: string; note: Bilingual }[] = [
     path: 'channel-monitor',
     note: [
       'Утримуй TELE на головному екрані. Якщо тут смуга рухається правильно, а у грі відгукується інша вісь, порівняй USB Joystick і призначення в симуляторі.',
-      'Hold TELE from the home screen. If the expected bar moves here but a different axis responds in the game, compare USB Joystick and the game bindings.',
+      'Hold TELE on the home screen. If the correct bar moves here but the wrong axis moves in the simulator, compare the USB Joystick settings with the simulator’s axis assignments.',
     ],
   },
 ];

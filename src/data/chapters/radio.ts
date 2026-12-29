@@ -11,14 +11,14 @@ import { radioTerms, radioReferencesFor } from '../radio-study';
 export const radio: ChapterContent = {
   intro: [
     'Пульт передає коптеру команди, а коптер надсилає відео в окуляри. Як зміниться сигнал, якщо між пілотом і коптером з’явиться стіна?',
-    'The controller sends commands to the drone. The drone sends video to the goggles. How does a wall between pilot and drone affect the signal?',
+    'Your radio sends commands to the quad, and the quad sends video to your goggles. What happens to those signals when a wall comes between you and the quad?',
   ],
   first: 'frequency',
   bridge: {
     topic: 'video',
     label: [
       'Звідки беруться цифри в окулярах',
-      'Where goggle readings come from',
+      'Where the readings in your goggles come from',
     ],
   },
   referencesFor: radioReferencesFor,
@@ -28,11 +28,11 @@ export const radio: ChapterContent = {
       ['Керування й відео', 'Control and video'],
       [
         'Пульт передає команди на коптер, а відеопередавач коптера надсилає зображення до окулярів.',
-        'The controller sends commands to the drone. The drone’s video transmitter sends images to the goggles.',
+        'The radio sends commands to the quad over the control link. A separate video link carries the camera feed back to your goggles.',
       ],
       [
         'На тренуванні в залі зображення на мить розсипалось. Чи пропустив коптер команду? За самим відео цього визначити не можна. Потрібні окремі дані про канал керування.',
-        'During indoor practice the picture broke up briefly. Did the drone miss a command? Video alone cannot tell us. We need separate evidence about the control link.',
+        'During an indoor flight, the picture briefly breaks up. Did the quad miss a command? You’d need to check the control link separately to find out.',
       ],
       { children: channelsNotes },
     ),
@@ -40,8 +40,8 @@ export const radio: ChapterContent = {
       'waves',
       ['Радіохвилі', 'Radio waves'],
       [
-        'Радіохвиля — це поширення змінного електричного й магнітного полів. У вакуумі радіохвилі рухаються зі швидкістю світла.',
-        'A radio wave is a changing electric and magnetic field that travels through space. In a vacuum, radio waves move at the speed of light.',
+        'Радіохвиля — це електромагнітна хвиля. Її електричне й магнітне поля змінюються в часі та просторі. У вакуумі радіохвиля поширюється зі швидкістю світла.',
+        'A radio wave is an electromagnetic wave. Its electric and magnetic fields vary as the wave travels through space. In a vacuum, it travels at the speed of light.',
       ],
       [
         'Коливання можна описати амплітудою, періодом і довжиною хвилі. Це три різні характеристики однієї хвилі.',
@@ -54,7 +54,7 @@ export const radio: ChapterContent = {
             ['Частота й період', 'Frequency and period'],
             [
               'Частота — кількість коливань за секунду. Період — час одного коливання. Що частіше повторюється цикл, то коротший його період.',
-              'Frequency is the number of cycles per second. Period is the time taken by one cycle. Faster repetition means a shorter period.',
+              'Frequency tells you how many cycles occur each second. The period is the time one cycle takes. The higher the frequency, the shorter the period.',
             ],
             [
               '1 кГц = 1 000 Гц, 1 МГц = 1 000 кГц, 1 ГГц = 1 000 МГц. Позначення к, М і Г лише змінюють масштаб одиниці.',
@@ -70,8 +70,8 @@ export const radio: ChapterContent = {
               'Wavelength is the distance between adjacent points at the same phase, such as two neighbouring peaks.',
             ],
             [
-              'У тому самому середовищі вища частота відповідає коротшій довжині хвилі. Їх пов’язує швидкість поширення: v = fλ.',
-              'In the same medium, a higher frequency corresponds to a shorter wavelength. Wave speed relates the two through v = fλ.',
+              'Якщо швидкість поширення стала, то з підвищенням частоти довжина хвилі зменшується. Цей зв’язок описує формула v = fλ.',
+              'At a constant wave speed, increasing the frequency shortens the wavelength. The three quantities are related by v = fλ.',
             ],
             {
               detail: {
@@ -95,7 +95,7 @@ export const radio: ChapterContent = {
       'antennas',
       ['Антени', 'Antennas'],
       [
-        'Передавальна антена перетворює електричний сигнал у радіохвилю. Приймальна антена робить зворотне: хвиля створює в ній електричний сигнал.',
+        'Передавальна антена перетворює електричний сигнал на радіохвилю. Коли хвиля досягає приймальної антени, у ній виникає електричний сигнал.',
         'A transmitting antenna converts an electrical signal into a radio wave. A receiving antenna converts some of that wave’s energy back into an electrical signal.',
       ],
       [
@@ -105,9 +105,9 @@ export const radio: ChapterContent = {
     ),
     lesson(
       'surroundings',
-      ['Середовище й сигнал', 'Environment and signal'],
+      ['Середовище й сигнал', 'How surroundings affect the signal'],
       [
-        'Відстань між пілотом і коптером однакова. Як зміниться сигнал, коли на його шляху з’явиться бетонна стіна?',
+        'Відстань між пілотом і коптером не змінюється. Як вплине на сигнал бетонна стіна між ними?',
         'The distance from pilot to drone stays the same. How does a concrete wall affect the signal?',
       ],
       [
@@ -124,8 +124,8 @@ export const radio: ChapterContent = {
               'When a wave reaches a boundary, some energy can be reflected and some can pass through or be absorbed. The proportions depend on the material and frequency.',
             ],
             [
-              'Якщо до приймача доходять кілька копій хвилі різними шляхами, їхні поля накладаються. Це явище називають багатопроменевим поширенням.',
-              'When copies of a wave reach a receiver along different paths, their fields add together. This is called multipath propagation.',
+              'Іноді сигнал доходить до приймача кількома шляхами, наприклад прямо й після відбиття від стіни. Це багатопроменеве поширення. У приймачі ці копії сигналу накладаються.',
+              'A signal can reach the receiver along several paths, for example directly and after bouncing off a wall. This is multipath propagation. The signals combine at the receiving antenna.',
             ],
             { children: reflectionNotes, publishedPath: 'waves/reflection' },
           ),
@@ -136,7 +136,7 @@ export const radio: ChapterContent = {
       'electricity',
       ['Напруга, струм і опір', 'Voltage, current and resistance'],
       [
-        'Напруга — різниця електричних потенціалів, виміряна у вольтах. Струм — швидкість перенесення електричного заряду, виміряна в амперах. Опір вимірюють в омах.',
+        'Напруга — різниця електричних потенціалів між двома точками. Її вимірюють у вольтах. Сила струму показує, скільки заряду проходить за одиницю часу. Її вимірюють в амперах, а опір — в омах.',
         'Voltage is an electric potential difference, measured in volts. Current is the rate of flow of electric charge, measured in amperes. Resistance is measured in ohms.',
       ],
       [

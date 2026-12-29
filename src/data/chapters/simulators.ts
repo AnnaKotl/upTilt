@@ -10,7 +10,7 @@ import { lesson, term, type ChapterContent } from '../chapter';
 export const simulators: ChapterContent = {
   intro: [
     'Що станеться, коли відпустиш стік у повороті? Прокрути один і той самий рух у двох режимах. Порівняй положення воріт у кадрі саме в мить, коли стік знову в центрі.',
-    'What happens when you release the stick in a turn? Scrub through the same input in two modes. Compare the gates just as the stick returns to centre.',
+    'What happens when you release the stick in a turn? Replay the same stick movement in both modes. Watch where the gates are when the stick returns to centre.',
   ],
   bridge: {
     topic: 'equipment',
@@ -48,11 +48,11 @@ export const simulators: ChapterContent = {
         next: 'first-laps',
         paragraphs: [[game.description.uk, game.description.en], game.prompt],
       })),
-      title: ['Каталог симуляторів', 'Simulator catalog'],
+      title: ['Каталог симуляторів', 'Simulator catalogue'],
       paragraphs: [
         [
           'Обери свою операційну систему й те, що хочеш тренувати. Порівняй умови доступу та подивись, як виглядає політ у грі.',
-          'Choose your operating system and what you want to practise. Compare access options and preview the flying experience.',
+          'Choose your operating system and the skills you want to practise. Compare the available editions and watch a flight preview.',
         ],
       ],
     },
@@ -78,7 +78,7 @@ export const simulators: ChapterContent = {
       ],
       [
         'Зроби один короткий нахил в обох режимах і порівняй, як змінюється положення віртуального горизонту після повернення стіка в центр.',
-        'Make one short tilt in both modes and compare what happens to the virtual horizon when the stick returns to centre.',
+        'Briefly tilt the quad in each mode. Watch the horizon as you let the stick return to centre.',
       ],
       { children: flightModesNotes },
     ),
@@ -90,7 +90,7 @@ export const simulators: ChapterContent = {
       paragraphs: [
         [
           'Обери вправу й звір результат з орієнтиром під її описом.',
-          'Choose an exercise and compare your result with the aim below it.',
+          'Pick an exercise, then use the check below it to assess your flight.',
         ],
       ],
     },
@@ -109,10 +109,10 @@ export const simulators: ChapterContent = {
     term(
       'self-level',
       'flight-modes',
-      ['Самовирівнювання', 'Self-leveling'],
+      ['Самовирівнювання', 'Self-levelling'],
       [
         'Коли стік крену й тангажу повертається в центр, модель вирівнюється.',
-        'When the roll and pitch stick returns to center, the model levels itself.',
+        'The quad levels itself when you centre the roll and pitch controls.',
       ],
     ),
     term(
@@ -120,8 +120,8 @@ export const simulators: ChapterContent = {
       'flight-modes',
       ['Режим Acro', 'Acro mode'],
       [
-        'Відхилення стіка задає швидкість обертання. Поверни стік у центр, і модель збереже нахил.',
-        'Stick deflection sets the rotation rate. Centering the stick stops the commanded rotation and leaves the model tilted.',
+        'Відхилення стіка задає кутову швидкість. Коли повертаєш стік у центр, коптер припиняє обертатися навколо цієї осі й зберігає нахил, якщо на нього не діють збурення.',
+        'Stick deflection sets the rotation rate. Centring the stick commands zero rotation on that axis, so the quad can stay tilted.',
       ],
     ),
     term(

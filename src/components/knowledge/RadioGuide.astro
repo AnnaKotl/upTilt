@@ -17,11 +17,11 @@ const uk = locale === 'uk';
       <h2 class="section-title mb-0!">RadioMaster TX16S MK3</h2>
       <InfoNote
         id="map-note"
-        label={uk ? 'Як читати схему пульта' : 'About the radio diagram'}
+        label={uk ? 'Як читати схему пульта' : 'How to read the radio diagram'}
       >
         {uk
-          ? 'Задні тумблери й бічні повзунки показано по краях схеми. Призначення для гри й голосових підказок наведено як приклади. Дію кожної кнопки визначає активний профіль.'
-          : 'Rear switches and side sliders are shown along the edges. Game bindings and voice prompts are examples. Check your active profile for actual assignments.'}
+          ? 'Задні тумблери й бічні повзунки показано по краях схеми. Керування в грі й голосові підказки — приклади можливих призначень. Перевір налаштування активної моделі на пульті та призначення кнопок у симуляторі.'
+          : 'The rear switches and side sliders appear along the edges of the diagram. The simulator controls and voice alerts are examples. Check the active model on your radio and the control assignments in your simulator.'}
       </InfoNote>
     </div>
     <TransmitterMap {locale} client:load />
@@ -68,8 +68,8 @@ const uk = locale === 'uk';
     </dl>
     <p>
       {uk
-        ? 'В обох MK3 модуль Gemini-X підтримує ExpressLRS у двох діапазонах — 2,4 ГГц та нижче 1 ГГц. V6 та AG02 — механізми стіків. У TX16S кольоровий сенсорний екран, а в цих Boxer і TX12 — монохромний. Там шукай знайомі пункти EdgeTX за назвою, розташування відрізняється.'
-        : 'Both MK3 versions have a Gemini-X ExpressLRS module supporting 2.4 GHz and sub-GHz bands. V6 and AG02 are gimbal types. The TX16S has a colour touchscreen. These Boxer and TX12 models have monochrome displays. Look for the EdgeTX menu names as the layout differs.'}
+        ? 'Обидві версії MK3 мають радіомодуль Gemini-X з підтримкою ExpressLRS у діапазонах 2,4 ГГц і нижче 1 ГГц. V6 і AG02 — моделі механізмів стіків. У TX16S кольоровий сенсорний екран. У наведених версій Boxer і TX12 екран монохромний, тому пункти EdgeTX зручніше шукати за назвою.'
+        : 'Both MK3 versions use a Gemini-X module for ExpressLRS on 2.4 GHz and sub-GHz bands. V6 and AG02 refer to the stick gimbals. The TX16S has a colour touchscreen. The Boxer and TX12 models shown here use monochrome screens, so look for the EdgeTX menu names rather than their positions.'}
     </p>
   </section>
 )}

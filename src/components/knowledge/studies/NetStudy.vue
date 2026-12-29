@@ -86,8 +86,8 @@ const labels = uk ? ['Перехрестя', 'Вузол'] : ['Crossing', 'Junct
       {{
         n
           ? uk
-            ? 'Крапка зліва з’єднує всі чотири контакти. Праворуч вони мають спільну мідь.'
-            : 'The dot joins all four terminals. They share copper on the right.'
+            ? 'Крапка на схемі ліворуч позначає з’єднання всіх чотирьох контактів. На платі праворуч їх сполучають мідні доріжки.'
+            : 'The dot on the left marks a junction between all four terminals. On the right, copper traces connect the four pads.'
           : uk
             ? 'На схемі немає вузла. Праворуч пунктир показує доріжку на іншому шарі плати.'
             : 'There is no junction. On the right, the dashed trace runs on another layer.'

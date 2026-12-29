@@ -13,4 +13,5 @@ AGENTS.md
 agent.md
 .local/
 .claude/
+.agents/skills/uptilt-editorial/
 private-materials/

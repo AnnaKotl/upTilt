@@ -13,7 +13,7 @@ const output = computed(() => (reversed.value ? -n.value : n.value));
     v-model="n"
     :sequence="[58, -75, 0, 85]"
     interpolate
-    :title="uk ? 'Два етапи одного каналу' : 'Two stages of one channel'"
+    :title="uk ? 'Мікс і вихід каналу' : 'Channel mix and output'"
   >
     <svg viewBox="0 0 600 234" aria-hidden="true">
       <rect
@@ -77,12 +77,12 @@ const output = computed(() => (reversed.value ? -n.value : n.value));
     <template #caption>{{
       !n
         ? uk
-          ? 'Нуль має однаковий вигляд в обох напрямках. Відхили стік.'
-          : 'Zero looks identical in both directions. Move the stick.'
+          ? 'У центрі обидва значення дорівнюють нулю. Відхили стік, щоб побачити різницю.'
+          : 'Both bars read zero at centre. Move the stick to see the difference.'
         : reversed
           ? uk
-            ? 'На виході змінився лише знак. Величина відхилення збереглася.'
-            : 'Only the sign changed at the output. The magnitude is unchanged.'
+            ? 'Вихідна смуга змінила бік, але її довжина залишилася тією самою.'
+            : 'The output bar switches sides but stays the same length.'
           : uk
             ? 'Обидві смуги повторюють стік. Увімкни інверсію і стеж за верхньою.'
             : 'Both bars follow the stick. Reverse the output and watch the top bar.'

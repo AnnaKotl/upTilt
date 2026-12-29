@@ -78,14 +78,18 @@ onMounted(() => {
               : 'Camera → goggles.'
             : uk
               ? 'Пульт → коптер.'
-              : 'Controller → drone.'
+              : 'Radio → quad.'
         }}</b>
         {{ item.note[language] }}
         <a
           v-if="item.id === 'clear'"
           class="text-accent underline decoration-dotted underline-offset-4"
           :href="pageUrl(locale, 'knowledge/radio/antennas')"
-          >{{ uk ? 'Як впливає антена?' : 'How does the antenna matter?' }}</a
+          >{{
+            uk
+              ? 'Як антена впливає на сигнал?'
+              : 'How does the antenna affect the signal?'
+          }}</a
         >
         <a
           v-else

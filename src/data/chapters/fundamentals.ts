@@ -8,12 +8,15 @@ import { lesson, term, type ChapterContent } from '../chapter';
 
 export const fundamentals: ChapterContent = {
   intro: [
-    'Коптер завис. Що зміниться, якщо нахилити його, залишивши тягу такою самою? Спробуй повернути верхівку стрілки тяги до горизонтального пунктиру, зберігши нахил.',
+    'Коптер завис у повітрі. Що станеться, якщо нахилити його, не змінюючи тяги? Залиш коптер нахиленим і спробуй повернути вістря стрілки тяги до горизонтального пунктиру.',
     'A quad is hovering. What changes if it tilts while producing the same thrust? Try bringing the tip of the thrust arrow back to the horizontal guide without levelling the quad.',
   ],
   bridge: {
     topic: 'simulators',
-    label: ['Як побачити крен в окулярах', 'Seeing bank in the simulator'],
+    label: [
+      'Крен у двох режимах симулятора',
+      'Compare roll in two simulator modes',
+    ],
   },
   reading: [
     {
@@ -27,11 +30,11 @@ export const fundamentals: ChapterContent = {
       ['Тяга й сила тяжіння', 'Thrust and weight'],
       [
         'Пропелери прискорюють повітря вниз. Реакція повітря створює тягу в протилежному напрямку. Сила тяжіння діє вниз.',
-        'The propellers accelerate air downwards. The reaction from the air produces thrust in the opposite direction. Weight acts downwards.',
+        'The propellers push air down, and the air pushes the quad up. Gravity pulls it down.',
       ],
       [
         'У нерухомому горизонтальному зависанні сумарна тяга врівноважує силу тяжіння. Вертикальне прискорення виникає, коли сума вертикальних сил відмінна від нуля.',
-        'In a stationary, level hover, total thrust balances weight. The quad accelerates vertically when the net vertical force is non-zero.',
+        'In a steady, level hover, thrust balances weight. If the upward and downward forces no longer balance, the quad accelerates vertically.',
       ],
       { children: forcesNotes },
     ),
@@ -53,11 +56,11 @@ export const fundamentals: ChapterContent = {
       ['Зворотний зв’язок', 'Feedback'],
       [
         'Гіроскоп вимірює швидкість обертання. Польотний контролер порівнює виміряний рух із заданим і обчислює поправку.',
-        'A gyroscope measures rotation rate. The flight controller compares measured motion with the requested motion and calculates a correction.',
+        'The gyroscope measures how fast the quad is rotating. The flight controller compares that reading with the target rate and calculates a correction.',
       ],
       [
-        'Цей цикл повторюється: команда, вимірювання, поправка. Так зворотний зв’язок працює і в термостаті, хоча вимірювана величина там інша.',
-        'The cycle repeats: command, measurement and correction. A thermostat uses the same feedback principle with a different measured quantity.',
+        'Контролер знову вимірює рух і вносить наступну поправку. Так само термостат порівнює фактичну температуру із заданою й регулює нагрівання.',
+        'The controller keeps measuring and correcting. A thermostat uses the same principle when it compares the room temperature with the set temperature and adjusts the heating.',
       ],
       { children: feedbackNotes },
     ),
@@ -69,8 +72,8 @@ export const fundamentals: ChapterContent = {
       'forces',
       ['Тяга', 'Thrust'],
       [
-        'Сила, що діє на коптер у напрямку, протилежному прискоренню повітря пропелерами.',
-        'The force on the drone opposite to the direction in which its propellers accelerate air.',
+        'Сила, з якою повітря діє на коптер у відповідь на рух лопатей. Вона спрямована протилежно до прискорення повітря.',
+        'The force that acts on the quad as the propellers accelerate air in the opposite direction.',
       ],
     ),
     term(

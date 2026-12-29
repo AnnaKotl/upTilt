@@ -39,8 +39,11 @@ const i = uk ? 0 : 1;
             {term.name[1]}
           </span>
         )}
-        <span aria-hidden="true" class="ml-auto text-muted">
-          +
+        <span
+          aria-hidden="true"
+          class="term-chevron ml-auto flex shrink-0 text-muted"
+        >
+          <Icon name="next" class="size-[18px]" />
         </span>
       </summary>
       <div class="term-body">
@@ -102,17 +105,17 @@ const i = uk ? 0 : 1;
     font-size: 1rem;
     line-height: 1.55;
   }
-  summary span[aria-hidden] {
+  .term-chevron {
     transition:
-      rotate var(--ui-motion),
+      transform var(--ui-motion),
       color var(--ui-motion);
   }
-  summary:is(:hover, :focus-visible) span[aria-hidden],
-  details[open]:not([data-closing]) summary span[aria-hidden] {
+  summary:is(:hover, :focus-visible) .term-chevron,
+  details[open]:not([data-closing]) .term-chevron {
     color: var(--accent);
   }
-  details[open]:not([data-closing]) summary span[aria-hidden] {
-    rotate: 45deg;
+  details[open]:not([data-closing]) .term-chevron {
+    transform: rotate(90deg);
   }
   details a:focus-visible {
     outline-offset: 3px;

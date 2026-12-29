@@ -5,8 +5,8 @@ export const radioTerms = [
     id: 'TX',
     name: ['Передавач', 'Transmitter'],
     definition: [
-      'У пульті формує сигнал із командами пілота для коптера.',
-      'In the controller, it encodes the pilot’s commands in a signal for the drone.',
+      'Перетворює команди пілота на радіосигнал і передає його з пульта на коптер.',
+      'Converts the pilot’s commands into a radio signal and sends it to the quad.',
     ],
     lesson: 'channels',
   },
@@ -21,19 +21,19 @@ export const radioTerms = [
   },
   {
     id: 'VTX',
-    name: ['Відеопередавач', 'Video Transmitter'],
+    name: ['Відеопередавач', 'Video transmitter'],
     definition: [
       'Передає відео з камери коптера до відеоприймача.',
-      'Sends video from the drone camera to the video receiver.',
+      'Sends the video feed from the quad’s camera to the video receiver.',
     ],
     lesson: 'channels',
   },
   {
     id: 'VRX',
-    name: ['Відеоприймач', 'Video Receiver'],
+    name: ['Відеоприймач', 'Video receiver'],
     definition: [
       'Приймає відеосигнал із коптера для показу в окулярах або на моніторі.',
-      'Receives the drone video signal for display in goggles or on a monitor.',
+      'Receives the video signal from the quad so you can watch the feed in your goggles or on a monitor.',
     ],
     lesson: 'channels',
   },
@@ -75,15 +75,15 @@ export const environments = [
     name: ['Бетонна стіна', 'Concrete wall'],
     note: [
       'Бетон послаблює хвилю, що проходить крізь стіну. Втрати залежать від частоти, товщини й армування.',
-      'Concrete weakens the transmitted wave. Loss depends on frequency, thickness and reinforcement.',
+      'Concrete weakens the signal passing through the wall. How much it weakens depends on the frequency, the thickness of the wall and the reinforcement inside it.',
     ],
   },
   {
     id: 'two',
     name: ['Дві стіни', 'Two walls'],
     note: [
-      'Друга стіна додає втрат на прямому шляху. До приймача можуть також дійти відбиті хвилі.',
-      'A second wall adds loss along the direct path. Reflected waves may also reach the receiver.',
+      'За другою стіною прямий сигнал ще слабший. До приймача можуть також дійти відбиті хвилі.',
+      'The second wall weakens the direct signal further. Reflected waves may also reach the receiver.',
     ],
   },
 ] as const;
@@ -131,8 +131,8 @@ export const signalNotes = {
   waves: {
     title: ['Радіохвиля', 'Radio wave'],
     body: [
-      'Дуги позначають джерело хвилі. Відстань між ними умовна.',
-      'The arcs mark the transmitting antenna. Their spacing is schematic.',
+      'Дуги показують, яка антена зараз передає сигнал. Відстань між дугами подано без дотримання масштабу.',
+      'The arcs show which antenna is transmitting. The spacing between them is not to scale.',
     ],
     lesson: 'waves',
   },
@@ -140,7 +140,7 @@ export const signalNotes = {
     title: ['Команди пілота', 'Pilot commands'],
     body: [
       'Пунктир з’єднує антени. Стрілка показує, куди йдуть команди від пульта.',
-      'The dashed line connects the antennas. The arrow shows where commands from the controller go.',
+      'The dashed line connects the antennas. The arrow shows the direction of the control signal.',
     ],
     lesson: 'channels',
   },
@@ -148,7 +148,7 @@ export const signalNotes = {
     title: ['Відеосигнал', 'Video signal'],
     body: [
       'Тепер передає коптер. Стрілка вказує на окуляри, які приймають відео.',
-      'The drone is transmitting. The arrow points to the goggles receiving video.',
+      'Now the quad is transmitting video. The arrow points towards the goggles.',
     ],
     lesson: 'channels',
   },
@@ -172,7 +172,7 @@ export const signalNotes = {
     title: ['Дифракція', 'Diffraction'],
     body: [
       'Частина хвилі огинає гребінь. Так сигнал потрапляє за пагорб.',
-      'Some of the wave bends around the ridge. The angled line sketches how a signal can reach beyond the hill.',
+      'Part of the wave bends around the ridge. The angled line shows how the signal can reach the far side.',
     ],
     lesson: 'waves',
   },

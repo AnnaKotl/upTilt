@@ -16,10 +16,10 @@ const notes = uk
       'Вузька смуга міді продовжується під захисною маскою до іншого контакту. Вигини визначає розташування деталей.',
     ]
   : [
-      'The metal leg belongs to the component. Its end lies over an exposed area of copper.',
-      'Solid solder surrounds the lead and joins it to the pad. The enlarged section shows where they touch.',
+      'The component’s metal lead rests on an exposed copper pad.',
+      'The solder bonds the lead to the pad. The enlarged cross-section shows where the surfaces meet.',
       'This wider copper area is exposed through the protective mask. The pad and trace can be one continuous piece of copper.',
-      'A narrow copper strip continues beneath the mask to another contact. The bends follow the layout of the board.',
+      'The narrow copper trace runs beneath the solder mask to another pad. It bends to fit around other components.',
     ];
 </script>
 <template>
@@ -144,7 +144,7 @@ const notes = uk
         {{ uk ? 'Згори' : 'Top view' }}
       </text>
       <text x="437" y="289" text-anchor="middle">
-        {{ uk ? 'Розріз' : 'Section' }}
+        {{ uk ? 'Розріз' : 'Cross-section' }}
       </text>
     </svg>
     <template #controls

@@ -109,7 +109,7 @@ const volt = uk ? 'В' : 'V';
       {{
         uk
           ? 'Для однакових комірок у послідовному ланцюжку зростають напруга й запас енергії. Ємність лишається 500 mAh. Тут показані номінальні значення.'
-          : 'With identical cells in series, voltage and energy increase together. Capacity stays at 500 mAh. These are nominal values.'
+          : 'Adding identical cells in series raises the nominal voltage and energy rating. The capacity stays at 500 mAh.'
       }}
     </template>
   </StudyFrame>

@@ -10,8 +10,17 @@ import { pageUrl } from '../lib/i18n';
 >
   <section class="min-h-[70svh] px-12 py-24">
     <h1 class="font-display text-6xl font-bold">404</h1>
-    <a href={pageUrl('uk')} class="mt-8 inline-block text-accent">
-      До початку / Back to start
-    </a>
+    <p class="mt-8">
+      Сторінку не знайдено.{' '}
+      <a href={pageUrl('uk')} class="text-accent">
+        На головну
+      </a>
+    </p>
+    <p lang="en" class="mt-4">
+      Page not found.{' '}
+      <a href={pageUrl('en')} class="text-accent">
+        Back to home
+      </a>
+    </p>
   </section>
 </SiteLayout>

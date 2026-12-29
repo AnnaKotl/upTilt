@@ -33,16 +33,16 @@ export const topics = [
       en: 'Simulators',
     },
     summary: {
-      uk: 'Віртуальні моделі й середовища польоту.',
-      en: 'Virtual aircraft and flying sites.',
+      uk: 'Вибір симулятора, режими польоту й перші вправи.',
+      en: 'Choosing a simulator, exploring flight modes and practising your first manoeuvres.',
     },
     question: {
       uk: 'Чому той самий рух відчувається інакше?',
       en: 'Why does the same movement feel different?',
     },
     note: {
-      uk: 'Спочатку звір режим польоту. Потім порівняй реакцію на малий рух стіка та те, як довго модель продовжує рух за інерцією. Для чесного порівняння залиш ту саму камеру, модель і трасу та змінюй одну умову за раз. Кути на ілюстрації умовні.',
-      en: 'Check the flight mode first. Then compare how the model responds to a small stick movement and how far it coasts. Keep the camera, aircraft and track the same while varying one condition at a time. The angles above are illustrative.',
+      uk: 'Спершу перевір режим польоту. Ледь відхили стік і простеж, як реагує коптер. Що відбувається, коли ти відпускаєш стік? Для порівняння залиш ту саму модель, трасу й налаштування камери. Змінюй по одній умові за раз. Кути на схемі умовні.',
+      en: 'Check the flight mode first. Move the stick slightly and watch how the quad responds. What happens when you let go? Keep the quad, track and camera settings the same and change one thing at a time. The angles in the diagram are illustrative.',
     },
     source: {
       label: 'Liftoff',
@@ -65,8 +65,8 @@ export const topics = [
       en: 'How does a command become motion?',
     },
     note: {
-      uk: 'Приймач передає команду польотному контролеру. Той звіряє її з показами датчиків і дає завдання регуляторам обертів. Мотори обертають пропелери, лопаті прискорюють повітря. Якщо тяга з одного боку більша, виникає момент, який повертає корпус. Камера нахиляється разом із ним.',
-      en: 'The receiver passes the command to the flight controller. It checks the sensor readings and tells the speed controllers what to do. Motors spin the props and the blades accelerate air. Greater thrust on one side creates a turning moment. The camera tilts with the frame.',
+      uk: 'Приймач передає команду польотному контролеру. Контролер порівнює її з показами датчиків і через регулятори обертів змінює швидкість моторів. Пропелери прискорюють повітря й створюють тягу. Коли з одного боку тяга більша, виникає обертальний момент. Корпус нахиляється, а разом із ним і камера.',
+      en: 'The receiver passes your command to the flight controller. The controller compares the requested motion with the sensor readings and tells the electronic speed controllers how to adjust each motor’s speed. The spinning propellers accelerate air and generate thrust. More thrust on one side creates torque, tilting the frame and the camera with it.',
     },
     source: {
       label: 'BETAFPV · Air65',
@@ -89,8 +89,8 @@ export const topics = [
       en: 'Where does the missing thrust go?',
     },
     note: {
-      uk: 'Уяви тінь стрілки на вертикальній осі. Що більший нахил, то коротша ця тінь. При 30° вгору діє близько 87% початкової тяги. Щоб урівноважити силу тяжіння, потрібно близько 115% початкової тяги. Це співвідношення сил. Положення стіка газу з нього визначити не можна.',
-      en: 'Imagine the arrow casting a shadow on the vertical axis. Tilting shortens that shadow. At 30° about 87% of the original thrust acts upwards. Balancing weight takes about 115% of the original thrust. These are force ratios. They cannot tell you the throttle stick position.',
+      uk: 'Уяви, що стрілка тяги відкидає тінь на вертикальну вісь. Що більший нахил, то коротша тінь. За нахилу 30° вгору діє близько 87% загальної тяги. Щоб утримувати висоту, потрібно приблизно на 15% більше тяги, ніж під час зависання без нахилу. За цими відсотками не можна визначити положення стіка газу.',
+      en: 'Imagine the thrust arrow casting a shadow on the vertical axis. The more the quad tilts, the shorter the shadow gets. At 30°, about 87% of the total thrust acts upwards. To hold altitude, the quad needs about 15% more thrust than it did in a level hover. That percentage won’t tell you how far to move the throttle stick.',
     },
     source: {
       label: 'NASA Glenn',
@@ -114,7 +114,7 @@ export const topics = [
     },
     note: {
       uk: 'На схемі показано осі. У профілі моделі EdgeTX пов’язує їх із каналами. На головному екрані утримуй TELE, щоб відкрити Channel Monitor. Верхня смуга кожного каналу показує вихід, нижня — результат мікшування. Номер каналу залежить від профілю. Для симулятора перевір ще й назву осі в самій грі.',
-      en: 'The diagram shows axes. In EdgeTX the model profile maps them to channels. Hold TELE on the home screen to open Channel Monitor. The upper bar for each channel shows its output and the lower bar shows the mix. Channel order depends on the profile. In a simulator, check the axis name in the game as well.',
+      en: 'Each direction of stick movement in the diagram corresponds to an axis. Your EdgeTX model profile maps those axes to channels. Hold TELE on the home screen to open Channel Monitor. For each channel, the upper bar shows the final output and the lower bar shows the mixer result. Channel order depends on your profile. In a simulator, check which axis the game assigns to each channel.',
     },
     source: {
       label: 'EdgeTX',
@@ -131,11 +131,11 @@ export const topics = [
     },
     question: {
       uk: 'Коли потрібна перепрошивка?',
-      en: 'When does firmware need to change?',
+      en: 'When should I flash new firmware?',
     },
     note: {
-      uk: 'За орієнтацію відповідає Betaflight на польотному контролері. Setup показує дані, а Firmware Flasher записує іншу збірку програми. Подивитися стан плати або змінити розташування показників на екрані можна з поточною прошивкою. Для пульта з EdgeTX є окремі засоби й профілі.',
-      en: 'Betaflight on the flight controller estimates orientation. Setup displays data, while Firmware Flasher writes a firmware build. You can inspect the board or rearrange on-screen readings with the current firmware. A transmitter running EdgeTX has its own tools and profiles.',
+      uk: 'У Betaflight App можна перевірити стан плати на вкладці Setup або змінити розташування показників на вкладці OSD. Для цього достатньо поточної прошивки. Firmware Flasher знадобиться, коли захочеш встановити на польотний контролер іншу версію чи збірку Betaflight. Для пульта з EdgeTX є окремі інструменти й профілі.',
+      en: 'In Betaflight App you can check the board’s status in Setup or rearrange the on-screen readings in OSD without changing the firmware. Use Firmware Flasher to install a different version or build of Betaflight on the flight controller. A radio running EdgeTX has its own tools and model profiles.',
     },
     source: {
       label: 'Betaflight App',
@@ -155,8 +155,8 @@ export const topics = [
       en: 'Where do the numbers come from?',
     },
     note: {
-      uk: 'Камера формує кадр. Бортова система додає дані для OSD, а приймач в окулярах отримує відеосигнал. У різних системах накладання відбувається на різних етапах. У прикладі 162 mAh — оцінка вже витраченого заряду. Щоб зрозуміти, скільки лишилося, цього числа замало.',
-      en: 'The camera captures a frame. The aircraft provides OSD data and the goggle receiver gets the video signal. Systems differ in where the overlay is drawn. Here 162 mAh estimates charge already used. That value alone cannot tell you how much is left.',
+      uk: 'Камера знімає відео, а бортова електроніка передає дані для OSD. Де саме ці дані накладаються на зображення, залежить від відеосистеми. На екрані в окулярах ти бачиш уже готовий кадр. Наприклад, 162 mAh — це оцінка витраченого заряду. За цим числом не визначиш, скільки заряду залишилося.',
+      en: 'The camera captures the video and the onboard electronics supply the OSD data. Where the two are combined depends on the video system. In your goggles you see both at once. Here, 162 mAh is an estimate of the charge used so far. That reading alone can’t tell you how much is left.',
     },
     source: {
       label: 'BETAFPV · VR03',
@@ -176,8 +176,8 @@ export const topics = [
       en: 'Which numbers should I compare?',
     },
     note: {
-      uk: 'У прикладі 500 mAh — це 0,5 Ah. Помнож на номінальну напругу, і для 2S отримаєш 7,4 В × 0,5 Ah = 3,7 Wh. Більший запас енергії не гарантує довшого польоту, бо змінюються маса й споживання. Допустиму напругу визначає виробник коптера.',
-      en: 'Here 500 mAh equals 0.5 Ah. Multiply by nominal voltage and the 2S pack gives 7.4 V × 0.5 Ah = 3.7 Wh. A larger energy reserve does not guarantee a longer flight because mass and power draw vary. Check the aircraft manufacturer’s supported voltage.',
+      uk: 'У прикладі ємність акумулятора становить 500 mAh, тобто 0,5 Ah. Помнож ємність на номінальну напругу батареї 2S й отримаєш 7,4 В × 0,5 Ah = 3,7 Wh. Більший запас енергії не гарантує довшого польоту, бо змінюються маса й споживання. Допустиму напругу перевір у документації виробника коптера.',
+      en: 'This 2S pack has a capacity of 500 mAh, or 0.5 Ah. Multiply by its nominal voltage to estimate the energy it stores. Here, 7.4 V × 0.5 Ah = 3.7 Wh. A higher energy rating doesn’t guarantee a longer flight, as weight and power draw also matter. Check the quad manufacturer’s specifications for the supported voltage range.',
     },
     source: {
       label: 'BETAFPV · Air65',
@@ -201,7 +201,7 @@ export const topics = [
     },
     note: {
       uk: 'У цьому прикладі припій утримує вивід на майданчику й утворює електричний контакт. Флюс допомагає припою змочити метал. Далі струм може пройти мідною доріжкою. На кресленні плати видно її вигини, а на електричній схемі достатньо лінії між тими самими точками.',
-      en: 'Here solder holds the lead on the pad and makes electrical contact. Flux helps solder wet the metal. Current can then pass along the copper trace. A board layout shows the bends in the trace. A circuit diagram can represent the same connection with a single line.',
+      en: 'Solder holds the component lead on the pad and forms an electrical connection. Flux helps the solder spread over and bond to the metal. Current can then flow along the copper trace. The board layout shows every bend in the trace, while a single line on the circuit diagram represents the same connection.',
     },
     source: {
       label: 'KiCad',
@@ -222,7 +222,7 @@ export const topics = [
     },
     note: {
       uk: '«У записі B немає значень осі крену на 8-й, 9-й і 10-й секундах. Решта точок збігається із записом A». Це можна перевірити за графіком. Щоб з’ясувати причину, додай версію симулятора, профіль і спосіб підключення. Повтори ту саму дію та збережи наступний журнал окремо.',
-      en: '“Log B has no roll samples at 8, 9 or 10 seconds. All other points match log A.” Anyone can check that against the chart. To investigate the cause, include the simulator version, profile and connection type. Repeat the same action and save the new log separately.',
+      en: '“Log B is missing roll samples at 8, 9 and 10 seconds. All other readings match log A.” You can verify that on the graph. To investigate further, record the simulator version, the profile you used and how you connected the radio. Repeat the same action and save the new log separately.',
     },
     source: {
       label: 'Mozilla · Bug Writing Guidelines',

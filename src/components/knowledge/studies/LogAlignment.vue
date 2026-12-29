@@ -11,7 +11,7 @@ const aligned = computed(() => n.value === -2);
   <StudyFrame
     v-model="n"
     :sequence="[0, -2, -1]"
-    :title="uk ? 'Суміщення подій' : 'Matching events'"
+    :title="uk ? 'Суміщення подій' : 'Aligning two recordings'"
   >
     <svg viewBox="0 0 600 234" aria-hidden="true">
       <path

@@ -216,11 +216,13 @@ test('kinematics notation explains itself on hover and keyboard', async ({
   const box = (await terms.first().boundingBox())!;
   // The readout layer is click-through, so check a real pointer reaches it.
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await expect(page.getByRole('tooltip')).toContainText('Діаметр кільця');
+  await expect(page.getByRole('tooltip')).toContainText('діаметр кільця');
   await page.mouse.move(5, 5);
   await expect(page.getByRole('tooltip')).toHaveCount(0);
   await terms.nth(2).focus();
-  await expect(page.getByRole('tooltip')).toContainText('висота');
+  await expect(page.getByRole('tooltip')).toContainText(
+    /Зміна висоти|Вертикальна швидкість/,
+  );
 });
 
 test.describe('portrait hero', () => {

@@ -20,7 +20,9 @@ const cable = computed(
     v-model="angle"
     interpolate
     :sequence="[20, -25, 0]"
-    :title="uk ? 'Плата і Betaflight App' : 'Board and Betaflight App'"
+    :title="
+      uk ? 'Плата і Betaflight App' : 'Flight controller and Betaflight App'
+    "
   >
     <svg viewBox="0 0 600 284" aria-hidden="true">
       <g class="text-muted">
@@ -138,15 +140,19 @@ const cable = computed(
       >
     </template>
     <template #caption>
-      <b>{{ uk ? 'Умовна модель Setup.' : 'Illustrative Setup view.' }}</b>
+      <b>{{
+        uk
+          ? 'Схематичний вигляд вкладки Setup.'
+          : 'Simplified view of the Setup tab.'
+      }}</b>
       {{
         connected
           ? uk
             ? 'Застосунок показує орієнтацію за даними контролера. Вимкни обмін даними й знову нахили плату.'
-            : 'The app shows orientation reported by the controller. Disconnect the data link and tilt the board again.'
+            : 'The app displays the orientation reported by the flight controller. Disconnect the app and tilt the board again.'
           : uk
             ? 'Застосунок більше не отримує показів. У цьому прикладі плата має окреме живлення, тож прошивка продовжує працювати.'
-            : 'The app stops receiving readings. In this example the board has separate power, so the firmware continues to run.'
+            : 'The app no longer receives data. In this example, the board has its own power supply, so the firmware keeps running.'
       }}
     </template>
   </StudyFrame>

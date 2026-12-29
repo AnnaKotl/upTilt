@@ -153,7 +153,7 @@ test('the desktop radio completes its demonstration and can replay it', async ({
     .getByRole('button', { name: 'Правий зовнішній плечовий перемикач' })
     .focus();
   await expect(page.getByRole('tooltip')).toContainText(
-    'Призначення задає профіль моделі',
+    'Залежить від налаштувань моделі',
   );
   await expect(scene).not.toHaveAttribute('data-radio-term', 'SW');
   await radio.getByRole('link').focus();
@@ -276,7 +276,7 @@ test('the mobile poster follows the selected frame and keeps its controls reacha
     /seven-light.webp$/,
   );
   await page.getByRole('button', { name: 'Top plate', exact: true }).click();
-  await expect(page.getByRole('dialog')).toContainText('Four posts');
+  await expect(page.getByRole('dialog')).toContainText('Four standoffs');
   await page.keyboard.press('Escape');
   const stick = page.getByRole('button', { name: 'Right stick', exact: true });
   await stick.click();
@@ -715,9 +715,9 @@ test('parking at the gate plays the replays before the drawing, and re-arms on r
   const replayPanel = await lapPanel.boundingBox();
   await expect(colorRow).not.toHaveCSS('--lap-index', '0');
   expect(await lapPanel.boundingBox()).toEqual(replayPanel);
-  await expect(
-    page.getByRole('slider', { name: 'Time since launch' }),
-  ).toHaveCount(0);
+  await expect(page.getByRole('slider', { name: 'Elapsed time' })).toHaveCount(
+    0,
+  );
   await expect(story).toHaveAttribute('data-gate-phase', 'study', {
     timeout: 15000,
   });
@@ -727,7 +727,7 @@ test('parking at the gate plays the replays before the drawing, and re-arms on r
     'aria-pressed',
     'true',
   );
-  const slider = page.getByRole('slider', { name: 'Time since launch' });
+  const slider = page.getByRole('slider', { name: 'Elapsed time' });
   const time = await slider.getAttribute('aria-valuetext');
   const station = await page
     .locator('.gate-hit polyline')
@@ -760,9 +760,9 @@ test('parking at the gate plays the replays before the drawing, and re-arms on r
     .locator('#anatomy')
     .evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
   await expect(story).toHaveAttribute('data-gate-phase', 'pass');
-  await expect(
-    page.getByRole('slider', { name: 'Time since launch' }),
-  ).toHaveCount(0);
+  await expect(page.getByRole('slider', { name: 'Elapsed time' })).toHaveCount(
+    0,
+  );
   await parkAtGate();
   await expect(story).toHaveAttribute('data-gate-phase', 'replays');
 });

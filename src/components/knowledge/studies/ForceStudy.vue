@@ -97,15 +97,15 @@ const percent = (n: number) => Math.round(n * 100) + '%';
       {{
         !angle
           ? uk
-            ? 'Сили врівноважені. Зміни нахил і простеж за верхівкою стрілки.'
+            ? 'Сили врівноважені. Нахили коптер і стеж за вістрям стрілки.'
             : 'The forces balance. Tilt the quad and watch the arrowhead.'
           : compensate
             ? uk
-              ? 'Довша стрілка повертає вертикальну складову до 100%. Коптер і далі прискорюється вбік.'
-              : 'The longer arrow restores the vertical component to 100%. The quad still accelerates sideways.'
+              ? 'Після збільшення тяги її вертикальна складова знову врівноважує силу тяжіння. Коптер і далі прискорюється вбік.'
+              : 'Increasing thrust restores the upward force needed to balance the quad’s weight. The quad still accelerates sideways.'
             : uk
-              ? 'Верхівка стрілки нижче пунктиру. Без опору повітря прискорення спрямоване вбік і вниз.'
-              : 'The tip falls below the reference line. Ignoring drag, acceleration is sideways and down.'
+              ? 'Вістря стрілки нижче пунктиру. Якщо знехтувати опором повітря, прискорення спрямоване вбік і вниз.'
+              : 'The arrowhead falls below the dashed line. Without air resistance, the quad accelerates sideways and downwards.'
       }}
     </template>
   </StudyFrame>

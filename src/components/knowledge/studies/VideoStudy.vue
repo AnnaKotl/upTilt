@@ -7,24 +7,24 @@ const uk = locale === 'uk';
 const layer = ref(1);
 const names = uk
   ? ['Камера', 'Кадр з OSD', 'Лише OSD']
-  : ['Camera', 'Picture with OSD', 'OSD alone'];
+  : ['Camera', 'Video with OSD', 'OSD only'];
 const notes = uk
   ? [
       'Камера бачить ворота й дерева. Знайди межу неба та землі, а тоді додай показники.',
-      'Цифри лежать поверх зображення. Зліва внизу — напруга, справа — витрачений заряд. Посередині залишається місце для воріт.',
-      'Сховали фон, щоб роздивитися підписи. Час, напруга й оцінка витраченого заряду приходять із бортової системи.',
+      'Показники накладені на відео. Ліворуч унизу — напруга, праворуч — витрачений заряд. Центр кадру залишається вільним для воріт.',
+      'Без фону легше роздивитися показники. У цьому прикладі час, напругу й оцінку витраченого заряду передає бортова система.',
     ]
   : [
       'The camera captures the gate and trees. Find the horizon before adding the readings.',
-      'The numbers sit on top of the picture. Voltage is at bottom left and charge used at bottom right. The centre stays clear for the gate.',
-      'The background is hidden here to isolate the overlay. Time, voltage and estimated charge used come from the onboard system.',
+      'The overlay shows voltage at the bottom left and charge used at the bottom right. The gate stays visible in the centre.',
+      'With the video hidden, you can see just the overlay. In this example, the onboard system provides the time, voltage and estimated charge used.',
     ];
 </script>
 <template>
   <StudyFrame
     v-model="layer"
     :sequence="[1, 2, 1, 0]"
-    :title="uk ? 'Шари зображення' : 'Picture layers'"
+    :title="uk ? 'Шари зображення' : 'Video and OSD layers'"
   >
     <svg viewBox="0 0 600 316" aria-hidden="true">
       <defs>

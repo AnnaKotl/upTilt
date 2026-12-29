@@ -11,13 +11,13 @@ import { studyTitles } from '../study-titles';
 
 export const equipment: ChapterContent = {
   intro: [
-    'На RadioMaster TX16S MK3 два стіки дають чотири незалежні команди. У розкладці Mode 2 спробуй змінити лише газ. А тепер посунь правий стік навскіс і знайди обидві осі, що відгукнулися.',
-    'Two sticks on a RadioMaster TX16S MK3 give you four independent controls. In this Mode 2 layout, try moving only the throttle. Then move the right stick diagonally and find both axes that respond.',
+    'Два стіки RadioMaster TX16S MK3 керують чотирма осями. У розкладці Mode 2 спробуй змінити лише газ. Тепер посунь правий стік навскіс. Які два показники змінилися?',
+    'Each stick on the RadioMaster TX16S MK3 controls two axes. In Mode 2, try changing just the throttle. Now move the right stick diagonally. Which two readings change?',
   ],
   bridge: {
     topic: 'firmware',
     lesson: 'edgetx',
-    label: ['Що зберігає профіль EdgeTX', 'What an EdgeTX profile stores'],
+    label: ['Що зберігає профіль EdgeTX', 'What does an EdgeTX model store?'],
   },
   reading: [
     {
@@ -61,8 +61,8 @@ export const equipment: ChapterContent = {
       title: ['Порівняння пультів RadioMaster', 'Comparing RadioMaster radios'],
       paragraphs: [
         [
-          'Для симулятора через USB перевір підтримку джойстика. Для польоту звір протокол і діапазон радіомодуля з приймачем. ELRS означає ExpressLRS. Мультипротокольний 4-in-1 сам по собі не підтримує ELRS. Однаковий корпус може приховувати різні модулі.',
-          'For a USB simulator, check joystick support. For flight, match the radio module’s protocol and band to the receiver. ELRS means ExpressLRS. A 4-in-1 multiprotocol module on its own does not support ELRS. Identical cases can house different modules.',
+          'Для симулятора перевір, чи може пульт працювати як USB-джойстик. Для польоту потрібна сумісність радіомодуля з приймачем за протоколом і діапазоном частот. ELRS — скорочення від ExpressLRS. Модуль 4-in-1 не підтримує ELRS. Пульти в однакових корпусах можуть мати різні модулі.',
+          'For simulator use, check whether the radio can act as a USB joystick. To fly a quad, you also need a transmitter module and receiver that support the same protocol and frequency band. Two radios can look identical but have different modules. A 4-in-1 module does not support ExpressLRS (ELRS).',
         ],
       ],
     },
@@ -71,11 +71,11 @@ export const equipment: ChapterContent = {
       studyTitles['equipment/sticks'],
       [
         'Два стіки мають по дві осі. У типовій розкладці Mode 2 лівий стік відповідає за газ і рискання, правий — за тангаж і крен.',
-        'Two sticks provide two axes each. In the common Mode 2 layout, the left stick controls throttle and yaw. The right stick controls pitch and roll.',
+        'Each stick moves along two axes. In Mode 2, the left stick controls throttle and yaw, and the right controls pitch and roll.',
       ],
       [
-        'Розкладка залежить від режиму пульта. На схемі варто спочатку знайти назву осі, а потім дивитися, де її розташовано.',
-        'Stick assignments depend on the transmitter mode. Start by identifying the axis on a diagram, then check where it is assigned.',
+        'В інших розкладках осі можуть бути на іншому стіку. Знайди на схемі Throttle і перевір, який рух відповідає за газ у твоєму симуляторі.',
+        'Other stick modes assign these controls differently. Find Throttle on the diagram, then check which stick movement changes it in your simulator.',
       ],
       { children: sticksNotes },
     ),
@@ -84,7 +84,7 @@ export const equipment: ChapterContent = {
       studyTitles['equipment/controls'],
       [
         'Стік має неперервний хід. Перемикач зазвичай має кілька фіксованих положень. Екран та індикатори показують стан пульта або активний вибір.',
-        'A stick moves through a continuous range. A switch usually has a small number of fixed positions. The display and indicators show transmitter status or the current selection.',
+        'A stick moves smoothly through a range of values. A switch has distinct positions. Check the screen or the indicator lights to see which setting is active.',
       ],
       [
         'Обери SF і SH на схемі або в переліку. Обидва мають по два стани. Який із них повертається назад, коли його відпускаєш?',
@@ -97,12 +97,12 @@ export const equipment: ChapterContent = {
             'menu',
             ['Меню EdgeTX', 'EdgeTX menus'],
             [
-              'Починай із головного екрана. SYS стосується пульта, MDL — вибраної моделі. Усередині меню короткі натискання можуть мати іншу дію. Назви вкладок залежать від версії EdgeTX.',
-              'Start at the home screen. SYS covers the radio and MDL covers the current model. Shortcuts can change inside a menu. Tab names vary by EdgeTX version.',
+              'На головному екрані натисни SYS, щоб відкрити налаштування пульта, або MDL, щоб відкрити налаштування активної моделі. У меню ці кнопки можуть діяти інакше. Назви вкладок залежать від версії EdgeTX.',
+              'From the home screen, press SYS for radio settings or MDL for the current model’s settings. The same buttons can behave differently inside menus. Tab names vary by EdgeTX version.',
             ],
             [
               'Щоб перевірити саму кнопку, відкрий SYS → Hardware → Debug → Keys. Для стіків і ручок там є Analogs. Якщо рух тут видно, переходь до каналів у профілі.',
-              'For a physical key check, open SYS → Hardware → Debug → Keys. Use Analogs for sticks and dials. If the input registers here, move on to the model’s channels.',
+              'To test a button, open SYS → Hardware → Debug → Keys. For sticks and dials, use Analogs. If the radio detects the movement, check the corresponding channel in Channel Monitor.',
             ],
             {
               children: menuNotes,
@@ -135,7 +135,7 @@ export const equipment: ChapterContent = {
       ['Радіомодуль', 'RF module'],
       [
         'Частина пульта, що передає команди приймачу по радіо. Для прямого USB-з’єднання з грою цей канал не потрібен.',
-        'The part of a radio that sends commands to a receiver over the air. A wired USB game connection bypasses that link.',
+        'Sends commands from the radio to the receiver. When you use a USB cable to control a simulator, the commands travel through the cable instead.',
       ],
     ),
     term(
@@ -143,8 +143,8 @@ export const equipment: ChapterContent = {
       'radios',
       ['Система радіокерування', 'ExpressLRS'],
       [
-        'Відкрита система радіокерування. Модуль пульта та приймач мають підтримувати сумісні версії ExpressLRS і спільний діапазон.',
-        'An open radio control system. The module and receiver need compatible ExpressLRS versions and a common frequency band.',
+        'Система радіокерування з відкритим кодом. Радіомодуль і приймач мають підтримувати сумісні версії ExpressLRS і працювати в одному діапазоні частот.',
+        'An open-source radio control system. The transmitter module and receiver need compatible versions of ExpressLRS and a shared frequency band.',
       ],
       'ELRS',
     ),
@@ -180,8 +180,8 @@ export const equipment: ChapterContent = {
       'menu',
       ['Канал керування', 'Control channel'],
       [
-        'Окреме числове значення на виході профілю, наприклад команда крену.',
-        'One numeric output of a model profile, such as a roll command.',
+        'Значення, яке пульт передає для окремої функції, наприклад крену.',
+        'A numerical value the radio sends for a particular function, such as roll.',
       ],
     ),
     term(
@@ -190,7 +190,7 @@ export const equipment: ChapterContent = {
       ['Тример', 'Trim'],
       [
         'Клавіша для невеликих крокових поправок. Її вплив задає профіль.',
-        'A rocker for small incremental adjustments. Its effect depends on the model.',
+        'A control that makes small adjustments in steps. The active model determines what each trim does.',
       ],
     ),
     term(
@@ -199,7 +199,7 @@ export const equipment: ChapterContent = {
       ['Мікшування', 'Mixing'],
       [
         'Правила, за якими пульт перетворює входи на значення каналів.',
-        'Rules that translate input sources into channel values.',
+        'How the radio combines inputs and assigns them to output channels.',
       ],
     ),
   ],

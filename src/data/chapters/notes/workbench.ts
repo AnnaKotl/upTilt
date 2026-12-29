@@ -5,11 +5,11 @@ export const boardsNotes = [
     'nets',
     ['Чи з’єднані ці лінії?', 'Are these lines connected?'],
     [
-      'На схемі одна електрична мережа може складатися з кількох відрізків з однаковою міткою в межах одного аркуша. На платі та сама мережа має фізичний маршрут між майданчиками.',
-      'A schematic net can consist of separate lines with matching labels on the same sheet. On a PCB the same net has a physical path between pads.',
+      'На одному аркуші схеми лінії з однаковою міткою можуть належати до однієї електричної мережі (net), навіть якщо вони не перетинаються. На платі ці точки сполучені провідниками.',
+      'On a schematic, two lines with the same net label on the same sheet can be electrically connected even if the lines don’t meet. On the board, copper connects the corresponding pads.',
     ],
     [
-      'Умовна схема внизу використовує крапку для вузла з’єднання. Просте перехрестя без крапки тут означає два незалежні шляхи. На чужому кресленні спочатку звір прийняті позначення.',
+      'На цій схемі крапка позначає з’єднання. Лінії, які перетинаються без крапки, тут не з’єднані. На іншій схемі спершу перевір умовні позначення.',
       'Here a dot marks a junction. A crossing without a dot represents independent paths. On a different drawing, check the symbol convention first.',
     ],
     { detail: { reference: references.circuit } },
@@ -23,7 +23,7 @@ export const boardsNotes = [
     ],
     [
       'У переглядачі плати вибери одну мережу й перемкни видимість мідних шарів. Якщо продовження підсвічується зі звороту, змінився шар. Самої фотографії одного боку для такого висновку часто замало.',
-      'In a board viewer highlight one net and switch copper layers. A highlighted continuation on the back means the layer changed. A single photograph often cannot settle this.',
+      'Highlight a net in a PCB viewer and switch between copper layers. If the highlighted trace continues on the back, you’ve found where it changes layers. A photo of just one side rarely shows the whole route.',
     ],
     { detail: { reference: references.board } },
   ),
@@ -34,11 +34,11 @@ export const jointsNotes = [
     ['Припій між контактами', 'Solder between pads'],
     [
       'Якщо припій з’єднує сусідні майданчики, спочатку з’ясуй, чи мають вони спільну мережу. Небажане з’єднання двох різних мереж називають містком. На деяких платах є навмисні перемички.',
-      'When solder joins adjacent pads, establish whether they belong to the same net. An unwanted connection between separate nets is a bridge. Some boards include intentional solder jumpers.',
+      'If solder joins two pads, check the schematic first. An unintended connection between different nets is a solder bridge. A solder jumper, by contrast, is a deliberate connection provided for in the design.',
     ],
     [
       'На фото навчальної плати обведи обидва майданчики й знайди їх на схемі. Якщо призначення невідоме або є підозра на замикання, залиш плату знеструмленою до перевірки.',
-      'Circle both pads on a sample photograph and locate them in the schematic. If their purpose is unknown or a short is suspected, keep the board disconnected pending review.',
+      'Mark both pads on a photo and locate them on the schematic. If you’re unsure what they do or suspect a short circuit, leave the board unpowered until it’s been checked.',
     ],
     { detail: { reference: references.board } },
   ),
@@ -46,8 +46,8 @@ export const jointsNotes = [
     'pin-one',
     ['З якого боку рахувати контакти?', 'Which end is pin one?'],
     [
-      'На кресленні роз’єму спочатку знайди позначення першого контакту й напрям погляду. Вигляд зі сторони проводів і вигляд зі сторони стикування дзеркальні, якщо верх роз’єму лишився зверху.',
-      'Locate pin one and the viewing direction on a connector drawing. The wire side and mating face are mirror views when the connector stays upright.',
+      'Знайди на кресленні роз’єму перший контакт і перевір, з якого боку показано роз’єм. Якщо не перевертати його догори дном, з боку проводів і з боку стикування контакти видно в дзеркальному порядку.',
+      'Find pin 1 on the drawing and check which side of the connector you’re looking at. If you keep the same edge at the top, the wire side and the mating face are mirror images.',
     ],
     [
       'Намалюй ряд 1–2–3–4 на прозорому аркуші й подивись із другого боку. Перший контакт тепер справа. На реальній схемі звір нумерацію й форму ключа за документацією роз’єму.',
@@ -72,7 +72,7 @@ export const extraTerms = [
     ['Перехідний отвір', 'Via'],
     [
       'Провідне з’єднання між шарами плати.',
-      'A conductive connection between board layers.',
+      'A plated hole that connects copper layers on a circuit board.',
     ],
   ),
 ];

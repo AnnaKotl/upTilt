@@ -6,24 +6,24 @@ export const betaflightNotes = [
     ['Що звірити в Setup', 'Reading the Setup preview'],
     [
       'Модель на екрані показує оцінку орієнтації плати. Уяви на корпусі дві мітки — ніс і правий бік. За ними легше відрізнити крен від тангажу, навіть коли камера застосунку дивиться з іншого боку.',
-      'The preview shows the board’s estimated orientation. Imagine two marks on the body, one on the nose and one on the right. They help distinguish roll from pitch even when the app views the model from another side.',
+      'The preview shows the flight controller’s estimate of the quad’s orientation. Pick out the nose and right side of the model. Those two reference points help you tell roll from pitch, even when you’re looking at the quad from the front.',
     ],
     [
-      'На навчальній моделі опусти правий бік. Якщо на зображенні опустився ніс, спершу уточни, де перед моделі та з якого боку на неї дивишся. У версіях App від 2026.6.1 орієнтацію сенсорів перевіряють у Sensors.',
-      'In a practice model, lower the right side. If the nose appears to drop instead, first identify the nose and the viewpoint. App versions from 2026.6.1 put sensor alignment in Sensors.',
+      'На навчальній моделі опусти правий бік. Якщо здається, що опустився ніс, перевір, де перед моделі та з якого боку ти на неї дивишся. Починаючи з Betaflight App 2026.6.1, налаштування орієнтації й калібрування датчиків розташовані на вкладці Sensors.',
+      'Tilt the practice model to the right. If the nose seems to drop instead, check which way the model faces and where you’re viewing it from. In Betaflight App 2026.6.1 and later, you’ll find sensor alignment and calibration on the Sensors tab.',
     ],
     { detail: { reference: references.setup } },
   ),
   lesson(
     'app-or-board',
-    ['Яку версію я бачу?', 'Which version am I seeing?'],
+    ['Яку версію я бачу?', 'Is this the app version or the firmware version?'],
     [
-      'Застосунок відкривається на комп’ютері, а прошивка запускається на контролері. Номер версії застосунку можна побачити навіть без плати. Для запису версії прошивки потрібні дані конкретного пристрою.',
-      'The app runs on the computer and firmware runs on the controller. You can see the app version without a board. The firmware version must come from the device itself.',
+      'Застосунок працює на комп’ютері, а прошивка — на контролері. Версію застосунку видно навіть без під’єднаної плати. Щоб дізнатися версію прошивки, перевір дані самого контролера.',
+      'The app runs on your computer. Its version number is visible even when the flight controller is disconnected. To find the firmware version, check the information reported by the flight controller itself.',
     ],
     [
-      'На скриншоті інструкції видно інші вкладки? Занотуй назву вкладки, версію App і версію Firmware окремо. Звір зміни інтерфейсу перед тим, як робити висновок про несумісність плати.',
-      'Does a guide show different tabs? Record the tab name, app version and firmware version separately. Check interface changes before deciding the board is incompatible.',
+      'На знімку екрана в інструкції інші вкладки? Занотуй назву вкладки, версію застосунку й версію прошивки. Відтоді, як вийшла інструкція, інтерфейс міг змінитися.',
+      'If the tabs in a guide look different, note the tab name, app version and firmware version. The interface may have changed since the guide was written.',
     ],
     { detail: { reference: references.bf } },
   ),
@@ -33,26 +33,26 @@ export const edgetxNotes = [
     'signal-flow',
     ['Inputs, Mixes, Outputs', 'Inputs, Mixes, Outputs'],
     [
-      'Inputs задає, як рух органа керування перетворюється на вхід. У Mixes джерела потрапляють у канали. Outputs задає фінальну обробку кожного каналу. Фізична ручка й номер каналу можуть називатися зовсім по-різному.',
-      'Inputs defines how a control becomes an input. Mixes routes sources into channels. Outputs applies final processing to each channel. The physical dial and the channel can have completely different names.',
+      'В Inputs задають реакцію на рух стіка, у Mixes вибирають джерела для кожного каналу, а в Outputs налаштовують вихідні значення. Та сама ручка може керувати кількома каналами.',
+      'Use Inputs to shape stick response, Mixes to choose which sources feed each channel, and Outputs to set limits or reverse a channel. A single dial can feed several channels.',
     ],
     [
       'У прикладі вхід дорівнює +60%, вага одного міксу 50%, додаткових зміщень немає. Результат міксу становить +30%. Якщо й верхня смуга показує +30%, шукай причину зменшення раніше в ланцюжку.',
-      'Suppose the input is +60%, one mix has 50% weight and there are no offsets. The mix result is +30%. If the upper bar also reads +30%, the reduction occurred earlier in the chain.',
+      'With a stick input of +60%, a single mix weighted at 50% and no offsets, the mix gives +30%. If the top bar also reads +30%, the value was already halved before it reached Outputs.',
     ],
     {
       detail: { reference: references.mixer },
       children: [
         lesson(
           'usb-axes',
-          ['Куди подівся CH1 у грі?', 'Where did CH1 go in the game?'],
+          ['Куди подівся CH1 у грі?', 'How does the simulator recognise CH1?'],
           [
             'У режимі USB Joystick Classic пульт передає вихідні канали за порядком. Операційна система називає їх осями чи кнопками, а симулятор прив’язує до власних дій. У режимі Advanced зіставлення може відрізнятися.',
-            'USB Joystick Classic sends output channels in numerical order. The operating system names them as axes or buttons and the simulator assigns actions. Advanced mode can map them differently.',
+            'In Classic mode, EdgeTX sends the radio’s output channels over USB in numerical order. Your computer maps them to joystick axes and buttons. You then assign those controls in the simulator. Advanced mode lets you change the mapping on the radio.',
           ],
           [
             'У типовому відображенні Classic для Windows CH1 відповідає X Axis. З цього ще не випливає, що X керує креном. Перемісти один стік і запиши три назви поруч — вісь пульта, канал і дія в грі.',
-            'In the default Classic mapping on Windows, CH1 corresponds to X Axis. That alone cannot tell you whether X controls roll. Move one axis and write down its radio name, channel and game action.',
+            'In Classic mode, Windows normally labels CH1 as X Axis. The simulator might use that axis for roll or for another control. Move one stick along a single axis and note the stick movement, channel number and simulator action.',
           ],
           { detail: { reference: references.stick } },
         ),
@@ -63,14 +63,14 @@ export const edgetxNotes = [
 export const versionsAndBackupsNotes = [
   lesson(
     'identity',
-    ['Паспорт налаштувань', 'A configuration record'],
+    ['Що записати разом із резервною копією', 'What to record with a backup'],
     [
       'Для кожної резервної копії потрібен контекст. Збережи назву пристрою, апаратну ревізію, ідентифікатор плати, версію прошивки, дату й коротку причину збереження. Невідомі поля залиш явно позначеними.',
-      'Keep the device, hardware revision, board identifier, firmware version, date and a short reason alongside each backup. Explicitly label anything unknown.',
+      'Save the device name, hardware revision, board ID, firmware version, date and reason for making the backup. Mark any details you couldn’t confirm as unknown.',
     ],
     [
       'Порівняй підписи «копія 2» і «тренувальна модель, до зміни осей, 12 травня». За другим можна відтворити задум. Сумісність із пристроєм усе одно перевіряють за ідентифікатором і версією.',
-      'Compare “copy 2” with “practice model, before remapping axes, 12 May”. The second explains intent. You still need the identifier and version to assess compatibility.',
+      'Which would you recognise a month later, “copy 2” or “practice model, before remapping axes, 12 May”? A descriptive name helps you find the right backup. Check the board ID and firmware version before restoring it.',
     ],
     { detail: { reference: references.bf } },
   ),

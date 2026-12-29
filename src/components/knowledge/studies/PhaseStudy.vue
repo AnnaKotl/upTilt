@@ -63,7 +63,7 @@ const first = wave(0);
     </svg>
     <template #controls
       ><label
-        >{{ uk ? 'Зсув' : 'Shift'
+        >{{ uk ? 'Зсув фази' : 'Phase shift'
         }}<input v-model.number="n" type="range" min="0" max="180" /><output
           class="min-w-14"
           >{{ n }}°</output
@@ -82,8 +82,8 @@ const first = wave(0);
       >.
       {{
         uk
-          ? 'Три кружечки показують значення в одну мить. Спробуй 0° і 180°.'
-          : 'The three dots sample the same instant. Compare 0° and 180°.'
+          ? 'Три точки показують значення хвиль та їхньої суми в ту саму мить. Порівняй 0° і 180°.'
+          : 'The dots show both waves and their sum at the same instant. Compare 0° and 180°.'
       }}</template
     >
   </StudyFrame>

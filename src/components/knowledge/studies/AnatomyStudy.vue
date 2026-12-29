@@ -12,14 +12,14 @@ const notes = uk
   ? [
       'Чотири кільця захищають лопаті. Придивись до спиць у центрі кожного кільця — тут рама тримає мотор.',
       'На одній платі можуть бути і польотний контролер, і регулятори. Контролер обчислює команду, а регулятор керує живленням мотора.',
-      'Вал передає обертання від мотора до лопатей. Пунктир показує, як їхні осі збігаються з центрами кілець.',
-      'Об’єктив дивиться вперед між двома кільцями. Камера формує кадр, а відеопередавач надсилає його на землю.',
+      'Вал двигуна обертає пропелер. Пунктир проходить через центр пропелера, двигуна й захисного кільця.',
+      'Об’єктив спрямований уперед між двома захисними кільцями. Камера формує зображення, а відеопередавач надсилає його на приймач.',
     ]
   : [
       'Four guards surround the blades. The spokes at the centre of each ring hold the motor in place.',
-      'One board can house both the flight controller and the speed controllers. The first computes a command. The latter control power to the motors.',
-      'The shaft transfers rotation to the blades. The dotted lines align the motors and props with the centres of the guards.',
-      'The lens faces forward between two guards. The camera captures the image and the video transmitter sends it to the ground.',
+      'The flight controller works out what each motor should do. The electronic speed controllers drive the motors. Both can share a single board.',
+      'Each motor shaft spins a propeller. Follow the dotted line through the centres of the propeller, motor and guard.',
+      'The lens faces forward between the two front guards. The video transmitter sends the camera feed to the receiver in your goggles.',
     ];
 const hubs = [
   [169, 210],
@@ -38,7 +38,9 @@ const labels = [
   <StudyFrame
     v-model="layer"
     :sequence="[1, 2, 0, 3]"
-    :title="uk ? 'Вузли вупа на рознесеному кресленні' : 'Exploded whoop view'"
+    :title="
+      uk ? 'Вузли вупа на рознесеному кресленні' : 'Exploded view of a whoop'
+    "
   >
     <svg viewBox="0 0 600 335" aria-hidden="true">
       <defs>

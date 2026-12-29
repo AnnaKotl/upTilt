@@ -10,7 +10,7 @@ const site = 'Liftoff';
 
 export const accessLabels = {
   paid: { uk: 'Платний', en: 'Paid' },
-  free: { uk: 'Безплатна база', en: 'Free base game' },
+  free: { uk: 'Безплатна базова версія', en: 'Free base game' },
   demo: { uk: 'Платний · є демо', en: 'Paid · demo available' },
 };
 export const goals = {
@@ -37,7 +37,7 @@ export const simulators: Simulator[] = [
     },
     prompt: [
       'Для першого порівняння залиш ту саму трасу та камеру. Подумки простеж маршрут від старту до третіх воріт. Після трьох кіл зміни віртуальну модель і відзнач, перед якими воротами довелося почати поворот раніше.',
-      'Keep the course and camera the same. Trace the line from the start to gate three. After three laps, switch virtual builds and note which turn you had to start earlier.',
+      'Keep the track and camera settings the same. Trace your line from the start to the third gate. After three laps, switch to a different quad and see where you need to start turning earlier.',
     ],
     platforms: ['Windows', 'macOS', 'Linux'],
     access: 'paid',
@@ -46,7 +46,7 @@ export const simulators: Simulator[] = [
     goals: ['racing', 'freestyle'],
     description: {
       uk: 'Змінюй віртуальну збірку й порівнюй, як вона проходить той самий поворот. Є редактор трас і багатокористувацькі заїзди.',
-      en: 'Compare different builds through the same turn. Includes track creation and multiplayer racing.',
+      en: 'Try the same turn with different quad builds. You can also design tracks and race other pilots online.',
     },
     links: [
       { label: 'Steam · 91% (158)', url: steam(410340) },
@@ -79,15 +79,15 @@ export const simulators: Simulator[] = [
     },
     prompt: [
       'У кімнаті обери дверний отвір і предмет за ним. Перетни отвір так, щоб предмет залишався в центрі кадру. Порівняй ширину підходу, коли починаєш збоку й коли летиш прямо.',
-      'Pick a doorway and an object beyond it. Keep the object centred as you cross the doorway. Compare the room you need for a side approach and a straight one.',
+      'Pick a doorway and an object beyond it. Keep the object centred as you fly through. How much extra space do you need when you approach from the side rather than head-on?',
     ],
     platforms: ['Windows', 'macOS', 'Linux'],
     access: 'paid',
     name: 'Liftoff: Micro Drones',
     goals: ['indoor', 'racing'],
     description: {
-      uk: 'Невеликі моделі й кімнати. Порівняй, скільки простору потрібно для розвороту між меблями. Є редактор трас.',
-      en: 'Small quads in indoor spaces. See how much room a turn between pieces of furniture takes. Includes a track editor.',
+      uk: 'Спробуй розвернути маленький коптер між меблями й оціни, скільки місця для цього потрібно. У грі є редактор трас.',
+      en: 'Fly a micro quad indoors and see how much room you need to turn between pieces of furniture. You can also build your own tracks.',
     },
     links: [
       { label: 'Steam · 91% (67)', url: steam(1432320) },
@@ -112,8 +112,8 @@ export const simulators: Simulator[] = [
     featured: true,
     goals: ['freestyle', 'racing'],
     description: {
-      uk: 'Редактор середовищ для фристайлу. У Physics 3.0 розробник окремо моделює тягу й вплив потоку повітря від пропелерів.',
-      en: 'An environment editor for freestyle. Physics 3.0 models thrust and the disturbed air left by propellers.',
+      uk: 'У редакторі можна створити власний майданчик для фристайлу. Модель Physics 3.0 враховує тягу та вплив збуреного повітря за пропелерами (propwash).',
+      en: 'Build your own freestyle spot in the environment editor. Physics 3.0 models thrust and the effects of propwash, the turbulent air behind the propellers.',
     },
     links: [{ label: 'Steam · 96% (277)', url: steam(1682970) }],
     previews: [
@@ -142,8 +142,8 @@ export const simulators: Simulator[] = [
     name: 'FPV SkyDive',
     goals: ['racing', 'freestyle'],
     description: {
-      uk: 'Безплатний старт із трасами та вільними маневрами. Зручно порівняти плавний поворот із різкою зміною напрямку.',
-      en: 'Free entry with racing and freestyle. Compare a smooth turn with a sudden change in direction.',
+      uk: 'У базовій версії можна безплатно літати трасами й тренувати фристайл. Спробуй пройти той самий поворот плавно, а потім різко зміни напрямок.',
+      en: 'The free base game includes racing and freestyle. Try a sweeping turn, then see how the quad handles a sudden change of direction.',
     },
     links: [{ label: 'Steam · 86% (76)', url: steam(1278060) }],
     previews: [
@@ -160,16 +160,16 @@ export const simulators: Simulator[] = [
   {
     id: 'velocidrone',
     prompt: [
-      'На короткій трасі запиши час п’яти чистих кіл. Різниця між найдовшим і найкоротшим колом покаже, наскільки стабільно ти проходиш трасу. Окремо порахуй пропуски воріт.',
-      'Record five clean laps on a short course. The difference between the slowest and fastest times shows the spread. Count missed gates separately.',
+      'На короткій трасі засічи час п’яти чистих кіл. Що менша різниця в часі між найповільнішим і найшвидшим колом, то стабільніше ти проходиш трасу. Окремо порахуй пропущені ворота.',
+      'Time five clean laps on a short track. The smaller the gap between your fastest and slowest laps, the more consistent you are. Count missed gates separately.',
     ],
     platforms: ['Windows', 'macOS', 'Linux'],
     access: 'paid',
     name: 'VelociDrone',
     goals: ['racing'],
     description: {
-      uk: 'Для порівняння кіл на час. Розробник описує окремі розрахунки тяги пропелерів та опору рами.',
-      en: 'Compare timed laps. The developer describes separate calculations for propeller thrust and frame drag.',
+      uk: 'Порівнюй час проходження кіл. За описом розробника, симулятор окремо розраховує тягу пропелерів і аеродинамічний опір рами.',
+      en: 'Compare your lap times on the same track. According to the developer, the simulator calculates propeller thrust and aerodynamic drag on the frame separately.',
     },
     links: [
       { label: 'VelociDrone', url: 'https://www.velocidrone.com/shop' },
@@ -189,7 +189,7 @@ export const simulators: Simulator[] = [
     id: 'freerider',
     prompt: [
       'У демо перевір сумісність із пультом і те, чи легко розрізняти перешкоди. Якщо реакція повільна, врахуй обмеження демо, перш ніж змінювати профіль пульта.',
-      'Use the demo to check controller support and whether obstacles are easy to see. Consider the deliberately slow response before changing your radio profile.',
+      'Try the demo to see if it recognises your radio and how easily you can spot obstacles. The demo quad responds slowly by design, so bear that in mind before changing your radio settings.',
     ],
     platforms: ['Windows', 'macOS', 'Linux'],
     access: 'demo',
@@ -197,7 +197,7 @@ export const simulators: Simulator[] = [
     goals: ['racing'],
     description: {
       uk: 'Є Acro і самовирівнювання. Демо має одну локацію та навмисно повільну реакцію моделі. Фізику можна змінювати в повній версії. Збірка Linux експериментальна.',
-      en: 'Includes Acro and self-levelling. The demo has one location and a deliberately sluggish quad. The full version offers physics settings. Linux builds are experimental.',
+      en: 'Choose between Acro and self-levelling modes. The demo features one location and a deliberately slow quad. You can adjust the physics in the full version. The Linux build is experimental.',
     },
     links: [
       {
@@ -212,8 +212,8 @@ export const simulators: Simulator[] = [
   {
     id: 'ufds',
     prompt: [
-      'Перед вибором переглянь опис вмісту й системні вимоги у Steam. Якщо тобі потрібна спокійна перша вправа в кімнаті, у каталозі є окрема добірка «У приміщенні».',
-      'Read the content description and system requirements on Steam first. For a quiet indoor introduction, use the Indoor filter in the catalog.',
+      'Переглянь опис гри й системні вимоги у Steam. Якщо хочеш почати з польотів у кімнаті, вибери в каталозі фільтр «У приміщенні».',
+      'Check the content description and system requirements on Steam. To start with a few laps around a room, select Indoor in the catalogue.',
     ],
     name: 'Ukrainian Fight Drone Simulator',
     platforms: ['Windows'],
@@ -221,7 +221,7 @@ export const simulators: Simulator[] = [
     goals: ['military'],
     description: {
       uk: 'Військова тематика й сценарії збройного конфлікту. Для спортивних кіл або фристайлу обери відповідний фільтр.',
-      en: 'Military setting with depictions of armed conflict. For sport flying choose the racing or freestyle filter.',
+      en: 'This simulator depicts armed conflict. For sport flying, select Racing or Freestyle in the catalogue.',
     },
     links: [{ label: 'Steam · 81% (88)', url: steam(2862860) }],
     previews: [],
