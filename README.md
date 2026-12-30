@@ -2,6 +2,13 @@
 
 An interactive FPV learning atlas in Ukrainian and English. Desktop first, with a deliberately simpler mobile experience.
 
+## Looking for FPV gear?
+
+I built [tiltPing](https://github.com/AnnaKotl/tiltPing)
+while searching for my first radio controller.
+It monitors OLX, Prom.ua and Telegram for new
+listings and price drops.
+
 ## Development
 
 Use Node.js 24 and npm. Install with `npm ci`, then run `npm run dev`.
